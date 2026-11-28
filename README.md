@@ -26,11 +26,7 @@ This document describes how content flows from the Obsidian vault in
    ```
 
    Notes with `compaulo-codex: true` are published. Text properties containing `"true"` or `'true'` also work. Missing, blank, or false values keep a note private. Category tags and the old `Compaulo - ` filename prefix are no longer used.
-5. When ready to insert, do `rsync -av --delete \
-  --exclude '/.git/' --exclude '/.github/' --exclude '/.gitignore' \
-  "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/compaulo-codex/" \
-  "$HOME/Desktop/Personal/Projects/compaulo-codex/"` to sync the local Desktop foler.
-6. Push the vault changes to `MajorProject-Compaulo-Codex` on `main`. Its notification triggers this site's build and deployment.
+5. Obsidian's iCloud compaulo-codex vault automatically syncs with the one found in the Professional folder, which is linked to a remote github. Push the vault changes to `MajorProject-Compaulo-Codex` on `main`. Its notification triggers this site's build and deployment.
 
 The build groups and sorts public notes by subtopic and title. Unchecking `compaulo-codex` removes the generated page on the next build. Page URLs include the category and full note name to distinguish matching titles across categories. Duplicate URLs within a category cause the build to fail rather than overwrite a page.
 
