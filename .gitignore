@@ -4,3 +4,8 @@
 
 # Local archives
 *.zip
+
+# Local deployment files
+/_site/
+/.firebase/
+/firebase-debug*.log

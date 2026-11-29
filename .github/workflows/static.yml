@@ -1,5 +1,4 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+name: Deploy static site to GitHub Pages and Firebase Hosting
 
 on:
   push:
@@ -21,7 +20,6 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
   deploy:
     environment:
       name: github-pages
@@ -46,7 +44,18 @@ jobs:
       - name: Stage public site
         run: |
           mkdir -p _site
-          rsync -a --exclude='_site' --exclude='.git' --exclude='.github' --exclude='codex/codex-content' --exclude='codex/scripts' --exclude='*.zip' ./ _site/
+          rsync -a \
+            --exclude='/_site/' \
+            --exclude='.git' \
+            --exclude='/.github/' \
+            --exclude='/.firebase/' \
+            --exclude='/.firebaserc' \
+            --exclude='/firebase.json' \
+            --exclude='/firebase-debug*.log' \
+            --exclude='/codex/codex-content/' \
+            --exclude='/codex/scripts/' \
+            --exclude='*.zip' \
+            ./ _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -54,3 +63,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_COMPAULO }}
+          projectId: compaulo
+          channelId: live
