@@ -1,6 +1,8 @@
 import html
 import re
+import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 
 from markdown_it import MarkdownIt
@@ -34,42 +36,48 @@ source_dir = resolve_folder(
 )
 template_path = codex_dir / 'pages' / 'template.html'
 output_dir = codex_dir / 'pages'
+downloads_dir = output_dir / 'downloads'
 index_path = codex_dir / 'index.html'
-categories = ['Tech', 'Sciences', 'Business']
+categories = ['Tech', 'Sciences', 'Business', 'Other']
+category_folders = {
+    'learn - tech': 'Tech',
+    'learn - science': 'Sciences',
+    'learn - sciences': 'Sciences',
+    'learn - business': 'Business',
+    'career - tech': 'Tech',
+    'career - science': 'Sciences',
+    'career - sciences': 'Sciences',
+    'career - business': 'Business',
+}
 
-def is_published(raw):
-    # Accept an enabled checkbox or the equivalent Obsidian text property.
-    match = re.match(r'\A\ufeff?---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)', raw, re.DOTALL)
-    return bool(match and re.search(
-        r'''^compaulo-codex[ \t]*:[ \t]*(?:true|"true"|'true')[ \t]*(?:#.*)?$''',
-        match.group(1), re.MULTILINE | re.IGNORECASE
-    ))
 
-def discover_notes():
-    notes = []
-    slugs = set()
-    for category in categories:
-        names = ('Learn - Sciences', 'Learn - Science') if category == 'Sciences' else (f'Learn - {category}',)
-        folder = resolve_folder(source_dir, *names)
-        for path in sorted(folder.rglob('*.md')):
-            raw = path.read_text(encoding='utf-8-sig')
-            if not is_published(raw):
-                continue
-            subtopic, separator, title = path.stem.partition(' - ')
-            if not separator or not subtopic.strip() or not title.strip():
-                raise SystemExit(f'Public note must be named SubTopic - File name.md: {path}')
-            slug = slugify(category + '-' + path.stem)
-            if slug in slugs or slug == 'template':
-                raise SystemExit(f'Duplicate page URL for: {path}')
-            slugs.add(slug)
-            notes.append((path, raw, category, subtopic.strip(), title.strip(), slug + '.html'))
-    return notes
+def discover_files():
+    urls = Counter()
+    for path in sorted(source_dir.rglob('*')):
+        relative = path.relative_to(source_dir)
+        if path.is_symlink() or not path.is_file() or any(part.startswith('.') for part in relative.parts):
+            continue
+        folders = relative.parts[:-1]
+        category = category_folders.get(folders[0].casefold(), 'Other') if folders else 'Other'
+        subtopic, _, title = path.stem.partition(' - ')
+        if not subtopic.strip() or not title.strip():
+            subtopic = folders[-1] if len(folders) > 1 or (folders and category == 'Other') else 'General'
+            title = path.stem
+
+        is_note = path.suffix.casefold() == '.md'
+        slug = slugify(category + '-' + path.stem)
+        urls[is_note, slug] += 1
+        occurrence = urls[is_note, slug]
+        if occurrence > 1:
+            slug += f'--{occurrence}'
+        raw = path.read_text(encoding='utf-8-sig') if is_note else None
+        yield path, category, subtopic.strip(), title.strip(), slug, raw
 
 def slugify(name):
     return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
 def strip_frontmatter(raw):
-    match = re.match(r'\A---\s*\n.*?\n---[ \t]*(?:\n|$)', raw, re.DOTALL)
+    match = re.match(r'\A---[ \t]*\n(?:.*?\n)?---[ \t]*(?:\n|$)', raw, re.DOTALL)
     return raw[match.end():] if match else raw
 
 def render_math(content, options):
@@ -128,7 +136,7 @@ def render_body(tokens):
             token.tag = 'h3'
             if token.type == 'heading_open':
                 token.attrSet('class', 'tpl-chapter-subtitle')
-        # Unpublished Obsidian references display their label without broken links.
+        # Display Obsidian references as plain labels.
         for child in token.children or []:
             if child.type == 'text':
                 child.content = re.sub(r'\[\[([^]\n]+)\]\]',
@@ -138,15 +146,29 @@ def render_body(tokens):
 template = template_path.read_text(encoding='utf-8')
 output_dir.mkdir(parents=True, exist_ok=True)
 
-notes = discover_notes()
+files = list(discover_files())
 entries = {category: {} for category in categories}
-# Generated pages are disposable; remove stale pages when compaulo-codex is unchecked.
+# Clear generated output for files removed from the career folder.
 for old_page in output_dir.glob('*.html'):
     if old_page.name != 'template.html':
         old_page.unlink()
+if downloads_dir.exists():
+    shutil.rmtree(downloads_dir)
 
-for md_file, raw, category, subtopic, title, output_name in notes:
-    entries[category].setdefault(subtopic, []).append((title, output_name))
+note_count = 0
+for source, category, subtopic, title, slug, raw in files:
+    pages = entries[category].setdefault(subtopic, [])
+    if raw is None:
+        downloads_dir.mkdir(exist_ok=True)
+        # Use a binary response for downloads regardless of the source extension.
+        output_name = slug + '.bin'
+        shutil.copyfile(source, downloads_dir / output_name)
+        pages.append((title + source.suffix, f'downloads/{output_name}', source.name))
+        continue
+
+    output_name = slug + '.html'
+    pages.append((title, output_name, None))
+    note_count += 1
     body = strip_frontmatter(raw)
     chapters = parse_chapters(body, title)
 
@@ -226,9 +248,9 @@ for md_file, raw, category, subtopic, title, output_name in notes:
         page = page[:start] + chapter_html + '\n    ' + page[end:]
 
     (output_dir / output_name).write_text(page, encoding='utf-8')
-    print(f'  {md_file.name} -> {output_name}')
+    print(f'  {source.name} -> {output_name}')
 
-print(f'Generated {len(notes)} HTML page(s).')
+print(f'Generated {note_count} HTML page(s) and copied {len(files) - note_count} download(s).')
 
 index = index_path.read_text(encoding='utf-8')
 
@@ -247,15 +269,18 @@ for category in categories:
 
     groups = []
     for subtopic, pages in sorted(entries[category].items(), key=lambda item: item[0].casefold()):
-        cards = '\n'.join(
-            f'<a class="course-card" href="pages/{html.escape(filename, quote=True)}">'
-            f'<h3>{html.escape(title)}</h3></a>'
-            for title, filename in sorted(pages, key=lambda item: item[0].casefold())
-        )
+        cards = []
+        for title, filename, download in sorted(pages, key=lambda item: item[0].casefold()):
+            attribute = f' download="{html.escape(download, quote=True)}"' if download else ''
+            cards.append(
+                f'<a class="course-card" href="pages/{html.escape(filename, quote=True)}"{attribute}>'
+                f'<h3>{html.escape(title)}</h3></a>'
+            )
+        cards_html = '\n'.join(cards)
         groups.append(
             '<section class="course-subtopic">'
             f'<h2 class="course-subtopic-title">{html.escape(subtopic)}</h2>'
-            f'<div class="course-grid">{cards}</div></section>'
+            f'<div class="course-grid">{cards_html}</div></section>'
         )
     cards = '\n'.join(groups)
 
@@ -279,6 +304,6 @@ for category in categories:
 index_path.write_text(index, encoding='utf-8')
 
 for category in categories:
-    print(f'  {category}: {sum(len(pages) for pages in entries[category].values())} page(s)')
+    print(f'  {category}: {sum(len(pages) for pages in entries[category].values())} file(s)')
 
 print('Updated index.html.')

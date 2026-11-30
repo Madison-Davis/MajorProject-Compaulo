@@ -27,8 +27,7 @@
         <p class="kicker">COURSEWORK EXPLORER</p>
         <h1>CODEX</h1>
         <p class="lead" style="margin-bottom:3.5rem;">
-          Key concepts distilled from university coursework across technology,
-          sciences, and business. Pick a category to explore.
+          Notes and files from Learn - Career. Pick a category to explore.
         </p>
 
         <div class="lab-accordion">
@@ -90,6 +89,24 @@
             </div>
           </div>
 
+          <div class="lab-accord-item">
+            <button class="lab-accord-header" aria-expanded="false">
+              <span aria-hidden="true"></span>
+              <span class="lab-accord-title">OTHER</span>
+              <span class="lab-accord-chevron" aria-hidden="true">›</span>
+            </button>
+            <div class="lab-accord-body">
+              <div class="lab-accord-inner">
+                <div class="lab-accord-grid">
+
+                  <!-- AUTO-GENERATED: OTHER START -->
+                  <!-- AUTO-GENERATED: OTHER END -->
+
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div><!-- /.lab-accordion -->
       </div>
     </section>
@@ -99,7 +116,7 @@
     // Fade out before navigating to another page
     document.addEventListener('click', function(e) {
       var a = e.target.closest('a[href]');
-      if (!a) return;
+      if (!a || a.hasAttribute('download')) return;
       var href = a.getAttribute('href');
       if (!href || href.charAt(0) === '#' || a.target === '_blank' || href.indexOf('://') !== -1) return;
       e.preventDefault();

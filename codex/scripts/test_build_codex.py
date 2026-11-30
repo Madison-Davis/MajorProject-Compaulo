@@ -31,55 +31,83 @@ class BuildCodexTest(unittest.TestCase):
         self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
         return result
 
-    def test_public_filter_groups_categories_and_unpublishing(self):
-        public = self.note('AIML - RL.md')
-        self.note('nested/Software - Compilers.md')
+    def test_groups_all_notes_and_removes_pages_for_deleted_files(self):
+        note = self.note('AIML - RL.md', '.univer: false')
+        nested = self.note('nested/Software - Compilers.md')
+        nested.write_text('A note with no frontmatter.')
         self.note('Physics - Waves.md', category='Sciences')
         self.note('Strategy - Growth.md', category='Business')
-        for name, value in [('Private', 'compaulo-codex: false'), ('Blank', 'compaulo-codex:'),
-                            ('Missing', 'tags: [compaulo-codex]'), ('OldProperty', 'public: true'), ('Quoted', 'compaulo-codex: "false"'),
-                            ('Nested', 'metadata:\n  compaulo-codex: true')]:
-            self.note(f'AIML - {name}.md', value)
+        self.note('AIML - Legacy.md', 'compaulo-codex: false')
         self.build()
         pages = {p.name for p in (self.codex / 'pages').glob('*.html')}
         self.assertEqual(pages, {'template.html', 'tech-aiml-rl.html',
                                 'tech-software-compilers.html', 'sciences-physics-waves.html',
-                                'business-strategy-growth.html'})
+                                'business-strategy-growth.html', 'tech-aiml-legacy.html'})
         index = (self.codex / 'index.html').read_text()
         self.assertIn('course-subtopic-title">AIML</h2>', index)
         self.assertIn('<h3>RL</h3>', index)
         self.assertIn('href="pages/tech-aiml-rl.html"', index)
-        self.assertIn('Sample content.', (self.codex / 'pages/tech-aiml-rl.html').read_text())
-        public.write_text('---\ncompaulo-codex: false\n---\nPrivate now')
+        page = (self.codex / 'pages/tech-aiml-rl.html').read_text()
+        self.assertIn('Sample content.', page)
+        self.assertNotIn('.univer: false', page)
+        note.unlink()
         self.build()
         self.assertFalse((self.codex / 'pages/tech-aiml-rl.html').exists())
         self.assertNotIn('tech-aiml-rl.html', (self.codex / 'index.html').read_text())
 
-    def test_duplicate_urls_fail_before_removing_pages(self):
-        self.note('AIML - RL.md')
+    def test_matching_filenames_have_distinct_links(self):
+        self.note('AIML - RL.md').write_text('Original content.')
+        self.note('nested/AIML - RL.md').write_text('Nested content.')
         self.build()
-        self.note('nested/AIML - RL.md')
-        self.assertIn('Duplicate page URL', self.build(success=False).stderr)
-        self.assertTrue((self.codex / 'pages/tech-aiml-rl.html').exists())
+        pages = self.codex / 'pages'
+        self.assertIn('Original content.', (pages / 'tech-aiml-rl.html').read_text())
+        self.assertIn('Nested content.', (pages / 'tech-aiml-rl--2.html').read_text())
+        self.assertIn('href="pages/tech-aiml-rl--2.html"', (self.codex / 'index.html').read_text())
 
-    def test_git_folder_casing_and_singular_science(self):
+    def test_folder_renames_keep_categories_and_links(self):
         self.note('AIML - RL.md')
         self.note('Science - Statistics.md', category='Sciences')
+        self.note('Strategy - Growth.md', category='Business')
         (self.source / 'Learn - Sciences').rename(self.source / 'Learn - Science')
         # Use an intermediate name so this also exercises the rename on macOS.
         intermediate = self.source.with_name('career-temp')
         self.source.rename(intermediate)
-        intermediate.rename(self.source.with_name('learn - Career'))
+        career = intermediate.rename(self.source.with_name('learn - Career'))
         self.build()
         self.assertTrue((self.codex / 'pages/tech-aiml-rl.html').exists())
         self.assertTrue((self.codex / 'pages/sciences-science-statistics.html').exists())
+        index = self.codex / 'index.html'
+        original_index = index.read_text()
 
-    def test_quoted_true_properties_publish(self):
-        self.note('AIML - Reinforcement Learning.md', 'compaulo-codex: "true"')
-        self.note('Software - Tools.md', "compaulo-codex: 'true'")
+        (career / 'Learn - Tech').rename(career / 'Career - Tech')
+        (career / 'Learn - Science').rename(career / 'career - Science')
+        (career / 'Learn - Business').rename(career / 'Career - Business')
         self.build()
-        self.assertTrue((self.codex / 'pages/tech-aiml-reinforcement-learning.html').exists())
-        self.assertTrue((self.codex / 'pages/tech-software-tools.html').exists())
+        self.assertEqual(index.read_text(), original_index)
+
+    def test_root_and_other_notes_and_downloads(self):
+        (self.source / 'Drafts.MD').write_text('Career drafts.')
+        (self.source / 'Writing').mkdir()
+        (self.source / 'Writing/Ideas.md').write_text('Writing ideas.')
+        (self.source.parent / 'Outside.md').write_text('Outside the career folder.')
+        data = b'{"sheets": {}}'
+        attachment = self.source / 'Learn - Business/Business - Speech & Sales.univer'
+        attachment.write_bytes(data)
+        self.build()
+        pages = self.codex / 'pages'
+        self.assertIn('Career drafts.', (pages / 'other-drafts.html').read_text())
+        self.assertIn('Writing ideas.', (pages / 'other-ideas.html').read_text())
+        self.assertFalse((pages / 'other-outside.html').exists())
+        download = pages / 'downloads/business-business-speech-sales.bin'
+        self.assertEqual(download.read_bytes(), data)
+        index = (self.codex / 'index.html').read_text()
+        other = index.split('<!-- AUTO-GENERATED: OTHER START -->')[1]
+        self.assertIn('href="pages/other-drafts.html"', other)
+        self.assertIn('<h2 class="course-subtopic-title">Writing</h2>', other)
+        self.assertIn('download="Business - Speech &amp; Sales.univer"', index)
+        attachment.unlink()
+        self.build()
+        self.assertFalse(download.exists())
 
     def test_missing_career_folder_reports_available_folders(self):
         self.source.rename(self.source.with_name('Other'))
