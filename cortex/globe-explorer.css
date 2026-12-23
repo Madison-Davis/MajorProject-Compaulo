@@ -131,6 +131,15 @@ body.globe-fullscreen { height: 100dvh !important; width: 100%; overflow: hidden
     padding-bottom: 4rem;
   }
 
+  .cortex-page:not(.globe-fullscreen) main > .section {
+    width: 100%;
+  }
+
+  .cortex-page:not(.globe-fullscreen) main > #shop {
+    display: block;
+    max-width: none;
+  }
+
   .cortex-page:not(.globe-fullscreen) main > #home {
     padding-top: 6rem;
   }

@@ -793,7 +793,14 @@ p {
     --section-space: 6rem;
   }
 
+  .container {
+    width: calc(100% - 2rem);
+    max-width: 34rem;
+  }
+
   .overview-card {
+    width: 100%;
+    box-sizing: border-box;
     min-height: 0;
     padding: 1.6rem 1.2rem;
     border-radius: 20px;
@@ -824,6 +831,7 @@ p {
 
   .card-grid.three {
     grid-template-columns: 1fr;
+    width: 100%;
   }
 
   .project-group-tabs {
@@ -1707,6 +1715,10 @@ p {
 /* Mobile layout (up to 700px). */
 @media (max-width: 700px) {
   .org-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-grid {
     grid-template-columns: 1fr;
   }
 
