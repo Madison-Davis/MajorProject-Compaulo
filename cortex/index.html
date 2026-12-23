@@ -334,7 +334,7 @@
       var sourceLink = document.getElementById("daily-newspaper-source");
       if (!rows) return;
 
-      function renderStories(tableBody, stories, issue, sectionName) {
+      function renderStories(tableBody, stories, issue, sectionName, suppliedBackup) {
         tableBody.replaceChildren();
         (stories || []).forEach(function (story) {
           var tr = document.createElement("tr");
@@ -392,6 +392,21 @@
             refreshButton.classList.toggle("is-selected", nextFeedback === "refresh");
             interestedButton.classList.remove("is-selected");
             tr.classList.toggle("is-read", false);
+
+            if (nextFeedback !== "refresh") return;
+            var activeKey = "cortex-active:" + sectionName;
+            var backupKey = "cortex-backup:" + sectionName;
+            var backup = suppliedBackup;
+            var active = JSON.parse(localStorage.getItem(activeKey) || "null") || stories;
+            if (!backup || !backup.length) return;
+            var rowIndex = Array.from(tableBody.children).indexOf(tr);
+            if (rowIndex < 0) return;
+            var replacement = backup.shift();
+            backup.push(story);
+            active[rowIndex] = replacement;
+            localStorage.setItem(activeKey, JSON.stringify(active));
+            localStorage.setItem(backupKey, JSON.stringify(backup));
+            renderStories(tableBody, active, issue, sectionName, backup);
           });
           readYesCell.className = "daily-newspaper-read";
           readYesCell.appendChild(interestedButton);
@@ -415,9 +430,13 @@
         .then(function (issue) {
           if (dateLabel) dateLabel.textContent = issue.dateLabel || "Latest TLDR AI issue";
           if (sourceLink && issue.url) sourceLink.href = issue.url;
-          renderStories(rows, issue.topNews || issue.stories || [], issue, "top-news");
+          var topActive = JSON.parse(localStorage.getItem("cortex-active:top-news") || "null") || issue.topNews || issue.stories || [];
+          var topBackup = JSON.parse(localStorage.getItem("cortex-backup:top-news") || "null") || issue.topNewsBackup || [];
+          renderStories(rows, topActive, issue, "top-news", topBackup);
           if (learningRows) {
-            renderStories(learningRows, issue.technologyToLearn || [], issue, "technology-to-learn");
+            var learnActive = JSON.parse(localStorage.getItem("cortex-active:technology-to-learn") || "null") || issue.technologyToLearn || [];
+            var learnBackup = JSON.parse(localStorage.getItem("cortex-backup:technology-to-learn") || "null") || issue.technologyToLearnBackup || [];
+            renderStories(learningRows, learnActive, issue, "technology-to-learn", learnBackup);
           }
 
           document.querySelectorAll("[data-newspaper-tab]").forEach(function (tab) {

@@ -39,6 +39,85 @@
       "sourceUrl": "https://tldr.tech/ai/2026-12-23"
     }
   ],
+  "topNewsBackup": [
+    {
+      "title": "OSS Scanner: early results and updates (5 minute read)",
+      "description": "Anthropic's free, opt-in OSS Scanner has enrolled 594 open-source projects since October, and maintainers have patched 21,337 issues it reported. Anthropic says models have improved at writing patches worth merging, not only at finding bugs, and points to Claude Mythos Preview as evidence that models can now chain vulnerabilities together. It ties the results to its Cyber Verification Program and to the patch rates it is tracking.",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "How we got Gemini back to the frontier (6 minute read)",
+      "description": "Google has been shipping new models at a fast clip since October. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs. This post features an interview with Melvin Johnson, the VP leading Gemini post-training at Google DeepMind, where he discusses how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "An update on OpenAI's approach to safety cases (12 minute read)",
+      "description": "OpenAI has started requiring safety cases for novel research workloads since the Hugging Face incident. Every research job that involves inference must be covered by an approved safety case before it can run. The company uses a system to track model workloads across its research infrastructure that automatically enforces the requirement. Rolling out safety cases came at a high cost to the speed of research. This post looks at how OpenAI has put safety cases into practice and what the AI lab has learned so far.",
+      "url": "https://openai.com/index/openai-safety-cases-update?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "Anthropic's New AI Research Data Looks Remarkably Similar to OpenAI and Google's (5 minute read)",
+      "description": "OpenAI and Anthropic have now both published reports on how AI is changing research. The industry now has real-world data about the length of tasks that AI can accomplish inside OpenAI, Google DeepMind, and Anthropic. The data is remarkably similar between all three companies, and it is very different from traditional METR benchmarks and forecasts. It shows that the AI self-improvement feedback loop still needs to be much stronger for self-sustaining RSI.",
+      "url": "https://www.rameznaam.com/p/anthropics-new-ai-research-data-looks?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "Mistral Discovery (7 minute read)",
+      "description": "Mistral Discovery is a research team that uses open models to tackle hard problems in physics, math, and materials science.",
+      "url": "https://mistral.ai/news/mistral-discovery/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "Cognition brings Devin to the iPhone and iPad (3 minute read)",
+      "description": "A developer can now start a coding session from a phone, get pinged when Devin needs attention, then review and merge the pull request without opening a computer.",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "Fireworks makes Flex and Spot inference generally available (4 minute read)",
+      "description": "Fireworks Flex and Spot, two inference modes for background and always-on agents, feature cost cuts of up to 75% and free cached input on DeepSeek V4.1 Flash 1214 Flex.",
+      "url": "https://fireworks.ai/blog/flex-spot-generally-available?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "Vercel AI Gateway adds batch processing in beta (2 minute read)",
+      "description": "AI Gateway now handles batch processing in beta for asynchronous text jobs such as evaluations, classification, and bulk extraction.",
+      "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "Hardening neural networks for space (5 minute read)",
+      "description": "Two Berkeley astronomers describe what happens to models where the hardware is hard to protect: a high-energy particle flips bits in memory and silently changes a model's weights and behavior.",
+      "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "DeepMind puts a security agent in front of agent actions (5 minute read)",
+      "description": "Google DeepMind shared an early assessment of a built-in oversight agent that inspects what an agent is about to do before it runs.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "Claude projects can now message each other (2 minute read)",
+      "description": "On Pro, Max and Ultra plans, a Claude project can now message your other projects, a feature in beta across the Claude apps.",
+      "url": "https://claude.com/changelog/projects-can-message-each-other?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    }
+  ],
   "technologyToLearn": [
     {
       "title": "MRDIMM",
@@ -74,6 +153,113 @@
       "url": "https://www.google.com/search?q=inference+disaggregation+prefill+decode",
       "sourceName": "Google Research",
       "sourceUrl": "https://research.google/"
+    }
+  ],
+  "technologyToLearnBackup": [
+    {
+      "title": "KV Cache and Speculative Decoding",
+      "description": "Deepen your inference optimization knowledge through cache reuse, draft models, verification, and serving tradeoffs.",
+      "url": "https://www.google.com/search?q=KV+cache+speculative+decoding",
+      "sourceName": "NVIDIA",
+      "sourceUrl": "https://developer.nvidia.com/blog/"
+    },
+    {
+      "title": "Chiplets and Advanced Packaging",
+      "description": "Study die partitioning, interposers, redistribution layers, and thermal constraints in multi-die systems.",
+      "url": "https://www.google.com/search?q=chiplet+advanced+packaging+interposer",
+      "sourceName": "SemiEngineering",
+      "sourceUrl": "https://semiengineering.com/"
+    },
+    {
+      "title": "GQA and Sparse Attention",
+      "description": "Explore memory-efficient attention, shared KV heads, sparse key selection, and the serving implications for long contexts.",
+      "url": "https://www.google.com/search?q=grouped+query+attention+sparse+attention",
+      "sourceName": "AI But Simple",
+      "sourceUrl": "https://www.aibutsimple.com/archive"
+    },
+    {
+      "title": "UCIe",
+      "description": "Learn the die-to-die interconnect standard used to connect chiplets across advanced packages.",
+      "url": "https://www.uciexpress.org/",
+      "sourceName": "UCIe Consortium",
+      "sourceUrl": "https://www.uciexpress.org/"
+    },
+    {
+      "title": "MRDIMM Signal Processing",
+      "description": "Study buffering and doubled transfer techniques that expand memory bandwidth in dense server platforms.",
+      "url": "https://www.jedec.org/standards-documents",
+      "sourceName": "JEDEC",
+      "sourceUrl": "https://www.jedec.org/"
+    },
+    {
+      "title": "CXL Memory Tiering",
+      "description": "Understand software paging and memory pooling across CXL-attached near-memory and far-memory tiers.",
+      "url": "https://www.computeexpresslink.org/",
+      "sourceName": "CXL Consortium",
+      "sourceUrl": "https://www.computeexpresslink.org/"
+    },
+    {
+      "title": "Optical I/O",
+      "description": "Study optical chip-to-chip links and the tradeoffs against copper SerDes at rack-scale bandwidths.",
+      "url": "https://www.google.com/search?q=optical+I%2FO+chip+interconnect",
+      "sourceName": "IEEE",
+      "sourceUrl": "https://ieee.org/"
+    },
+    {
+      "title": "HBM4",
+      "description": "Learn wide-interface HBM evolution, capacity scaling, and bandwidth implications for AI accelerators.",
+      "url": "https://www.jedec.org/standards-documents",
+      "sourceName": "JEDEC",
+      "sourceUrl": "https://www.jedec.org/"
+    },
+    {
+      "title": "Rack-Scale AI Systems",
+      "description": "Explore disaggregated racks that pool GPUs, CPUs, memory, storage, and optical networking.",
+      "url": "https://www.google.com/search?q=rack+scale+AI+systems",
+      "sourceName": "NVIDIA",
+      "sourceUrl": "https://developer.nvidia.com/blog/"
+    },
+    {
+      "title": "KV-Cache Transfer",
+      "description": "Learn protocols and network paths for moving inference state between prefill and decode nodes.",
+      "url": "https://www.google.com/search?q=KV+cache+transfer+prefill+decode",
+      "sourceName": "Google Research",
+      "sourceUrl": "https://research.google/"
+    },
+    {
+      "title": "MX and FP4 Formats",
+      "description": "Compare microscaling and low-precision formats for inference and training efficiency.",
+      "url": "https://www.opencompute.org/documents",
+      "sourceName": "Open Compute Project",
+      "sourceUrl": "https://www.opencompute.org/"
+    },
+    {
+      "title": "Continuous Batching",
+      "description": "Study dynamic request scheduling that improves LLM serving utilization without fixed batch boundaries.",
+      "url": "https://www.google.com/search?q=LLM+continuous+batching",
+      "sourceName": "Ars Technica",
+      "sourceUrl": "https://feeds.arstechnica.com/arstechnica/technology-lab"
+    },
+    {
+      "title": "Model Quantization",
+      "description": "Review post-training quantization and quantization-aware training for lower-memory inference.",
+      "url": "https://www.google.com/search?q=model+quantization+int4+gptq",
+      "sourceName": "AI But Simple",
+      "sourceUrl": "https://www.aibutsimple.com/archive"
+    },
+    {
+      "title": "RDMA for AI Fabrics",
+      "description": "Learn remote direct memory access for low-latency GPU collective communication.",
+      "url": "https://www.google.com/search?q=RDMA+AI+fabric",
+      "sourceName": "IEEE Spectrum",
+      "sourceUrl": "https://spectrum.ieee.org/"
+    },
+    {
+      "title": "Model Parallelism",
+      "description": "Study tensor, pipeline, and expert parallelism for serving models across many accelerators.",
+      "url": "https://www.google.com/search?q=tensor+pipeline+expert+model+parallelism",
+      "sourceName": "NVIDIA",
+      "sourceUrl": "https://developer.nvidia.com/blog/"
     }
   ],
   "stories": [

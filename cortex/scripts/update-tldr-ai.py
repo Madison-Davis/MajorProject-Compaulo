@@ -78,7 +78,7 @@ def parse_issue(issue_url):
             "sourceName": "TLDR AI",
             "sourceUrl": issue_url,
         })
-        if len(stories) == 5:
+        if len(stories) == 20:
             break
 
     if not stories:
@@ -112,7 +112,7 @@ def personalize_with_github_models(top_stories):
         "Return only valid JSON with this shape: "
         '{"topNews":[{"title":"...","description":"...","url":"..."}],'
         '"technologyToLearn":[{"title":"...","description":"...","url":"..."}]}. '
-        "Use exactly 5 items in each list. "
+        "Use exactly 20 items in topNews and 20 items in technologyToLearn. "
         "For topNews, rank the supplied TLDR AI stories by importance to Madison and keep factual descriptions concise. "
         "For technologyToLearn, recommend technologies he should learn next based on the learning profile. "
         "For every item, include sourceName and sourceUrl so the reader can verify it. "
@@ -151,7 +151,7 @@ def personalize_with_github_models(top_stories):
         content = re.sub(r"^```(?:json)?\s*", "", content)
         content = re.sub(r"\s*```$", "", content)
     personalized = json.loads(content)
-    if len(personalized.get("topNews", [])) != 5 or len(personalized.get("technologyToLearn", [])) != 5:
+    if len(personalized.get("topNews", [])) != 20 or len(personalized.get("technologyToLearn", [])) != 20:
         raise RuntimeError("GitHub Models returned an unexpected newspaper shape.")
     return personalized
 
@@ -224,13 +224,27 @@ def main():
                 "sourceName": "AI But Simple",
                 "sourceUrl": "https://www.aibutsimple.com/archive",
             },
+            {"title": "UCIe", "description": "Learn the die-to-die interconnect standard used to connect chiplets across advanced packages.", "url": "https://www.uciexpress.org/", "sourceName": "UCIe Consortium", "sourceUrl": "https://www.uciexpress.org/"},
+            {"title": "MRDIMM Signal Processing", "description": "Study buffering and doubled transfer techniques that expand memory bandwidth in dense server platforms.", "url": "https://www.jedec.org/standards-documents", "sourceName": "JEDEC", "sourceUrl": "https://www.jedec.org/"},
+            {"title": "CXL Memory Tiering", "description": "Understand software paging and memory pooling across CXL-attached near-memory and far-memory tiers.", "url": "https://www.computeexpresslink.org/", "sourceName": "CXL Consortium", "sourceUrl": "https://www.computeexpresslink.org/"},
+            {"title": "Optical I/O", "description": "Study optical chip-to-chip links and the tradeoffs against copper SerDes at rack-scale bandwidths.", "url": "https://www.google.com/search?q=optical+I%2FO+chip+interconnect", "sourceName": "IEEE", "sourceUrl": "https://ieee.org/"},
+            {"title": "HBM4", "description": "Learn wide-interface HBM evolution, capacity scaling, and bandwidth implications for AI accelerators.", "url": "https://www.jedec.org/standards-documents", "sourceName": "JEDEC", "sourceUrl": "https://www.jedec.org/"},
+            {"title": "Rack-Scale AI Systems", "description": "Explore disaggregated racks that pool GPUs, CPUs, memory, storage, and optical networking.", "url": "https://www.google.com/search?q=rack+scale+AI+systems", "sourceName": "NVIDIA", "sourceUrl": "https://developer.nvidia.com/blog/"},
+            {"title": "KV-Cache Transfer", "description": "Learn protocols and network paths for moving inference state between prefill and decode nodes.", "url": "https://www.google.com/search?q=KV+cache+transfer+prefill+decode", "sourceName": "Google Research", "sourceUrl": "https://research.google/"},
+            {"title": "MX and FP4 Formats", "description": "Compare microscaling and low-precision formats for inference and training efficiency.", "url": "https://www.opencompute.org/documents", "sourceName": "Open Compute Project", "sourceUrl": "https://www.opencompute.org/"},
+            {"title": "Continuous Batching", "description": "Study dynamic request scheduling that improves LLM serving utilization without fixed batch boundaries.", "url": "https://www.google.com/search?q=LLM+continuous+batching", "sourceName": "Ars Technica", "sourceUrl": "https://feeds.arstechnica.com/arstechnica/technology-lab"},
+            {"title": "Model Quantization", "description": "Review post-training quantization and quantization-aware training for lower-memory inference.", "url": "https://www.google.com/search?q=model+quantization+int4+gptq", "sourceName": "AI But Simple", "sourceUrl": "https://www.aibutsimple.com/archive"},
+            {"title": "RDMA for AI Fabrics", "description": "Learn remote direct memory access for low-latency GPU collective communication.", "url": "https://www.google.com/search?q=RDMA+AI+fabric", "sourceName": "IEEE Spectrum", "sourceUrl": "https://spectrum.ieee.org/"},
+            {"title": "Model Parallelism", "description": "Study tensor, pipeline, and expert parallelism for serving models across many accelerators.", "url": "https://www.google.com/search?q=tensor+pipeline+expert+model+parallelism", "sourceName": "NVIDIA", "sourceUrl": "https://developer.nvidia.com/blog/"},
         ]
         payload = {
             "issueDate": issue_date,
             "dateLabel": parsed_date.strftime("%A, %B %-d, %Y"),
             "url": issue_url,
             "topNews": (personalized["topNews"] if personalized else top_stories)[:5],
+            "topNewsBackup": (personalized["topNews"] if personalized else top_stories)[5:20],
             "technologyToLearn": (personalized["technologyToLearn"] if personalized else learn_topics)[:5],
+            "technologyToLearnBackup": (personalized["technologyToLearn"] if personalized else learn_topics)[5:20],
             "stories": (personalized["topNews"] if personalized else top_stories)[:5],
         }
         OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
