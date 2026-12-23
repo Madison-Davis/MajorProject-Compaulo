@@ -124,3 +124,24 @@ body.globe-fullscreen { height: 100dvh !important; width: 100%; overflow: hidden
 /* The Spline artwork ends above its 16:9 canvas boundary. Offset that blank
    lower band so the section gap starts near the visible artwork instead. */
 .cortex-page:not(.globe-fullscreen) #home .map-bleed { margin-bottom: -18vw; }
+
+@media (max-width: 700px) {
+  .cortex-page:not(.globe-fullscreen) main {
+    gap: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .cortex-page:not(.globe-fullscreen) main > #home {
+    padding-top: 6rem;
+  }
+
+  .cortex-page:not(.globe-fullscreen) #home .map-bleed {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .cortex-page:not(.globe-fullscreen) .section.reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
