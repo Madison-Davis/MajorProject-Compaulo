@@ -1351,6 +1351,274 @@ p {
 }
 
 /* Newsletter recommendations; product-* names match the existing markup. */
+.daily-newspaper {
+  margin-top: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, var(--card-bg-start), var(--card-bg-mid) 52%, var(--card-bg-end));
+}
+
+.daily-newspaper-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.daily-newspaper-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--color-text-dim);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.daily-newspaper-header h3 {
+  margin: 0;
+  text-align: left;
+  color: var(--color-accent-strong);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.daily-newspaper-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  width: fit-content;
+  margin: 0.75rem auto 0;
+  padding: 4px 5px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.daily-newspaper-tab {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.38rem 1rem;
+  white-space: nowrap;
+  transition: color 200ms ease, background 200ms ease;
+}
+
+.daily-newspaper-tab.is-active {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.daily-newspaper-feedback {
+  display: inline-flex;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.daily-newspaper-interest,
+.daily-newspaper-not-interest {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.daily-newspaper-interest.is-selected {
+  border-color: #74b46a;
+  background: rgb(116 180 106 / 16%);
+  color: #9bd692;
+}
+
+.daily-newspaper-not-interest.is-selected {
+  border-color: #c96e6e;
+  background: rgb(201 110 110 / 16%);
+  color: #df9696;
+}
+
+.daily-newspaper-source-link {
+  display: inline;
+  margin-left: 0.25rem;
+  color: var(--color-text-dim) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700;
+}
+
+.daily-newspaper-section {
+  border-bottom: 1px solid var(--card-border);
+}
+
+.daily-newspaper-section:last-child {
+  border-bottom: 0;
+}
+
+.daily-newspaper-section h4 {
+  margin: 0;
+  padding: 1rem 1.25rem 0.5rem;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.daily-newspaper-source {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.daily-newspaper-source:hover {
+  color: var(--color-text);
+}
+
+.daily-newspaper-export-feedback {
+  display: block;
+  margin: 0.75rem 1.25rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.daily-newspaper-export-feedback:hover {
+  border-color: var(--color-border-hover);
+  color: var(--color-text);
+}
+
+.daily-newspaper-main-sources {
+  margin: 2.25rem 0 -1.25rem;
+  color: var(--color-text-dim);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.daily-newspaper-table-wrap {
+  overflow-x: auto;
+}
+
+.daily-newspaper-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.daily-newspaper-table th,
+.daily-newspaper-table td {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--card-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.daily-newspaper-table th {
+  color: var(--color-text-dim);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.daily-newspaper-table th:first-child,
+.daily-newspaper-table td:first-child {
+  width: 25%;
+}
+
+.daily-newspaper-table th:nth-child(2),
+.daily-newspaper-table td:nth-child(2) {
+  width: 43%;
+}
+
+.daily-newspaper-table th:nth-child(3),
+.daily-newspaper-table td:nth-child(3) {
+  width: 14%;
+}
+
+.daily-newspaper-table th:nth-child(4),
+.daily-newspaper-table td:nth-child(4),
+.daily-newspaper-table th:nth-child(5),
+.daily-newspaper-table td:nth-child(5) {
+  width: 8%;
+  text-align: center;
+}
+
+.daily-newspaper-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.daily-newspaper-table tbody tr {
+  transition: opacity var(--transition), background var(--transition);
+}
+
+.daily-newspaper-table tbody tr.is-read {
+  opacity: 0.58;
+}
+
+.daily-newspaper-table td a {
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.daily-newspaper-table td a:hover {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.daily-newspaper-table td:nth-child(2) {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.daily-newspaper-read-column {
+  text-align: center !important;
+}
+
+.daily-newspaper-check {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent-strong);
+  cursor: pointer;
+}
+
+.daily-newspaper-loading {
+  color: var(--color-text-muted);
+  text-align: center !important;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1440,6 +1708,108 @@ p {
 @media (max-width: 700px) {
   .org-grid {
     grid-template-columns: 1fr;
+  }
+
+  .daily-newspaper-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .daily-newspaper-tabs {
+    max-width: calc(100% - 1.5rem);
+  }
+
+  .daily-newspaper-tab {
+    min-height: 44px;
+    padding-inline: 0.75rem;
+  }
+
+  .daily-newspaper-table-wrap {
+    overflow: visible;
+  }
+
+  .daily-newspaper-table,
+  .daily-newspaper-table tbody,
+  .daily-newspaper-table tr,
+  .daily-newspaper-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .daily-newspaper-table thead {
+    display: none;
+  }
+
+  .daily-newspaper-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0.25rem 0;
+  }
+
+  .daily-newspaper-table td,
+  .daily-newspaper-table th {
+    width: auto !important;
+  }
+
+  .daily-newspaper-table td {
+    border-bottom: 0;
+    padding: 0.55rem 1rem;
+  }
+
+  .daily-newspaper-table td:nth-child(1),
+  .daily-newspaper-table td:nth-child(2),
+  .daily-newspaper-table td:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .daily-newspaper-table td:nth-child(1) {
+    padding-top: 0.9rem;
+  }
+
+  .daily-newspaper-table td:nth-child(2) {
+    line-height: 1.55;
+  }
+
+  .daily-newspaper-table td:nth-child(3) {
+    padding-top: 0.35rem;
+  }
+
+  .daily-newspaper-table td:nth-child(4),
+  .daily-newspaper-table td:nth-child(5) {
+    padding-top: 0.45rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .daily-newspaper-table td:nth-child(4)::before,
+  .daily-newspaper-table td:nth-child(5)::before {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--color-text-dim);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .daily-newspaper-table td:nth-child(4)::before {
+    content: "Read Yes";
+  }
+
+  .daily-newspaper-table td:nth-child(5)::before {
+    content: "Read No";
+  }
+
+  .daily-newspaper-interest,
+  .daily-newspaper-not-interest {
+    width: 44px;
+    height: 44px;
+  }
+
+  .daily-newspaper-export-feedback {
+    min-height: 44px;
+    margin-inline: auto;
   }
 
   .cortex-stats {

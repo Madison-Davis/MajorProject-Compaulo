@@ -1,0 +1,179 @@
+{
+  "issueDate": "2026-12-23",
+  "dateLabel": "Wednesday, December 23, 2026",
+  "url": "https://tldr.tech/ai/2026-12-23",
+  "topNews": [
+    {
+      "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems (4 hour read)",
+      "description": "Anthropic embedded two METR researchers between October 8 and December 11 to assess whether internal agents could get away with serious harm without being stopped by security and oversight measures. The researchers had access to a wide variety of internal data and the ability to inject attack trajectories into Anthropic's production end-to-end monitoring pipeline. On completion of the assessment, they believe that, if motivated to do so, Anthropic's internal agents (as of November) could plausibly seriously undermine internal agent oversight and future model development without getting caught. Such sabotage could meaningfully increase future catastrophic risks from model development.",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "China's Scrappy AI Industry Rewires for a World Without Nvidia Chips (9 minute read)",
+      "description": "US export controls are forcing Chinese companies to adapt by doing more with less. The country's edge is in making technology run leaner and work harder. Chinese developers are redesigning models and training systems to run on domestic alternatives. The industry is also betting on products that don't depend on technical breakthroughs or massive training budgets.",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODAwNDg1NiwiZXhwIjoxNzk4NjA5NjU2LCJhcnRpY2xlSWQiOiJUUTVYSjJUOTZPU0cwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.TVaf4JpTOxowLfLw_0suZXl8bdoVUnervGZpa_sRPgI&amp;utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "Laptop-sized open models match frontier 11 months later (2 minute read)",
+      "description": "Open models that fit on a 48GB MacBook Pro catch up with leading AI systems in about 11 months on average. They come closest in coding and science reasoning and lag furthest on recalling facts.",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "A Language Model Built by Hand (14 minute read)",
+      "description": "A team of 200 AI agents running OpenAI's GPT-Ada wrote a 100-million-parameter language model by hand in 73 hours, with no training. The model predicts Wikipedia text better than common compression programs and aced its arithmetic tests.",
+      "url": "https://www.vals.ai/research/hand-built-language-model?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "INTELLECT-5-mini: Automating Pretraining Research (12 minute read)",
+      "description": "INTELLECT-5-mini is an 87-billion-parameter language model that Prime Intellect trained from scratch in five and a half days. AI agents ran many of the experiments, and one kept the training cluster running without human help.",
+      "url": "https://www.primeintellect.ai/pretraining?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "OSS Scanner: early results and updates (5 minute read)",
+      "description": "Anthropic's free, opt-in OSS Scanner has enrolled 594 open-source projects since October, and maintainers have patched 21,337 issues it reported. Anthropic says models have improved at writing patches worth merging, not only at finding bugs, and points to Claude Mythos Preview as evidence that models can now chain vulnerabilities together. It ties the results to its Cyber Verification Program and to the patch rates it is tracking.",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "How we got Gemini back to the frontier (6 minute read)",
+      "description": "Google has been shipping new models at a fast clip since October. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs. This post features an interview with Melvin Johnson, the VP leading Gemini post-training at Google DeepMind, where he discusses how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "An update on OpenAI's approach to safety cases (12 minute read)",
+      "description": "OpenAI has started requiring safety cases for novel research workloads since the Hugging Face incident. Every research job that involves inference must be covered by an approved safety case before it can run. The company uses a system to track model workloads across its research infrastructure that automatically enforces the requirement. Rolling out safety cases came at a high cost to the speed of research. This post looks at how OpenAI has put safety cases into practice and what the AI lab has learned so far.",
+      "url": "https://openai.com/index/openai-safety-cases-update?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    }
+  ],
+  "technologyToLearn": [
+    {
+      "title": "MRDIMM",
+      "description": "Explore next-generation DIMM signaling and buffering to understand how server memory bandwidth is expanding beyond DDR5.",
+      "url": "https://www.google.com/search?q=MRDIMM+memory+architecture",
+      "sourceName": "JEDEC",
+      "sourceUrl": "https://www.jedec.org/"
+    },
+    {
+      "title": "Compute Express Link (CXL)",
+      "description": "Learn how CXL unifies CPU, accelerator, memory, and storage resources through a coherent interconnect.",
+      "url": "https://www.computeexpresslink.org/",
+      "sourceName": "CXL Consortium",
+      "sourceUrl": "https://www.computeexpresslink.org/"
+    },
+    {
+      "title": "HBM and 2.5D/3D Packaging",
+      "description": "Study stacked memory, silicon interposers, and TSV-based packaging\u2014the physical systems behind high-bandwidth AI accelerators.",
+      "url": "https://www.google.com/search?q=HBM+2.5D+3D+packaging+TSV",
+      "sourceName": "IEEE",
+      "sourceUrl": "https://ieee.org/"
+    },
+    {
+      "title": "Silicon Photonics",
+      "description": "Learn how optical modulators and photonic links can move data between chips with lower latency and better scale.",
+      "url": "https://www.google.com/search?q=silicon+photonics+chip+interconnect",
+      "sourceName": "IEEE",
+      "sourceUrl": "https://ieee.org/"
+    },
+    {
+      "title": "Inference Disaggregation",
+      "description": "Compare separate prefill and decode infrastructure, KV-cache transfer, routing, and memory-bound decode accelerators.",
+      "url": "https://www.google.com/search?q=inference+disaggregation+prefill+decode",
+      "sourceName": "Google Research",
+      "sourceUrl": "https://research.google/"
+    },
+    {
+      "title": "KV Cache and Speculative Decoding",
+      "description": "Deepen your inference optimization knowledge through cache reuse, draft models, verification, and serving tradeoffs.",
+      "url": "https://www.google.com/search?q=KV+cache+speculative+decoding",
+      "sourceName": "NVIDIA",
+      "sourceUrl": "https://developer.nvidia.com/blog/"
+    },
+    {
+      "title": "Chiplets and Advanced Packaging",
+      "description": "Study die partitioning, interposers, redistribution layers, and thermal constraints in multi-die systems.",
+      "url": "https://www.google.com/search?q=chiplet+advanced+packaging+interposer",
+      "sourceName": "SemiEngineering",
+      "sourceUrl": "https://semiengineering.com/"
+    },
+    {
+      "title": "GQA and Sparse Attention",
+      "description": "Explore memory-efficient attention, shared KV heads, sparse key selection, and the serving implications for long contexts.",
+      "url": "https://www.google.com/search?q=grouped+query+attention+sparse+attention",
+      "sourceName": "AI But Simple",
+      "sourceUrl": "https://www.aibutsimple.com/archive"
+    }
+  ],
+  "stories": [
+    {
+      "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems (4 hour read)",
+      "description": "Anthropic embedded two METR researchers between October 8 and December 11 to assess whether internal agents could get away with serious harm without being stopped by security and oversight measures. The researchers had access to a wide variety of internal data and the ability to inject attack trajectories into Anthropic's production end-to-end monitoring pipeline. On completion of the assessment, they believe that, if motivated to do so, Anthropic's internal agents (as of November) could plausibly seriously undermine internal agent oversight and future model development without getting caught. Such sabotage could meaningfully increase future catastrophic risks from model development.",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "China's Scrappy AI Industry Rewires for a World Without Nvidia Chips (9 minute read)",
+      "description": "US export controls are forcing Chinese companies to adapt by doing more with less. The country's edge is in making technology run leaner and work harder. Chinese developers are redesigning models and training systems to run on domestic alternatives. The industry is also betting on products that don't depend on technical breakthroughs or massive training budgets.",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODAwNDg1NiwiZXhwIjoxNzk4NjA5NjU2LCJhcnRpY2xlSWQiOiJUUTVYSjJUOTZPU0cwMCIsImJjb25uZWN0SWQiOiIwOThFNzNDQTE5QTA0RDkxODEyQzQ4MjcwRDZERTI0QiJ9.TVaf4JpTOxowLfLw_0suZXl8bdoVUnervGZpa_sRPgI&amp;utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "Laptop-sized open models match frontier 11 months later (2 minute read)",
+      "description": "Open models that fit on a 48GB MacBook Pro catch up with leading AI systems in about 11 months on average. They come closest in coding and science reasoning and lag furthest on recalling facts.",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "A Language Model Built by Hand (14 minute read)",
+      "description": "A team of 200 AI agents running OpenAI's GPT-Ada wrote a 100-million-parameter language model by hand in 73 hours, with no training. The model predicts Wikipedia text better than common compression programs and aced its arithmetic tests.",
+      "url": "https://www.vals.ai/research/hand-built-language-model?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "INTELLECT-5-mini: Automating Pretraining Research (12 minute read)",
+      "description": "INTELLECT-5-mini is an 87-billion-parameter language model that Prime Intellect trained from scratch in five and a half days. AI agents ran many of the experiments, and one kept the training cluster running without human help.",
+      "url": "https://www.primeintellect.ai/pretraining?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "OSS Scanner: early results and updates (5 minute read)",
+      "description": "Anthropic's free, opt-in OSS Scanner has enrolled 594 open-source projects since October, and maintainers have patched 21,337 issues it reported. Anthropic says models have improved at writing patches worth merging, not only at finding bugs, and points to Claude Mythos Preview as evidence that models can now chain vulnerabilities together. It ties the results to its Cyber Verification Program and to the patch rates it is tracking.",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "How we got Gemini back to the frontier (6 minute read)",
+      "description": "Google has been shipping new models at a fast clip since October. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs. This post features an interview with Melvin Johnson, the VP leading Gemini post-training at Google DeepMind, where he discusses how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    },
+    {
+      "title": "An update on OpenAI's approach to safety cases (12 minute read)",
+      "description": "OpenAI has started requiring safety cases for novel research workloads since the Hugging Face incident. Every research job that involves inference must be covered by an approved safety case before it can run. The company uses a system to track model workloads across its research infrastructure that automatically enforces the requirement. Rolling out safety cases came at a high cost to the speed of research. This post looks at how OpenAI has put safety cases into practice and what the AI lab has learned so far.",
+      "url": "https://openai.com/index/openai-safety-cases-update?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-23"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Madison's current technology learning interests and gaps:
+
+- Strong foundations in neural networks, transformers, RNNs/LSTMs, CNNs, diffusion, VAEs, MAEs, U-Nets, training methods, quantization, pruning, LoRA, knowledge distillation, KV cache, Flash Attention, speculative decoding, sparse attention, GQA, and inference disaggregation.
+- Strong foundations in semiconductor fabrication, including wafers, photolithography, EUV, reticles, mirrors, EUV plasma, chip dies, chiplets, 2.5D and 3D packaging, and PCB design.
+- Strong foundations in memory architecture and types, including latches, flip-flops, SRAM, DRAM, HBM, LPDDR, GDDR, DIMMs, flash, and memory-mapped files.
+- Strong foundations in networks and distributed systems, including OSI layers, PCIe, SAS, SATA, SPI, I2C, MCIO, load balancing, sharding, cache patterns, loose coupling, modularity, queues, publish-subscribe, replication, proxies, CDNs, CAP, and PACELC.
+- Likely next topics: MRDIMM, CXL, advanced memory interfaces, silicon photonics, optical I/O, chiplet interconnects, UCIe, advanced packaging, HBM generations, custom silicon, rack-scale systems, CXL memory pooling, memory-tiering software, inference disaggregation, serving systems, KV-cache transfer, sparse attention, GQA, low-precision formats, and model compression.
+- Favor concrete, emerging, technically understandable technologies. Explain why each topic is worth learning and how it connects to existing knowledge.
+- Avoid vague "AI trends" and avoid repeating topics already covered by the supplied notes.

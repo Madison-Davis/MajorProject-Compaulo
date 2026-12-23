@@ -1,0 +1,49 @@
+name: Update Cortex daily newspaper
+
+on:
+  schedule:
+    - cron: "0 14 * * *"
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  update-newspaper:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check Pacific time
+        id: pacific
+        env:
+          TZ: America/Los_Angeles
+        run: |
+          HOUR="$(date +%H)"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$HOUR" = "07" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Update TLDR newspaper
+        if: steps.pacific.outputs.run == 'true'
+        env:
+          GITHUB_MODELS_TOKEN: ${{ github.token }}
+        run: python3 cortex/scripts/update-tldr-ai.py
+
+      - name: Commit and trigger deployment
+        if: steps.pacific.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cortex/cortex-content/tldr-ai.json
+          if git diff --cached --quiet; then
+            echo "Newspaper is unchanged."
+            exit 0
+          fi
+          git commit -m "Update daily Cortex newspaper"
+          git push

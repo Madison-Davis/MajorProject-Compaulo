@@ -238,6 +238,63 @@
         <h2 class="section-title">GET THE LATEST NEWS</h2>
         <p class="section-intro">A few recommended reads for the latest in technology, AI research, and engineering.</p>
 
+        <div class="daily-newspaper" aria-live="polite">
+          <div class="daily-newspaper-header">
+            <div>
+              <span class="daily-newspaper-kicker">TLDR AI DAILY</span>
+              <h3 id="daily-newspaper-date">Loading today's newspaper...</h3>
+            </div>
+          </div>
+          <button type="button" id="daily-newspaper-export-feedback" class="daily-newspaper-export-feedback">Export feedback for the daily AI</button>
+          <div class="daily-newspaper-tabs" role="tablist" aria-label="Daily newspaper sections">
+            <button type="button" class="daily-newspaper-tab is-active" role="tab" aria-selected="true" aria-controls="daily-newspaper-top-news" data-newspaper-tab="top-news">Top News</button>
+            <button type="button" class="daily-newspaper-tab" role="tab" aria-selected="false" aria-controls="daily-newspaper-tech-learning" data-newspaper-tab="technology-to-learn">Tech to Learn</button>
+          </div>
+          <div id="daily-newspaper-top-news" class="daily-newspaper-section" role="tabpanel">
+            <h4>Top News and Things to Note</h4>
+          <div class="daily-newspaper-table-wrap">
+            <table class="daily-newspaper-table">
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Source</th>
+                  <th scope="col" class="daily-newspaper-read-column">Read Yes</th>
+                  <th scope="col" class="daily-newspaper-read-column">Read No</th>
+                </tr>
+              </thead>
+              <tbody id="daily-newspaper-rows">
+                <tr>
+                  <td colspan="5" class="daily-newspaper-loading">Loading today's stories...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          <div id="daily-newspaper-tech-learning" class="daily-newspaper-section" role="tabpanel" hidden>
+            <h4>Technology I Should Learn</h4>
+            <div class="daily-newspaper-table-wrap">
+              <table class="daily-newspaper-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Source</th>
+                    <th scope="col" class="daily-newspaper-read-column">Read Yes</th>
+                    <th scope="col" class="daily-newspaper-read-column">Read No</th>
+                  </tr>
+                </thead>
+                <tbody id="daily-newspaper-learning-rows">
+                  <tr>
+                    <td colspan="5" class="daily-newspaper-loading">Loading learning recommendations...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <p class="daily-newspaper-main-sources">MAIN SOURCES</p>
         <div class="product-grid">
           <article class="product-card reveal">
             <span class="product-category">INDUSTRY</span>
@@ -268,6 +325,144 @@
   <!--------------------------------------------
     SCRIPTS
     -------------------------------------------->
+
+  <script>
+    (function () {
+      var rows = document.getElementById("daily-newspaper-rows");
+      var learningRows = document.getElementById("daily-newspaper-learning-rows");
+      var dateLabel = document.getElementById("daily-newspaper-date");
+      var sourceLink = document.getElementById("daily-newspaper-source");
+      if (!rows) return;
+
+      function renderStories(tableBody, stories, issue, sectionName) {
+        tableBody.replaceChildren();
+        (stories || []).forEach(function (story) {
+          var tr = document.createElement("tr");
+          var titleCell = document.createElement("td");
+          var descriptionCell = document.createElement("td");
+          var sourceCell = document.createElement("td");
+          var readYesCell = document.createElement("td");
+          var readNoCell = document.createElement("td");
+          var interestedButton = document.createElement("button");
+          var notInterestedButton = document.createElement("button");
+          var feedbackKey = "cortex-feedback:" + sectionName + ":" + story.title;
+          var currentFeedback = localStorage.getItem(feedbackKey);
+
+          titleCell.textContent = story.title;
+          descriptionCell.textContent = story.description;
+          if (story.sourceName && story.sourceUrl) {
+            var source = document.createElement("a");
+            source.className = "daily-newspaper-source-link";
+            source.href = story.sourceUrl;
+            source.target = "_blank";
+            source.rel = "noopener noreferrer";
+            source.textContent = story.sourceName;
+            sourceCell.appendChild(source);
+          } else {
+            sourceCell.textContent = "—";
+          }
+
+          interestedButton.type = "button";
+          interestedButton.className = "daily-newspaper-interest";
+          interestedButton.textContent = "✓";
+          interestedButton.setAttribute("aria-label", "Interested in " + story.title);
+          notInterestedButton.type = "button";
+          notInterestedButton.className = "daily-newspaper-not-interest";
+          notInterestedButton.textContent = "×";
+          notInterestedButton.setAttribute("aria-label", "Not interested in " + story.title);
+
+          interestedButton.classList.toggle("is-selected", currentFeedback === "interested");
+          notInterestedButton.classList.toggle("is-selected", currentFeedback === "not-interested");
+          tr.classList.toggle("is-read", currentFeedback === "interested");
+
+          interestedButton.addEventListener("click", function () {
+            var nextFeedback = currentFeedback === "interested" ? null : "interested";
+            if (nextFeedback) localStorage.setItem(feedbackKey, nextFeedback);
+            else localStorage.removeItem(feedbackKey);
+            currentFeedback = nextFeedback;
+            interestedButton.classList.toggle("is-selected", nextFeedback === "interested");
+            notInterestedButton.classList.remove("is-selected");
+            tr.classList.toggle("is-read", nextFeedback === "interested");
+          });
+          notInterestedButton.addEventListener("click", function () {
+            var nextFeedback = currentFeedback === "not-interested" ? null : "not-interested";
+            if (nextFeedback) localStorage.setItem(feedbackKey, nextFeedback);
+            else localStorage.removeItem(feedbackKey);
+            currentFeedback = nextFeedback;
+            notInterestedButton.classList.toggle("is-selected", nextFeedback === "not-interested");
+            interestedButton.classList.remove("is-selected");
+            tr.classList.toggle("is-read", false);
+          });
+          readYesCell.className = "daily-newspaper-read";
+          readYesCell.appendChild(interestedButton);
+          readNoCell.className = "daily-newspaper-read";
+          readNoCell.appendChild(notInterestedButton);
+
+          tr.appendChild(titleCell);
+          tr.appendChild(descriptionCell);
+          tr.appendChild(sourceCell);
+          tr.appendChild(readYesCell);
+          tr.appendChild(readNoCell);
+          tableBody.appendChild(tr);
+        });
+      }
+
+      fetch("cortex-content/tldr-ai.json", { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("The daily newspaper could not be loaded.");
+          return response.json();
+        })
+        .then(function (issue) {
+          if (dateLabel) dateLabel.textContent = issue.dateLabel || "Latest TLDR AI issue";
+          if (sourceLink && issue.url) sourceLink.href = issue.url;
+          renderStories(rows, issue.topNews || issue.stories || [], issue, "top-news");
+          if (learningRows) {
+            renderStories(learningRows, issue.technologyToLearn || [], issue, "technology-to-learn");
+          }
+
+          document.querySelectorAll("[data-newspaper-tab]").forEach(function (tab) {
+            tab.addEventListener("click", function () {
+              var selected = tab.getAttribute("data-newspaper-tab");
+              document.querySelectorAll("[data-newspaper-tab]").forEach(function (candidate) {
+                var active = candidate === tab;
+                candidate.classList.toggle("is-active", active);
+                candidate.setAttribute("aria-selected", active ? "true" : "false");
+              });
+              document.getElementById("daily-newspaper-top-news").hidden = selected !== "top-news";
+              document.getElementById("daily-newspaper-tech-learning").hidden = selected !== "technology-to-learn";
+            });
+          });
+
+          var exportButton = document.getElementById("daily-newspaper-export-feedback");
+          if (exportButton) {
+            exportButton.addEventListener("click", function () {
+              var feedback = { interested: [], notInterested: [] };
+              for (var i = 0; i < localStorage.length; i++) {
+                var key = localStorage.key(i);
+                if (!key || key.indexOf("cortex-feedback:") !== 0) continue;
+                var value = localStorage.getItem(key);
+                var label = key.substring("cortex-feedback:".length);
+                if (value === "interested") feedback.interested.push(label);
+                if (value === "not-interested") feedback.notInterested.push(label);
+              }
+              var blob = new Blob([JSON.stringify(feedback, null, 2) + "\n"], { type: "application/json" });
+              var url = URL.createObjectURL(blob);
+              var download = document.createElement("a");
+              download.href = url;
+              download.download = "news-feedback.json";
+              download.click();
+              URL.revokeObjectURL(url);
+            });
+          }
+        })
+        .catch(function () {
+          rows.innerHTML = '<tr><td colspan="5" class="daily-newspaper-loading">No TLDR AI issue is available yet.</td></tr>';
+          if (learningRows) {
+            learningRows.innerHTML = '<tr><td colspan="5" class="daily-newspaper-loading">No learning recommendations are available yet.</td></tr>';
+          }
+        });
+    }());
+  </script>
 
   <!-- Page Transitions, Scroll Reveal, Smooth Scroll -->
   <script>
