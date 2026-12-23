@@ -260,7 +260,7 @@
                   <th scope="col">Description</th>
                   <th scope="col">Source</th>
                   <th scope="col" class="daily-newspaper-read-column">Read Yes</th>
-                  <th scope="col" class="daily-newspaper-read-column">Read No</th>
+                  <th scope="col" class="daily-newspaper-read-column">Refresh</th>
                 </tr>
               </thead>
               <tbody id="daily-newspaper-rows">
@@ -281,7 +281,7 @@
                     <th scope="col">Description</th>
                     <th scope="col">Source</th>
                     <th scope="col" class="daily-newspaper-read-column">Read Yes</th>
-                    <th scope="col" class="daily-newspaper-read-column">Read No</th>
+                    <th scope="col" class="daily-newspaper-read-column">Refresh</th>
                   </tr>
                 </thead>
                 <tbody id="daily-newspaper-learning-rows">
@@ -344,7 +344,7 @@
           var readYesCell = document.createElement("td");
           var readNoCell = document.createElement("td");
           var interestedButton = document.createElement("button");
-          var notInterestedButton = document.createElement("button");
+          var refreshButton = document.createElement("button");
           var feedbackKey = "cortex-feedback:" + sectionName + ":" + story.title;
           var currentFeedback = localStorage.getItem(feedbackKey);
 
@@ -366,13 +366,13 @@
           interestedButton.className = "daily-newspaper-interest";
           interestedButton.textContent = "✓";
           interestedButton.setAttribute("aria-label", "Interested in " + story.title);
-          notInterestedButton.type = "button";
-          notInterestedButton.className = "daily-newspaper-not-interest";
-          notInterestedButton.textContent = "×";
-          notInterestedButton.setAttribute("aria-label", "Not interested in " + story.title);
+          refreshButton.type = "button";
+          refreshButton.className = "daily-newspaper-refresh";
+          refreshButton.textContent = "↻";
+          refreshButton.setAttribute("aria-label", "Refresh article recommendations instead of " + story.title);
 
           interestedButton.classList.toggle("is-selected", currentFeedback === "interested");
-          notInterestedButton.classList.toggle("is-selected", currentFeedback === "not-interested");
+          refreshButton.classList.toggle("is-selected", currentFeedback === "refresh");
           tr.classList.toggle("is-read", currentFeedback === "interested");
 
           interestedButton.addEventListener("click", function () {
@@ -381,22 +381,22 @@
             else localStorage.removeItem(feedbackKey);
             currentFeedback = nextFeedback;
             interestedButton.classList.toggle("is-selected", nextFeedback === "interested");
-            notInterestedButton.classList.remove("is-selected");
+            refreshButton.classList.remove("is-selected");
             tr.classList.toggle("is-read", nextFeedback === "interested");
           });
-          notInterestedButton.addEventListener("click", function () {
-            var nextFeedback = currentFeedback === "not-interested" ? null : "not-interested";
+          refreshButton.addEventListener("click", function () {
+            var nextFeedback = currentFeedback === "refresh" ? null : "refresh";
             if (nextFeedback) localStorage.setItem(feedbackKey, nextFeedback);
             else localStorage.removeItem(feedbackKey);
             currentFeedback = nextFeedback;
-            notInterestedButton.classList.toggle("is-selected", nextFeedback === "not-interested");
+            refreshButton.classList.toggle("is-selected", nextFeedback === "refresh");
             interestedButton.classList.remove("is-selected");
             tr.classList.toggle("is-read", false);
           });
           readYesCell.className = "daily-newspaper-read";
           readYesCell.appendChild(interestedButton);
           readNoCell.className = "daily-newspaper-read";
-          readNoCell.appendChild(notInterestedButton);
+          readNoCell.appendChild(refreshButton);
 
           tr.appendChild(titleCell);
           tr.appendChild(descriptionCell);
@@ -436,14 +436,14 @@
           var exportButton = document.getElementById("daily-newspaper-export-feedback");
           if (exportButton) {
             exportButton.addEventListener("click", function () {
-              var feedback = { interested: [], notInterested: [] };
+              var feedback = { interested: [], refresh: [] };
               for (var i = 0; i < localStorage.length; i++) {
                 var key = localStorage.key(i);
                 if (!key || key.indexOf("cortex-feedback:") !== 0) continue;
                 var value = localStorage.getItem(key);
                 var label = key.substring("cortex-feedback:".length);
                 if (value === "interested") feedback.interested.push(label);
-                if (value === "not-interested") feedback.notInterested.push(label);
+                if (value === "refresh") feedback.refresh.push(label);
               }
               var blob = new Blob([JSON.stringify(feedback, null, 2) + "\n"], { type: "application/json" });
               var url = URL.createObjectURL(blob);

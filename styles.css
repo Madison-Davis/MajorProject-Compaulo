@@ -830,8 +830,32 @@ p {
   }
 
   .card-grid.three {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
+    gap: 0.5rem;
+  }
+
+  .overview-card {
+    min-height: 235px;
+    padding: 1.1rem 0.7rem 1rem;
+  }
+
+  .overview-meta {
+    gap: 0.45rem;
+    font-size: 0.95rem;
+  }
+
+  .overview-line {
+    width: 20px;
+  }
+
+  .overview-card h3 {
+    font-size: clamp(0.88rem, 3.5vw, 1.15rem);
+  }
+
+  .overview-card > p:last-child {
+    font-size: clamp(0.68rem, 2.5vw, 0.82rem);
+    line-height: 1.42;
   }
 
   .project-group-tabs {
@@ -1434,7 +1458,7 @@ p {
 }
 
 .daily-newspaper-interest,
-.daily-newspaper-not-interest {
+.daily-newspaper-refresh {
   display: grid;
   width: 28px;
   height: 28px;
@@ -1455,7 +1479,7 @@ p {
   color: #9bd692;
 }
 
-.daily-newspaper-not-interest.is-selected {
+.daily-newspaper-refresh.is-selected {
   border-color: #c96e6e;
   background: rgb(201 110 110 / 16%);
   color: #df9696;
@@ -1810,11 +1834,11 @@ p {
   }
 
   .daily-newspaper-table td:nth-child(5)::before {
-    content: "Read No";
+    content: "Refresh";
   }
 
   .daily-newspaper-interest,
-  .daily-newspaper-not-interest {
+  .daily-newspaper-refresh {
     width: 44px;
     height: 44px;
   }

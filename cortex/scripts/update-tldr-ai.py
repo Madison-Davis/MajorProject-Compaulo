@@ -78,7 +78,7 @@ def parse_issue(issue_url):
             "sourceName": "TLDR AI",
             "sourceUrl": issue_url,
         })
-        if len(stories) == 8:
+        if len(stories) == 5:
             break
 
     if not stories:
@@ -112,7 +112,7 @@ def personalize_with_github_models(top_stories):
         "Return only valid JSON with this shape: "
         '{"topNews":[{"title":"...","description":"...","url":"..."}],'
         '"technologyToLearn":[{"title":"...","description":"...","url":"..."}]}. '
-        "Use 8 items in each list. "
+        "Use exactly 5 items in each list. "
         "For topNews, rank the supplied TLDR AI stories by importance to Madison and keep factual descriptions concise. "
         "For technologyToLearn, recommend technologies he should learn next based on the learning profile. "
         "For every item, include sourceName and sourceUrl so the reader can verify it. "
@@ -151,7 +151,7 @@ def personalize_with_github_models(top_stories):
         content = re.sub(r"^```(?:json)?\s*", "", content)
         content = re.sub(r"\s*```$", "", content)
     personalized = json.loads(content)
-    if len(personalized.get("topNews", [])) != 8 or len(personalized.get("technologyToLearn", [])) != 8:
+    if len(personalized.get("topNews", [])) != 5 or len(personalized.get("technologyToLearn", [])) != 5:
         raise RuntimeError("GitHub Models returned an unexpected newspaper shape.")
     return personalized
 
@@ -229,9 +229,9 @@ def main():
             "issueDate": issue_date,
             "dateLabel": parsed_date.strftime("%A, %B %-d, %Y"),
             "url": issue_url,
-            "topNews": personalized["topNews"] if personalized else top_stories,
-            "technologyToLearn": personalized["technologyToLearn"] if personalized else learn_topics,
-            "stories": personalized["topNews"] if personalized else top_stories,
+            "topNews": (personalized["topNews"] if personalized else top_stories)[:5],
+            "technologyToLearn": (personalized["technologyToLearn"] if personalized else learn_topics)[:5],
+            "stories": (personalized["topNews"] if personalized else top_stories)[:5],
         }
         OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
