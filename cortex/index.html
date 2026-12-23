@@ -336,7 +336,18 @@
 
       function renderStories(tableBody, stories, issue, sectionName, suppliedBackup) {
         tableBody.replaceChildren();
+        var lastSourceGroup = "";
         (stories || []).forEach(function (story) {
+          if (sectionName === "top-news" && story.sourceName && story.sourceName !== lastSourceGroup) {
+            lastSourceGroup = story.sourceName;
+            var groupRow = document.createElement("tr");
+            groupRow.className = "daily-newspaper-source-group";
+            var groupCell = document.createElement("td");
+            groupCell.colSpan = 5;
+            groupCell.textContent = story.sourceName;
+            groupRow.appendChild(groupCell);
+            tableBody.appendChild(groupRow);
+          }
           var tr = document.createElement("tr");
           var titleCell = document.createElement("td");
           var descriptionCell = document.createElement("td");
@@ -394,8 +405,8 @@
             tr.classList.toggle("is-read", false);
 
             if (nextFeedback !== "refresh") return;
-            var activeKey = "cortex-active:" + sectionName;
-            var backupKey = "cortex-backup:" + sectionName;
+            var activeKey = "cortex-active:" + issue.issueDate + ":" + sectionName;
+            var backupKey = "cortex-backup:" + issue.issueDate + ":" + sectionName;
             var backup = suppliedBackup;
             var active = JSON.parse(localStorage.getItem(activeKey) || "null") || stories;
             if (!backup || !backup.length) return;
@@ -430,12 +441,12 @@
         .then(function (issue) {
           if (dateLabel) dateLabel.textContent = issue.dateLabel || "Latest TLDR AI issue";
           if (sourceLink && issue.url) sourceLink.href = issue.url;
-          var topActive = JSON.parse(localStorage.getItem("cortex-active:top-news") || "null") || issue.topNews || issue.stories || [];
-          var topBackup = JSON.parse(localStorage.getItem("cortex-backup:top-news") || "null") || issue.topNewsBackup || [];
+          var topActive = JSON.parse(localStorage.getItem("cortex-active:" + issue.issueDate + ":top-news") || "null") || issue.topNews || issue.stories || [];
+          var topBackup = JSON.parse(localStorage.getItem("cortex-backup:" + issue.issueDate + ":top-news") || "null") || issue.topNewsBackup || [];
           renderStories(rows, topActive, issue, "top-news", topBackup);
           if (learningRows) {
-            var learnActive = JSON.parse(localStorage.getItem("cortex-active:technology-to-learn") || "null") || issue.technologyToLearn || [];
-            var learnBackup = JSON.parse(localStorage.getItem("cortex-backup:technology-to-learn") || "null") || issue.technologyToLearnBackup || [];
+            var learnActive = JSON.parse(localStorage.getItem("cortex-active:" + issue.issueDate + ":technology-to-learn") || "null") || issue.technologyToLearn || [];
+            var learnBackup = JSON.parse(localStorage.getItem("cortex-backup:" + issue.issueDate + ":technology-to-learn") || "null") || issue.technologyToLearnBackup || [];
             renderStories(learningRows, learnActive, issue, "technology-to-learn", learnBackup);
           }
 

@@ -11,7 +11,8 @@ import os
 import urllib.error
 
 
-ARCHIVES_URL = "https://tldr.tech/ai/archives"
+AI_ARCHIVES_URL = "https://tldr.tech/ai/archives"
+HARDWARE_ARCHIVES_URL = "https://tldr.tech/hardware/archives"
 OUTPUT_PATH = Path(__file__).resolve().parents[1] / "cortex-content" / "tldr-ai.json"
 LEARNING_PROFILE_PATH = Path(__file__).resolve().parents[1] / "cortex-content" / "learning-profile.txt"
 FEEDBACK_PATH = Path(__file__).resolve().parents[1] / "cortex-content" / "news-feedback.json"
@@ -40,15 +41,15 @@ def strip_tags(value):
     return re.sub(r"\s+", " ", html.unescape(value)).strip()
 
 
-def get_latest_issue_url():
-    archive_html = fetch(ARCHIVES_URL)
-    match = re.search(r'href="(/ai/\d{4}-\d{2}-\d{2})"', archive_html)
+def get_latest_issue_url(archive_url, newsletter_path):
+    archive_html = fetch(archive_url)
+    match = re.search(r'href="(' + re.escape(newsletter_path) + r'/\d{4}-\d{2}-\d{2})"', archive_html)
     if not match:
-        raise RuntimeError("Could not find the latest TLDR AI issue in the archive.")
+        raise RuntimeError("Could not find the latest TLDR issue in " + archive_url)
     return "https://tldr.tech" + match.group(1)
 
 
-def parse_issue(issue_url):
+def parse_issue(issue_url, source_name):
     issue_html = fetch(issue_url)
     pattern = re.compile(
         r'<article class="mt-3">'
@@ -75,11 +76,10 @@ def parse_issue(issue_url):
             "title": title,
             "description": description,
             "url": url,
-            "sourceName": "TLDR AI",
+            "sourceName": source_name,
             "sourceUrl": issue_url,
         })
-        if len(stories) == 20:
-            break
+        # Keep every story in the latest issue.
 
     if not stories:
         raise RuntimeError("Could not parse stories from the latest TLDR AI issue.")
@@ -110,11 +110,13 @@ def personalize_with_github_models(top_stories):
     prompt = (
         "Create a concise daily technology newspaper for Madison. "
         "Return only valid JSON with this shape: "
-        '{"topNews":[{"title":"...","description":"...","url":"..."}],'
-        '"technologyToLearn":[{"title":"...","description":"...","url":"..."}]}. '
-        "Use exactly 20 items in topNews and 20 items in technologyToLearn. "
-        "For topNews, rank the supplied TLDR AI stories by importance to Madison and keep factual descriptions concise. "
-        "For technologyToLearn, recommend technologies he should learn next based on the learning profile. "
+        '{"topNews":[{"title":"...","description":"...","url":"...","sourceName":"...","sourceUrl":"..."}],'
+        '"topNewsBackup":[...],'
+        '"technologyToLearn":[...],'
+        '"technologyToLearnBackup":[...]}. '
+        "Include every supplied TLDR story in topNews: all TLDR AI stories first, then all TLDR Hardware stories. "
+        "Within each newsletter group, rank stories by importance to Madison. "
+        "For technologyToLearn, recommend at least 20 technologies inspired by IEEE Spectrum, AI But Simple, and the Obsidian learning profile. "
         "For every item, include sourceName and sourceUrl so the reader can verify it. "
         "Use the archive and learning feedback to personalize the ranking. "
         "Prioritize concrete technologies and explain the connection to his existing notes. "
@@ -151,17 +153,23 @@ def personalize_with_github_models(top_stories):
         content = re.sub(r"^```(?:json)?\s*", "", content)
         content = re.sub(r"\s*```$", "", content)
     personalized = json.loads(content)
-    if len(personalized.get("topNews", [])) != 20 or len(personalized.get("technologyToLearn", [])) != 20:
-        raise RuntimeError("GitHub Models returned an unexpected newspaper shape.")
+    if not isinstance(personalized.get("topNews"), list):
+        raise RuntimeError("GitHub Models returned an unexpected Top News shape.")
+    if not isinstance(personalized.get("technologyToLearn"), list):
+        raise RuntimeError("GitHub Models returned an unexpected Technology to Learn shape.")
     return personalized
 
 
 def main():
     try:
-        issue_url = get_latest_issue_url()
-        issue_date = re.search(r"/ai/(\d{4}-\d{2}-\d{2})$", issue_url).group(1)
+        ai_issue_url = get_latest_issue_url(AI_ARCHIVES_URL, "/ai")
+        hardware_issue_url = get_latest_issue_url(HARDWARE_ARCHIVES_URL, "/hardware")
+        ai_issue_date = re.search(r"/ai/(\d{4}-\d{2}-\d{2})$", ai_issue_url).group(1)
+        issue_date = ai_issue_date
         parsed_date = date.fromisoformat(issue_date)
-        top_stories = parse_issue(issue_url)
+        ai_stories = parse_issue(ai_issue_url, "TLDR AI")
+        hardware_stories = parse_issue(hardware_issue_url, "TLDR Hardware")
+        top_stories = ai_stories + hardware_stories
         personalized = None
         try:
             personalized = personalize_with_github_models(top_stories)
@@ -240,12 +248,13 @@ def main():
         payload = {
             "issueDate": issue_date,
             "dateLabel": parsed_date.strftime("%A, %B %-d, %Y"),
-            "url": issue_url,
-            "topNews": (personalized["topNews"] if personalized else top_stories)[:5],
-            "topNewsBackup": (personalized["topNews"] if personalized else top_stories)[5:20],
-            "technologyToLearn": (personalized["technologyToLearn"] if personalized else learn_topics)[:5],
-            "technologyToLearnBackup": (personalized["technologyToLearn"] if personalized else learn_topics)[5:20],
-            "stories": (personalized["topNews"] if personalized else top_stories)[:5],
+            "url": ai_issue_url,
+            "hardwareUrl": hardware_issue_url,
+            "topNews": personalized["topNews"] if personalized else top_stories,
+            "topNewsBackup": personalized.get("topNewsBackup", []) if personalized else [],
+            "technologyToLearn": personalized["technologyToLearn"] if personalized else learn_topics,
+            "technologyToLearnBackup": personalized.get("technologyToLearnBackup", []) if personalized else learn_topics[20:],
+            "stories": personalized["topNews"] if personalized else top_stories,
         }
         OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
