@@ -46,7 +46,7 @@ The Compaulo deployment workflow sends a styled HTML digest to
 `madisondaviiis@gmail.com` after a successful build and deployment.
 Configure this repository secret before enabling the delivery:
 
-- `GMAIL_APP_PASSWORD`: a Google App Password for the sender account.
+- `COMPAULO_EMAIL`: a Google App Password for the sender account.
 
 The recipient can be overridden with the optional `GMAIL_TO` repository
 secret. By default, the sender and recipient are both
