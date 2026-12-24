@@ -145,9 +145,13 @@
     <section
       id="iphone-showcase"
       style="position:relative;width:100%;height:80vh;overflow:hidden;">
-      <video id="iphone-project-video" autoplay loop muted playsinline>
-        <source src="portfolio-content/videos/computer2.mov" type="video/mp4">
-      </video>
+      <!--Spline viewer -->
+      <script type="module" src="https://cdn.spline.design/@splinetool/viewer@2.0.111/build/spline-viewer.js"></script>
+      <spline-viewer
+        id="iphone-spline"
+        url="https://prod.spline.design/EnSrlxtLTabI3u4F/scene.splinecode"
+        style="display:block;width:100%;height:100%;opacity:0;transition:opacity 1s ease-in-out;"
+      ></spline-viewer>
       <!-- Radial black vignette -->
       <div aria-hidden="true"
         style="position:absolute;inset:0;pointer-events:none;z-index:10;background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 28%, transparent 65%, rgba(0,0,0,0.9) 100%), radial-gradient(ellipse at 35% center, transparent 30%, rgba(0,0,0,0.7) 55%, #000 80%);">
@@ -155,6 +159,16 @@
       <!-- Cover bottom 10% of the Spline -->
       <div aria-hidden="true" style="position:absolute;bottom:0;left:0;width:100%;height:7%;background:#000;z-index:20;pointer-events:none;"></div>
     </section>
+    <script>
+      const iphoneViewer = document.getElementById("iphone-spline");
+      if (iphoneViewer) {
+        iphoneViewer.addEventListener("load-complete", () => {
+          requestAnimationFrame(() => {
+            iphoneViewer.style.opacity = "1";
+          });
+        }, { once: true });
+      }
+    </script>
 
     <!-- PROJECTS -->
     <section id="projects" class="section reveal" style="position:relative;z-index:30;">
