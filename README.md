@@ -39,3 +39,15 @@ python3 -m unittest discover -s codex/scripts -p 'test_*.py'
 ```
 
 Chapter buttons expand their subsection list in the sidebar. Subsections (`#####` or `###` headings) display as collapsible panels, with only one open per chapter. Click an open subsection again to minimize it; introductory chapter text appears as Overview.
+
+## Daily Gmail visual
+
+The Compaulo deployment workflow sends a styled HTML digest to
+`madisondaviiis@gmail.com` after a successful build and deployment.
+Configure these repository secrets before enabling the delivery:
+
+- `GMAIL_ADDRESS`: the Gmail account that sends the digest.
+- `GMAIL_APP_PASSWORD`: a Google App Password for that account.
+
+The recipient can be overridden with the optional `GMAIL_TO` repository
+secret. Gmail ordinary account passwords are not accepted for SMTP login.
