@@ -155,10 +155,12 @@ def main():
         return 1
 
     sender = os.environ.get("GMAIL_ADDRESS", "").strip()
-    password = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
     recipient = os.environ.get("GMAIL_TO", DEFAULT_RECIPIENT).strip() or DEFAULT_RECIPIENT
-    if not sender or not password:
-        print("GMAIL_ADDRESS and GMAIL_APP_PASSWORD secrets are required.", file=sys.stderr)
+    if not sender:
+        sender = recipient
+    password = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+    if not password:
+        print("GMAIL_APP_PASSWORD secret is required.", file=sys.stderr)
         return 1
 
     payload = json.loads(NEWSPAPER_PATH.read_text(encoding="utf-8"))

@@ -44,10 +44,12 @@ Chapter buttons expand their subsection list in the sidebar. Subsections (`#####
 
 The Compaulo deployment workflow sends a styled HTML digest to
 `madisondaviiis@gmail.com` after a successful build and deployment.
-Configure these repository secrets before enabling the delivery:
+Configure this repository secret before enabling the delivery:
 
-- `GMAIL_ADDRESS`: the Gmail account that sends the digest.
-- `GMAIL_APP_PASSWORD`: a Google App Password for that account.
+- `GMAIL_APP_PASSWORD`: a Google App Password for the sender account.
 
 The recipient can be overridden with the optional `GMAIL_TO` repository
-secret. Gmail ordinary account passwords are not accepted for SMTP login.
+secret. By default, the sender and recipient are both
+`madisondaviiis@gmail.com`. Set the optional `GMAIL_ADDRESS` repository
+secret to use a different sender. Gmail ordinary account passwords are not
+accepted for SMTP login.
