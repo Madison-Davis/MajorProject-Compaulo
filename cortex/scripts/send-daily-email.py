@@ -100,14 +100,16 @@ def build_html(payload):
 <a href="https://compaulo.com/cortex/" style="display:inline-block;padding:14px 18px;background:#171717;color:#ffffff;text-decoration:none;border-radius:999px;font-size:13px;font-weight:800;">OPEN COMPAULO CORTEX</a>
 </td></tr></table>
 
-<details open style="margin:0 0 12px;border:1px solid #d6d6d6;border-radius:10px;background:#ffffff;">
+<h2 style="margin:24px 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:24px;color:#171717;">Top News</h2>
+
+<details style="margin:0 0 12px;border:1px solid #d6d6d6;border-radius:10px;background:#ffffff;">
 <summary style="cursor:pointer;padding:16px 18px;font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:700;color:#171717;">TLDR AI <span style="float:right;color:#777777;font-family:Arial,Helvetica,sans-serif;font-size:12px;">{len(ai_news)} stories</span></summary>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:0 18px 4px;">
 {ai_cards}
 </table>
 </details>
 
-<details open style="margin:0 0 24px;border:1px solid #d6d6d6;border-radius:10px;background:#ffffff;">
+<details style="margin:0 0 24px;border:1px solid #d6d6d6;border-radius:10px;background:#ffffff;">
 <summary style="cursor:pointer;padding:16px 18px;font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:700;color:#171717;">TLDR Hardware <span style="float:right;color:#777777;font-family:Arial,Helvetica,sans-serif;font-size:12px;">{len(hardware_news)} stories</span></summary>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:0 18px 4px;">
 {hardware_cards}
