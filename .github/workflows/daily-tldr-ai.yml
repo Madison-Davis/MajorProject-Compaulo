@@ -2,8 +2,8 @@ name: Update Cortex daily newspaper
 
 on:
   schedule:
-    - cron: "0 14 * * *"
-    - cron: "0 15 * * *"
+    - cron: "0 12 * * *"
+    - cron: "0 13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,10 +17,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check Pacific time
-        id: pacific
+      - name: Check Eastern time
+        id: eastern
         env:
-          TZ: America/Los_Angeles
+          TZ: America/New_York
         run: |
           HOUR="$(date +%H)"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$HOUR" = "07" ]; then
@@ -30,13 +30,13 @@ jobs:
           fi
 
       - name: Update TLDR newspaper
-        if: steps.pacific.outputs.run == 'true'
+        if: steps.eastern.outputs.run == 'true'
         env:
           GITHUB_MODELS_TOKEN: ${{ github.token }}
         run: python3 cortex/scripts/update-tldr-ai.py
 
       - name: Commit and trigger deployment
-        if: steps.pacific.outputs.run == 'true'
+        if: steps.eastern.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
