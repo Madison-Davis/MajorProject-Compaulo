@@ -1939,13 +1939,21 @@ p {
   }
 
   .portfolio-page #hero-spline {
-    inset: 12% 8% 8%;
-    width: 84%;
-    height: 80%;
+    inset: 14% 4% 10%;
+    width: 92%;
+    height: 76%;
+    max-width: 92vw;
+    margin: 0 auto;
+    transform: scale(0.88);
+    transform-origin: center center;
   }
 
   .portfolio-page #iphone-showcase {
-    height: 46svh !important;
+    width: 92vw;
+    height: 42svh !important;
+    max-width: 92vw;
+    margin-inline: auto;
+    border-radius: 18px;
   }
 
   .portfolio-page #iphone-spline {
@@ -1953,6 +1961,8 @@ p {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    transform: scale(0.92);
+    transform-origin: center center;
   }
 
   .portfolio-page #feature-split {
