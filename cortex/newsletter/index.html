@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../../styles.css">
   <style>
     .newsletter-page { min-height: 100vh; }
-    .newsletter-page main { padding: 11rem 0 5rem; }
+    .newsletter-page main { padding: 7.5rem 0 5rem; }
     .newsletter-page .daily-newspaper { margin-top: 1.25rem; }
     .newsletter-selection-action {
       display: flex;
@@ -45,10 +45,61 @@
       font-size: 1.05rem;
     }
     .newsletter-page details[open] summary { border-bottom: 1px solid var(--card-border); }
-    .newsletter-page .daily-newspaper-section h4 { text-align: left; }
+    .newsletter-page .daily-newspaper-section h4 {
+      text-align: left;
+      font-size: 2rem;
+    }
     .newsletter-page .daily-newspaper-check {
       width: 20px;
       height: 20px;
+    }
+    @media (max-width: 700px) {
+      .newsletter-page main { padding: 6.25rem 0 3rem; }
+      .newsletter-page .container { padding-inline: 0.75rem; }
+      .newsletter-page .section-title {
+        margin-bottom: 0.75rem;
+        font-size: clamp(2.25rem, 11vw, 3.25rem);
+      }
+      .newsletter-page .section-intro {
+        margin-bottom: 1.25rem;
+        line-height: 1.45;
+      }
+      .newsletter-page .daily-newspaper-header { padding: 1.1rem; }
+      .newsletter-page .daily-newspaper-header h3 { line-height: 1.2; }
+      .newsletter-page .daily-newspaper-section h4 {
+        padding-inline: 1rem;
+        font-size: 1.75rem;
+      }
+      .newsletter-page details summary {
+        padding: 1rem;
+        font-size: 1.15rem;
+      }
+      .newsletter-page .daily-newspaper-table tbody tr {
+        grid-template-columns: 1fr auto;
+        gap: 0.15rem 0.5rem;
+        padding: 0.25rem 0 0.5rem;
+      }
+      .newsletter-page .daily-newspaper-table td:nth-child(1),
+      .newsletter-page .daily-newspaper-table td:nth-child(2),
+      .newsletter-page .daily-newspaper-table td:nth-child(3) {
+        grid-column: 1 / -1;
+      }
+      .newsletter-page .daily-newspaper-table td:nth-child(4) {
+        grid-column: 1 / -1;
+        min-height: 44px;
+        align-content: center;
+        text-align: left;
+        border-bottom: 1px solid var(--card-border);
+      }
+      .newsletter-page .daily-newspaper-table td:nth-child(4)::before {
+        content: "Select";
+      }
+      .newsletter-selection-action {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 1rem;
+      }
+      .newsletter-learn-button { width: 100%; }
     }
   </style>
 </head>
@@ -241,7 +292,7 @@
             "TLDR Hardware (" + hardwareStories.length + " stories)";
           renderRows(aiRows, aiStories);
           renderRows(hardwareRows, hardwareStories);
-          renderRows(technologyRows, issue.technologyToLearn || []);
+          renderRows(technologyRows, (issue.technologyToLearn || []).slice(0, 5));
         })
         .catch(function () {
           dateLabel.textContent = "Newsletter unavailable";

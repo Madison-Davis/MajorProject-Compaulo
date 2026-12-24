@@ -77,9 +77,3 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
 
-      - name: Send Gmail daily visual
-        if: ${{ success() }}
-        env:
-          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
-          GMAIL_APP_PASSWORD: ${{ secrets.COMPAULO_EMAIL }}
-        run: python3 cortex/scripts/send-daily-email.py
