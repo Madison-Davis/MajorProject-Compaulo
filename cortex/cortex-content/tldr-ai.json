@@ -40,16 +40,16 @@
       "sourceUrl": "https://tldr.tech/ai/2026-12-23"
     },
     {
-      "title": "OSS Scanner: early results and updates (5 minute read)",
-      "description": "Anthropic's free, opt-in OSS Scanner has enrolled 594 open-source projects since October, and maintainers have patched 21,337 issues it reported. Anthropic says models have improved at writing patches worth merging, not only at finding bugs, and points to Claude Mythos Preview as evidence that models can now chain vulnerabilities together. It ties the results to its Cyber Verification Program and to the patch rates it is tracking.",
-      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026?utm_source=tldrai",
+      "title": "How we got Gemini back to the frontier (6 minute read)",
+      "description": "Google has been shipping new models at a fast clip since October. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs. This post features an interview with Melvin Johnson, the VP leading Gemini post-training at Google DeepMind, where he discusses how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/?utm_source=tldrai",
       "sourceName": "TLDR AI",
       "sourceUrl": "https://tldr.tech/ai/2026-12-23"
     },
     {
-      "title": "How we got Gemini back to the frontier (6 minute read)",
-      "description": "Google has been shipping new models at a fast clip since October. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs. This post features an interview with Melvin Johnson, the VP leading Gemini post-training at Google DeepMind, where he discusses how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/?utm_source=tldrai",
+      "title": "OSS Scanner: early results and updates (5 minute read)",
+      "description": "Anthropic's free, opt-in OSS Scanner has enrolled 594 open-source projects since October, and maintainers have patched 21,337 issues it reported. Anthropic says models have improved at writing patches worth merging, not only at finding bugs, and points to Claude Mythos Preview as evidence that models can now chain vulnerabilities together. It ties the results to its Cyber Verification Program and to the patch rates it is tracking.",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026?utm_source=tldrai",
       "sourceName": "TLDR AI",
       "sourceUrl": "https://tldr.tech/ai/2026-12-23"
     },
@@ -131,16 +131,16 @@
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23"
     },
     {
-      "title": "AMD EPYC 9006 SP8 server CPUs now in production (7 minute read)",
-      "description": "AMD says its EPYC 9006 SP8 server CPUs are in production, with the lead 128-core part ready and partner platforms shipping in the first half of 2027. The Zen 6 line runs 8 to 128 cores at 130W to 400W, carries up to 128 PCIe Gen 6 lanes per socket, and supports DDR5-8000 or MRDIMM-12800, which AMD puts at up to 33% more peak memory bandwidth per socket than EPYC 9005 on DDR5-6400. AMD pitches a dual-socket 9746 at up to 50% more performance per server dollar than a dual Xeon 6980P, and markets the thread density for CPU-based agent sandboxes.",
-      "url": "https://www.amd.com/en/blogs/2026/amd-epyc--9006-sp8-server-cpus-now-in-production.html?utm_source=tldrhardware",
+      "title": "Figure's \"Loop\" Runs Real-World RL Across 400 Humanoids Under One Roof (4 minute read)",
+      "description": "Figure built a facility where 400 of its humanoids wash dishes and load dishwashers around the clock. Every five minutes, each robot uploads its successes and failures to a shared store. Figure fine-tunes its largest models on that data and pushes the updated policies back over the air. Groups of robots can A/B test learning algorithms and reward schemes, and the identical stations give enough statistical power to separate real gains from noise.",
+      "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23"
     },
     {
-      "title": "Figure's \"Loop\" Runs Real-World RL Across 400 Humanoids Under One Roof (4 minute read)",
-      "description": "Figure built a facility where 400 of its humanoids wash dishes and load dishwashers around the clock. Every five minutes, each robot uploads its successes and failures to a shared store. Figure fine-tunes its largest models on that data and pushes the updated policies back over the air. Groups of robots can A/B test learning algorithms and reward schemes, and the identical stations give enough statistical power to separate real gains from noise.",
-      "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale?utm_source=tldrhardware",
+      "title": "AMD EPYC 9006 SP8 server CPUs now in production (7 minute read)",
+      "description": "AMD says its EPYC 9006 SP8 server CPUs are in production, with the lead 128-core part ready and partner platforms shipping in the first half of 2027. The Zen 6 line runs 8 to 128 cores at 130W to 400W, carries up to 128 PCIe Gen 6 lanes per socket, and supports DDR5-8000 or MRDIMM-12800, which AMD puts at up to 33% more peak memory bandwidth per socket than EPYC 9005 on DDR5-6400. AMD pitches a dual-socket 9746 at up to 50% more performance per server dollar than a dual Xeon 6980P, and markets the thread density for CPU-based agent sandboxes.",
+      "url": "https://www.amd.com/en/blogs/2026/amd-epyc--9006-sp8-server-cpus-now-in-production.html?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23"
     },
@@ -382,16 +382,16 @@
       "sourceUrl": "https://tldr.tech/ai/2026-12-23"
     },
     {
-      "title": "OSS Scanner: early results and updates (5 minute read)",
-      "description": "Anthropic's free, opt-in OSS Scanner has enrolled 594 open-source projects since October, and maintainers have patched 21,337 issues it reported. Anthropic says models have improved at writing patches worth merging, not only at finding bugs, and points to Claude Mythos Preview as evidence that models can now chain vulnerabilities together. It ties the results to its Cyber Verification Program and to the patch rates it is tracking.",
-      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026?utm_source=tldrai",
+      "title": "How we got Gemini back to the frontier (6 minute read)",
+      "description": "Google has been shipping new models at a fast clip since October. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs. This post features an interview with Melvin Johnson, the VP leading Gemini post-training at Google DeepMind, where he discusses how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/?utm_source=tldrai",
       "sourceName": "TLDR AI",
       "sourceUrl": "https://tldr.tech/ai/2026-12-23"
     },
     {
-      "title": "How we got Gemini back to the frontier (6 minute read)",
-      "description": "Google has been shipping new models at a fast clip since October. Paid Google AI Ultra subscriptions have more than doubled since Gemini Argon, Carbon, Hydrogen, and Neon began rolling out, and Gemini app usage has hit all-time highs. This post features an interview with Melvin Johnson, the VP leading Gemini post-training at Google DeepMind, where he discusses how his team builds reliable, safe agents, tests with 100,000 Google engineers, and uses daily feedback to stay at the frontier.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/?utm_source=tldrai",
+      "title": "OSS Scanner: early results and updates (5 minute read)",
+      "description": "Anthropic's free, opt-in OSS Scanner has enrolled 594 open-source projects since October, and maintainers have patched 21,337 issues it reported. Anthropic says models have improved at writing patches worth merging, not only at finding bugs, and points to Claude Mythos Preview as evidence that models can now chain vulnerabilities together. It ties the results to its Cyber Verification Program and to the patch rates it is tracking.",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026?utm_source=tldrai",
       "sourceName": "TLDR AI",
       "sourceUrl": "https://tldr.tech/ai/2026-12-23"
     },
@@ -473,16 +473,16 @@
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23"
     },
     {
-      "title": "AMD EPYC 9006 SP8 server CPUs now in production (7 minute read)",
-      "description": "AMD says its EPYC 9006 SP8 server CPUs are in production, with the lead 128-core part ready and partner platforms shipping in the first half of 2027. The Zen 6 line runs 8 to 128 cores at 130W to 400W, carries up to 128 PCIe Gen 6 lanes per socket, and supports DDR5-8000 or MRDIMM-12800, which AMD puts at up to 33% more peak memory bandwidth per socket than EPYC 9005 on DDR5-6400. AMD pitches a dual-socket 9746 at up to 50% more performance per server dollar than a dual Xeon 6980P, and markets the thread density for CPU-based agent sandboxes.",
-      "url": "https://www.amd.com/en/blogs/2026/amd-epyc--9006-sp8-server-cpus-now-in-production.html?utm_source=tldrhardware",
+      "title": "Figure's \"Loop\" Runs Real-World RL Across 400 Humanoids Under One Roof (4 minute read)",
+      "description": "Figure built a facility where 400 of its humanoids wash dishes and load dishwashers around the clock. Every five minutes, each robot uploads its successes and failures to a shared store. Figure fine-tunes its largest models on that data and pushes the updated policies back over the air. Groups of robots can A/B test learning algorithms and reward schemes, and the identical stations give enough statistical power to separate real gains from noise.",
+      "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23"
     },
     {
-      "title": "Figure's \"Loop\" Runs Real-World RL Across 400 Humanoids Under One Roof (4 minute read)",
-      "description": "Figure built a facility where 400 of its humanoids wash dishes and load dishwashers around the clock. Every five minutes, each robot uploads its successes and failures to a shared store. Figure fine-tunes its largest models on that data and pushes the updated policies back over the air. Groups of robots can A/B test learning algorithms and reward schemes, and the identical stations give enough statistical power to separate real gains from noise.",
-      "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale?utm_source=tldrhardware",
+      "title": "AMD EPYC 9006 SP8 server CPUs now in production (7 minute read)",
+      "description": "AMD says its EPYC 9006 SP8 server CPUs are in production, with the lead 128-core part ready and partner platforms shipping in the first half of 2027. The Zen 6 line runs 8 to 128 cores at 130W to 400W, carries up to 128 PCIe Gen 6 lanes per socket, and supports DDR5-8000 or MRDIMM-12800, which AMD puts at up to 33% more peak memory bandwidth per socket than EPYC 9005 on DDR5-6400. AMD pitches a dual-socket 9746 at up to 50% more performance per server dollar than a dual Xeon 6980P, and markets the thread density for CPU-based agent sandboxes.",
+      "url": "https://www.amd.com/en/blogs/2026/amd-epyc--9006-sp8-server-cpus-now-in-production.html?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23"
     },
