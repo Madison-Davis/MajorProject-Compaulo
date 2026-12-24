@@ -97,7 +97,7 @@ def build_html(payload):
 
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 24px;">
 <tr><td align="center">
-<a href="https://compaulo.com/cortex/" style="display:inline-block;padding:14px 18px;background:#171717;color:#ffffff;text-decoration:none;border-radius:999px;font-size:13px;font-weight:800;">OPEN COMPAULO CORTEX</a>
+<a href="https://compaulo.com/cortex/newsletter/" style="display:inline-block;padding:14px 18px;background:#171717;color:#ffffff;text-decoration:none;border-radius:999px;font-size:13px;font-weight:800;">SELECT ARTICLES TO LEARN MORE</a>
 </td></tr></table>
 
 <h2 style="margin:24px 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:24px;color:#171717;">Top News</h2>
@@ -140,7 +140,7 @@ def build_plain(payload):
     lines += [f"- {item.get('title', 'Untitled')}: {item.get('url', '')}" for item in hardware_news]
     lines += ["", "TECHNOLOGY TO LEARN"]
     lines += [f"- {item.get('title', 'Untitled')}: {item.get('url', '')}" for item in learning[:6]]
-    lines += ["", "Open Compaulo Cortex: https://compaulo.com/cortex/"]
+    lines += ["", "Select articles to learn more: https://compaulo.com/cortex/newsletter/"]
     return "\n".join(lines)
 
 

@@ -1663,6 +1663,12 @@ p {
   text-align: center !important;
 }
 
+.newsletter-page-action {
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0 0;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

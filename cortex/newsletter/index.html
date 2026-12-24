@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compaulo Cortex - Newsletter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .newsletter-page { min-height: 100vh; }
+    .newsletter-page main { padding: 11rem 0 5rem; }
+    .newsletter-page .daily-newspaper { margin-top: 1.25rem; }
+    .newsletter-selection-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-top: 1px solid var(--card-border);
+      background: #111111;
+    }
+    .newsletter-selection-count { color: var(--color-text-muted); font-size: 0.82rem; }
+    .newsletter-learn-button {
+      min-height: 44px;
+      border: 1px solid #777777;
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.1rem;
+      background: #ffffff;
+      color: #111111;
+      font: 800 0.72rem/1 var(--font-body);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .newsletter-learn-button:disabled { cursor: not-allowed; opacity: 0.45; }
+    .newsletter-page details summary {
+      display: list-item;
+      cursor: pointer;
+      list-style-position: inside;
+      padding: 1rem 1.25rem;
+      color: var(--color-text);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+    }
+    .newsletter-page details[open] summary { border-bottom: 1px solid var(--card-border); }
+    .newsletter-page .daily-newspaper-section h4 { text-align: left; }
+    .newsletter-page .daily-newspaper-check {
+      width: 20px;
+      height: 20px;
+    }
+  </style>
+</head>
+<body class="cortex-page newsletter-page">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../../">COMPAULO</a>
+      <nav class="nav-pill" aria-label="Site navigation">
+        <a class="nav-pill-link" href="../../portfolio/">PORTFOLIO</a>
+        <a class="nav-pill-link" href="../../codex/">CODEX</a>
+        <a class="nav-pill-link" href="../">CORTEX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">DAILY NEWSLETTER</h1>
+        <p class="section-intro">Select the articles you want ChatGPT to summarize.</p>
+
+        <div class="daily-newspaper" aria-live="polite">
+          <div class="daily-newspaper-header">
+            <div>
+              <span class="daily-newspaper-kicker">COMPAULO CORTEX</span>
+              <h3 id="newsletter-date">Loading today's newsletter...</h3>
+            </div>
+          </div>
+
+          <div class="daily-newspaper-section">
+            <h4>Top News</h4>
+            <details>
+              <summary id="tldr-ai-summary">TLDR AI</summary>
+              <div class="daily-newspaper-table-wrap">
+                <table class="daily-newspaper-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Title</th>
+                      <th scope="col">Description</th>
+                      <th scope="col">Source</th>
+                      <th scope="col" class="daily-newspaper-read-column">Select</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tldr-ai-rows">
+                    <tr><td colspan="4" class="daily-newspaper-loading">Loading TLDR AI stories...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <details>
+              <summary id="tldr-hardware-summary">TLDR Hardware</summary>
+              <div class="daily-newspaper-table-wrap">
+                <table class="daily-newspaper-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Title</th>
+                      <th scope="col">Description</th>
+                      <th scope="col">Source</th>
+                      <th scope="col" class="daily-newspaper-read-column">Select</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tldr-hardware-rows">
+                    <tr><td colspan="4" class="daily-newspaper-loading">Loading TLDR Hardware stories...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+
+          <div class="daily-newspaper-section">
+            <h4>Technology to Learn</h4>
+            <div class="daily-newspaper-table-wrap">
+              <table class="daily-newspaper-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Source</th>
+                    <th scope="col" class="daily-newspaper-read-column">Select</th>
+                  </tr>
+                </thead>
+                <tbody id="technology-rows">
+                  <tr><td colspan="4" class="daily-newspaper-loading">Loading learning recommendations...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="newsletter-selection-action">
+            <span id="newsletter-selection-count" class="newsletter-selection-count">0 articles selected</span>
+            <button type="button" id="newsletter-learn-button" class="newsletter-learn-button" disabled>Let's Learn More</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var dateLabel = document.getElementById("newsletter-date");
+      var aiRows = document.getElementById("tldr-ai-rows");
+      var hardwareRows = document.getElementById("tldr-hardware-rows");
+      var technologyRows = document.getElementById("technology-rows");
+      var countLabel = document.getElementById("newsletter-selection-count");
+      var learnButton = document.getElementById("newsletter-learn-button");
+      var selectedUrls = new Set();
+
+      function renderRows(tableBody, items) {
+        tableBody.replaceChildren();
+        (items || []).forEach(function (item) {
+          var url = item.url || item.sourceUrl;
+          var tr = document.createElement("tr");
+          var titleCell = document.createElement("td");
+          var descriptionCell = document.createElement("td");
+          var sourceCell = document.createElement("td");
+          var selectCell = document.createElement("td");
+          var checkbox = document.createElement("input");
+
+          var titleLink = document.createElement("a");
+          titleLink.href = url || "#";
+          titleLink.target = "_blank";
+          titleLink.rel = "noopener noreferrer";
+          titleLink.textContent = item.title || "Untitled";
+          titleCell.appendChild(titleLink);
+          descriptionCell.textContent = item.description || "";
+
+          if (item.sourceName && item.sourceUrl) {
+            var sourceLink = document.createElement("a");
+            sourceLink.className = "daily-newspaper-source-link";
+            sourceLink.href = item.sourceUrl;
+            sourceLink.target = "_blank";
+            sourceLink.rel = "noopener noreferrer";
+            sourceLink.textContent = item.sourceName;
+            sourceCell.appendChild(sourceLink);
+          } else {
+            sourceCell.textContent = "—";
+          }
+
+          checkbox.type = "checkbox";
+          checkbox.className = "daily-newspaper-check";
+          checkbox.setAttribute("aria-label", "Select " + (item.title || "article"));
+          checkbox.disabled = !url;
+          checkbox.checked = url ? selectedUrls.has(url) : false;
+          checkbox.addEventListener("change", function () {
+            if (!url) return;
+            if (checkbox.checked) selectedUrls.add(url);
+            else selectedUrls.delete(url);
+            updateSelection();
+          });
+          selectCell.appendChild(checkbox);
+
+          tr.appendChild(titleCell);
+          tr.appendChild(descriptionCell);
+          tr.appendChild(sourceCell);
+          tr.appendChild(selectCell);
+          tableBody.appendChild(tr);
+        });
+      }
+
+      function updateSelection() {
+        var count = selectedUrls.size;
+        countLabel.textContent = count + (count === 1 ? " article selected" : " articles selected");
+        learnButton.disabled = count === 0;
+      }
+
+      learnButton.addEventListener("click", function () {
+        if (!selectedUrls.size) return;
+        var prompt = "Summarize these links simply, in bullet point form:\n" +
+          Array.from(selectedUrls).join("\n");
+        window.location.href = "https://chatgpt.com/?prompt=" + encodeURIComponent(prompt);
+      });
+
+      fetch("../cortex-content/tldr-ai.json", { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Newsletter unavailable");
+          return response.json();
+        })
+        .then(function (issue) {
+          dateLabel.textContent = issue.dateLabel || "Today's newsletter";
+          var allStories = issue.topNews || issue.stories || [];
+          var aiStories = allStories.filter(function (item) {
+            return !/hardware/i.test(item.sourceName || "");
+          });
+          var hardwareStories = allStories.filter(function (item) {
+            return /hardware/i.test(item.sourceName || "");
+          });
+          document.getElementById("tldr-ai-summary").textContent =
+            "TLDR AI (" + aiStories.length + " stories)";
+          document.getElementById("tldr-hardware-summary").textContent =
+            "TLDR Hardware (" + hardwareStories.length + " stories)";
+          renderRows(aiRows, aiStories);
+          renderRows(hardwareRows, hardwareStories);
+          renderRows(technologyRows, issue.technologyToLearn || []);
+        })
+        .catch(function () {
+          dateLabel.textContent = "Newsletter unavailable";
+          aiRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No TLDR AI issue is available yet.</td></tr>';
+          hardwareRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No TLDR Hardware issue is available yet.</td></tr>';
+          technologyRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No learning recommendations are available yet.</td></tr>';
+        });
+    }());
+  </script>
+</body>
+</html>
