@@ -334,11 +334,37 @@
             var commonName = item.preferred_common_name;
             var key = (commonName || item.name || '').toLowerCase();
             if (!commonName || !item.name || seen.has(key)) return false;
-            if (item.iconic_taxon_name && item.iconic_taxon_name !== 'Animalia') return false;
+            if (item.iconic_taxon_name && item.iconic_taxon_name !== 'Mammalia') return false;
             seen.add(key);
             return String(commonName).toLowerCase().includes(query.toLowerCase()) ||
               String(item.name).toLowerCase().includes(query.toLowerCase());
           }).slice(0, 8);
+          if (query.toLowerCase().trim() === 'zebra') {
+            var zebraNames = ["Equus quagga", "Equus grevyi", "Equus zebra"];
+            var mapped = {
+              "Equus quagga": "Plains Zebra",
+              "Equus grevyi": "Grévy's Zebra",
+              "Equus zebra": "Mountain Zebra"
+            };
+            return Promise.all(zebraNames.map(function (name) {
+              return fetch('https://api.inaturalist.org/v1/taxa?q=' + encodeURIComponent(name) + '&rank=species&per_page=3')
+                .then(function (response) { return response.ok ? response.json() : { results: [] }; })
+                .then(function (match) {
+                  var item = (match.results || []).find(function (taxon) { return taxon.name === name; });
+                  if (!item) return null;
+                  return Object.assign({}, item, { preferred_common_name: mapped[name] });
+                })
+                .catch(function () { return null; });
+            })).then(function (extras) {
+              extras.forEach(function (item) {
+                if (item && !seen.has(item.preferred_common_name.toLowerCase())) {
+                  seen.add(item.preferred_common_name.toLowerCase());
+                  results.push(item);
+                }
+              });
+              renderAnimalSuggestions(requestId, results.slice(0, 8));
+            });
+          }
           renderAnimalSuggestions(requestId, results);
         })
         .catch(function () {
