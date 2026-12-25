@@ -82,6 +82,7 @@
     var overallPanel = el('section', 'explorer-panel explorer-overall-panel', null, sidebarScroll);
     el('h2', 'explorer-side-section-title', 'Overall stats', overallPanel);
     var overallStats = el('div', 'explorer-overall-stats', null, overallPanel);
+    var globalStatusCounts = null;
     historyPanel.hidden = true;
     overallPanel.hidden = true;
     var searchHistory = [];
@@ -335,6 +336,7 @@
       left.setAttribute('aria-label', interactive ? 'Animal search' : 'Category information and project filters');
       if (interactive) {
         options.filter(new Set());
+        renderGlobalStats();
         var tip = animalSearchWrap.querySelector('.explorer-animal-tip');
         if (!tip) {
           tip = el('p', 'explorer-animal-tip', 'Type a species name to search its range.', null);
@@ -578,23 +580,41 @@
     }
     function renderOverallStats() {
       overallStats.replaceChildren();
-      var unique = new Map();
-      searchHistory.forEach(function (entry) {
-        var key = (entry.scientificName || entry.name).toLowerCase();
-        if (!unique.has(key)) unique.set(key, entry);
-      });
-      var statusCounts = new Map();
-      unique.forEach(function (entry) {
-        var status = entry.status || 'Status not listed';
-        statusCounts.set(status, (statusCounts.get(status) || 0) + 1);
-      });
-      el('p', 'explorer-stat-divider', 'Species by conservation status', overallStats);
-      statusCounts.forEach(function (count, status) {
+      el('p', 'explorer-stat-divider', 'Global species by conservation status', overallStats);
+      if (!globalStatusCounts) {
+        el('p', 'explorer-empty', 'Loading species totals...', overallStats);
+        return;
+      }
+      globalStatusCounts.forEach(function (count, status) {
         var row = el('div', 'explorer-status-row', null, overallStats);
         el('span', '', status, row);
         el('strong', '', String(count), row);
       });
-      if (!statusCounts.size) el('p', 'explorer-empty', 'Select an animal to build these stats.', overallStats);
+    }
+    function renderGlobalStats() {
+      if (globalStatusCounts) {
+        renderOverallStats();
+        return;
+      }
+      renderOverallStats();
+      Promise.all([
+        fetch('https://api.inaturalist.org/v1/observations/species_counts?taxon_id=1&quality_grade=research&threatened=true&per_page=1')
+          .then(function (response) { return response.ok ? response.json() : {}; })
+          .catch(function () { return {}; }),
+        fetch('https://api.inaturalist.org/v1/observations/species_counts?taxon_id=1&quality_grade=research&threatened=false&per_page=1')
+          .then(function (response) { return response.ok ? response.json() : {}; })
+          .catch(function () { return {}; }),
+        fetch('https://api.inaturalist.org/v1/observations/species_counts?taxon_id=1&quality_grade=research&per_page=1')
+          .then(function (response) { return response.ok ? response.json() : {}; })
+          .catch(function () { return {}; })
+      ]).then(function (values) {
+        globalStatusCounts = new Map([
+          ['Threatened species', Number(values[0].total_results || 0)],
+          ['Not threatened species', Number(values[1].total_results || 0)],
+          ['Total observed species', Number(values[2].total_results || 0)]
+        ]);
+        renderOverallStats();
+      });
     }
     function getRangeCenter(points) {
       if (!points.length) return null;
