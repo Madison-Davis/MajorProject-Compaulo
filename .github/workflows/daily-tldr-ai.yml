@@ -17,18 +17,37 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check Pacific DST
+        id: pacific
+        env:
+          TZ: America/Los_Angeles
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$(date +%Z)" = "PDT" ] && [ "$SCHEDULE" = "10 14 * * *" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$(date +%Z)" = "PST" ] && [ "$SCHEDULE" = "10 15 * * *" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Update TLDR newspaper
+        if: steps.pacific.outputs.run == 'true'
         env:
           GITHUB_MODELS_TOKEN: ${{ github.token }}
         run: python3 cortex/scripts/update-tldr-ai.py
 
       - name: Send Gmail newsletter button
+        if: steps.pacific.outputs.run == 'true'
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.COMPAULO_EMAIL }}
         run: python3 cortex/scripts/send-daily-email.py
 
       - name: Commit and trigger deployment
+        if: steps.pacific.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
