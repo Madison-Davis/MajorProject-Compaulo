@@ -107,6 +107,24 @@ body.globe-fullscreen { height: 100dvh !important; width: 100%; overflow: hidden
 @media (max-width: 800px) { .explorer-sidebar { width: 100%; display: block; } .explorer-sidebar-scroll { overflow: visible; } }
 
 .explorer-intro-panel .explorer-stats { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.explorer-interactive-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.explorer-interactive-header h2 { font-size: 16px; margin: 0; }
+.explorer-interactive-toggle { flex: 0 0 auto; border-radius: 999px; }
+.explorer-animal-search { position: relative; margin-top: 14px; }
+.explorer-animal-search[hidden], .explorer-filter-panel[hidden], .explorer-projects-panel[hidden] { display: none; }
+.explorer-animal-tip { margin: 0 0 8px; color: #92929b; font-size: 10px; }
+.explorer-animal-suggestions { display: grid; gap: 6px; margin-top: 8px; }
+.explorer-animal-suggestion { width: 100%; display: grid; gap: 3px; text-align: left; border: 1px solid #29292d; border-radius: 12px; background: #121214; color: #ededf1; padding: 10px 12px; }
+.explorer-animal-suggestion:hover { border-color: #77777f; background: #1b1b1f; }
+.explorer-animal-name { font-size: 11px; font-weight: 700; }
+.explorer-animal-common { font-size: 9px; color: #9d9da5; }
+.explorer-animal-status { min-height: 16px; margin: 8px 0 0; color: #9d9da5; font-size: 9px; }
+.explorer-support-heading { margin: 20px 0 12px; }
+.explorer-support-list { display: grid; gap: 12px; }
+.explorer-support-row { display: grid; gap: 6px; }
+.explorer-support-name { font-size: 10px; color: #d3d3da; }
+.explorer-support-bar { height: 7px; overflow: hidden; border-radius: 999px; background: #252529; }
+.explorer-support-bar span { display: block; height: 100%; border-radius: 999px; background: #e8e8ec; }
 
 /* The embedded globe has no project UI; its entry point sits under the stats. */
 .cortex-globe-action { display: flex; justify-content: center; margin-top: 24px; }

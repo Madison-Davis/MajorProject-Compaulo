@@ -20,7 +20,7 @@
   var els = {
     globe: null, atmosphere: null, globePoints: null,
     lineDots: [], markers: [], markerLabel: [], markerPoint: [], lines: [],
-    markerHits: []
+    markerHits: [], rangeMarkers: [], rangeGroup: null
   };
   var txs  = { markerLabels: [] };
   var grps = {
@@ -542,6 +542,25 @@
         },
         highlight: function (id) {
           anims.hoveredMarkerIndex = els.markerHits.findIndex(function (h) { return h.data.id === id; });
+        },
+        setAnimalRange: function (points) {
+          if (els.rangeGroup) grps.globe.remove(els.rangeGroup);
+          els.rangeGroup = new THREE.Group();
+          els.rangeGroup.name = 'AnimalRange';
+          var rangeGeometry = new THREE.SphereGeometry(2.8, 10, 10);
+          var rangeMaterial = new THREE.MeshBasicMaterial({ color: new THREE.Color('rgb(88, 220, 125)'), transparent: true, opacity: 0.96 });
+          var seen = new Set();
+          points.forEach(function (point) {
+            var lat = Math.round(point.lat * 2) / 2;
+            var lon = Math.round(point.lon * 2) / 2;
+            var key = lat + ',' + lon;
+            if (seen.has(key)) return;
+            seen.add(key);
+            var mesh = new THREE.Mesh(rangeGeometry, rangeMaterial);
+            mesh.position.copy(coordToPos(lat, lon, cfg.sizes.globe + 4));
+            els.rangeGroup.add(mesh);
+          });
+          grps.globe.add(els.rangeGroup);
         },
         focus: function (p) {
           var position = coordToPos(p.lat, p.lon, cfg.sizes.globe);

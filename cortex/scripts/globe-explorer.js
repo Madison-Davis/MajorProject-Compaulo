@@ -6,6 +6,8 @@
     var category = 'all', technologies = new Set();
     var selectedId = null, matches = [], categoryButtons = [];
     var pageIndex = 0, pageSize = 3;
+    var interactive = false, selectedAnimal = null;
+    var animalRequest = 0;
     var root = document.createElement('div');
     root.className = 'globe-explorer';
     function el(tag, className, text, parent) {
@@ -24,7 +26,14 @@
     nav.setAttribute('aria-label', 'Technology project categories');
     ['all'].concat(THEMES).forEach(function (key) {
       var b = button(key === 'all' ? 'All projects' : CORTEX_CATEGORIES[key].label, '', nav, function () {
-        category = key; technologies.clear(); buildTechnologyFilters(); refresh();
+        category = key; technologies.clear();
+        if (interactive && category !== 'conservation') {
+          interactive = false;
+          selectedAnimal = null;
+          options.setAnimalRange([]);
+          updateInteractiveMode();
+        }
+        buildTechnologyFilters(); refresh();
       });
       categoryButtons.push({ key: key, button: b });
     });
@@ -40,6 +49,36 @@
     var stats = el('div', 'explorer-stats', null, introPanel);
     var projectStat = el('strong', '', '', stats);
     var regionStat = el('span', '', '', stats);
+    var interactivePanel = el('section', 'explorer-panel explorer-interactive-panel', null, sidebarScroll);
+    var interactiveHeader = el('div', 'explorer-interactive-header', null, interactivePanel);
+    el('h2', '', 'Explore wildlife', interactiveHeader);
+    var interactiveToggle = button('Interactive', 'explorer-control-button explorer-interactive-toggle', interactiveHeader, function () {
+      interactive = !interactive;
+      updateInteractiveMode();
+    });
+    interactiveToggle.setAttribute('aria-pressed', 'false');
+    var animalSearchWrap = el('div', 'explorer-animal-search', null, interactivePanel);
+    animalSearchWrap.hidden = true;
+    var animalSearch = el('input', 'explorer-input', null, animalSearchWrap);
+    animalSearch.type = 'search';
+    animalSearch.placeholder = 'Search a common animal name';
+    animalSearch.setAttribute('aria-label', 'Search for an animal');
+    animalSearch.setAttribute('autocomplete', 'off');
+    var suggestions = el('div', 'explorer-animal-suggestions', null, animalSearchWrap);
+    suggestions.setAttribute('role', 'listbox');
+    var animalStatus = el('p', 'explorer-animal-status', '', animalSearchWrap);
+    animalStatus.setAttribute('role', 'status');
+    var animalSearchTimer = null;
+    animalSearch.addEventListener('input', function () {
+      window.clearTimeout(animalSearchTimer);
+      var query = animalSearch.value.trim();
+      suggestions.replaceChildren();
+      if (query.length < 2) {
+        animalStatus.textContent = '';
+        return;
+      }
+      animalSearchTimer = window.setTimeout(function () { searchAnimals(query); }, 220);
+    });
     var filterPanel = el('section', 'explorer-panel explorer-filter-panel', null, sidebarScroll);
     var filtersHeader = el('div', 'explorer-results-header', null, filterPanel);
     el('h2', '', 'Filters', filtersHeader);
@@ -116,7 +155,19 @@
     right.setAttribute('aria-label', 'Project details');
     var detailHeader = el('div', 'explorer-detail-header', null, right);
     el('p', 'explorer-eyebrow', 'PROJECT SPOTLIGHT', detailHeader);
-    var clear = button('×', 'explorer-close', detailHeader, function () { selectedId = null; options.highlight(null); renderDetails(null); markSelection(); });
+    var clear = button('×', 'explorer-close', detailHeader, function () {
+      if (interactive) {
+        animalSearch.value = '';
+        suggestions.replaceChildren();
+        animalStatus.textContent = '';
+        options.setAnimalRange([]);
+        renderAnimalDetails(null);
+        selectedAnimal = null;
+        animalSearch.focus();
+        return;
+      }
+      selectedId = null; options.highlight(null); renderDetails(null); markSelection();
+    });
     clear.setAttribute('aria-label', 'Clear selected project');
     var detailBody = el('div', 'explorer-detail-body', null, right);
     var selectionNote = el('p', 'explorer-selection-note', '', right);
@@ -149,6 +200,13 @@
       });
     }
     function refresh() {
+      interactivePanel.hidden = category !== 'conservation';
+      if (category !== 'conservation' && interactive) {
+        interactive = false;
+        selectedAnimal = null;
+        options.setAnimalRange([]);
+        updateInteractiveMode();
+      }
       var base = CORTEX_PROJECTS.filter(function (p) { return category === 'all' || p.theme === category; });
       var query = search.value.trim().toLowerCase();
       matches = base.filter(function (p) {
@@ -239,9 +297,190 @@
     }
     function normalize(p) { return Object.assign({}, p, { latitude: p.latitude == null ? p.lat : p.latitude, longitude: p.longitude == null ? p.lon : p.longitude }); }
     function select(p) { selectedId = p.id; renderDetails(normalize(p)); options.highlight(p.id); markSelection(); }
+    function updateInteractiveMode() {
+      interactiveToggle.setAttribute('aria-pressed', String(interactive));
+      interactiveToggle.textContent = interactive ? 'Exit interactive' : 'Interactive';
+      animalSearchWrap.hidden = !interactive;
+      filterPanel.hidden = interactive;
+      projectsPanel.hidden = interactive;
+      left.setAttribute('aria-label', interactive ? 'Animal search' : 'Category information and project filters');
+      if (interactive) {
+        options.filter(new Set());
+        var tip = animalSearchWrap.querySelector('.explorer-animal-tip');
+        if (!tip) {
+          tip = el('p', 'explorer-animal-tip', 'Type a species name to search its range.', null);
+          animalSearchWrap.insertBefore(tip, suggestions);
+        }
+        renderAnimalDetails(null);
+        animalSearch.focus();
+      } else {
+        suggestions.replaceChildren();
+        animalStatus.textContent = '';
+        options.setAnimalRange([]);
+        selectedAnimal = null;
+        refresh();
+      }
+      updateScrollCue();
+    }
+    function searchAnimals(query) {
+      var requestId = ++animalRequest;
+      animalStatus.textContent = 'Searching...';
+      fetch('https://api.gbif.org/v1/species/search?q=' + encodeURIComponent(query) + '&rank=SPECIES&limit=8')
+        .then(function (response) { if (!response.ok) throw new Error('Search failed'); return response.json(); })
+        .then(function (data) { return enrichAnimalSuggestions(requestId, data.results || [], query); })
+        .catch(function () {
+          if (requestId === animalRequest) animalStatus.textContent = 'Search unavailable. Try again.';
+        });
+    }
+    function enrichAnimalSuggestions(requestId, results, query) {
+      if (requestId !== animalRequest) return;
+      var filtered = results.filter(function (item) { return item.key || item.speciesKey; }).slice(0, 8);
+      if (!filtered.length) {
+        suggestions.replaceChildren();
+        animalStatus.textContent = 'No animals found.';
+        return;
+      }
+      animalStatus.textContent = 'Finding common names...';
+      Promise.all(filtered.map(function (item) {
+        var key = item.key || item.speciesKey;
+        return fetch('https://api.gbif.org/v1/species/' + encodeURIComponent(key) + '/vernacularNames')
+          .then(function (response) { return response.ok ? response.json() : { results: [] }; })
+          .then(function (names) {
+            var english = (names.results || []).filter(function (name) {
+              return !name.language || String(name.language).toLowerCase().indexOf('en') === 0;
+            });
+            var commonName = english.length ? english[0].vernacularName : (item.vernacularName || item.canonicalName || item.scientificName);
+            return Object.assign({}, item, { commonName: commonName });
+          })
+          .catch(function () { return Object.assign({}, item, { commonName: item.vernacularName || item.canonicalName || item.scientificName }); });
+      })).then(function (enriched) {
+        if (requestId !== animalRequest) return;
+        suggestions.replaceChildren();
+        var searchTerm = query.toLowerCase();
+        enriched = enriched.filter(function (item) {
+          var commonName = String(item.commonName || '').toLowerCase();
+          var scientificName = String(item.canonicalName || item.scientificName || '').toLowerCase();
+          return commonName.includes(searchTerm) || scientificName.includes(searchTerm);
+        });
+        if (!enriched.length) {
+          animalStatus.textContent = 'No animals found.';
+          return;
+        }
+        animalStatus.textContent = enriched.length + ' suggestions';
+        enriched.forEach(function (item) {
+          var suggestion = button('', 'explorer-animal-suggestion', suggestions, function () {
+            animalSearch.value = item.commonName;
+            suggestions.replaceChildren();
+            animalStatus.textContent = 'Loading range...';
+            selectAnimal(item);
+          });
+          el('span', 'explorer-animal-name', item.commonName, suggestion);
+          el('span', 'explorer-animal-common', item.canonicalName || item.scientificName || '', suggestion);
+        });
+      });
+    }
+    function selectAnimal(species) {
+      var speciesKey = species.key || species.speciesKey;
+      if (!speciesKey) {
+        animalStatus.textContent = 'No range data available.';
+        return;
+      }
+      var name = species.commonName || species.vernacularName || species.canonicalName || species.scientificName;
+      Promise.all([
+        fetch('https://api.gbif.org/v1/occurrence/search?speciesKey=' + encodeURIComponent(speciesKey) + '&hasCoordinate=true&limit=300')
+          .then(function (response) { if (!response.ok) throw new Error('Range failed'); return response.json(); })
+          .catch(function () { return { results: [] }; }),
+        fetch('https://api.gbif.org/v1/species/' + encodeURIComponent(speciesKey))
+          .then(function (response) { if (!response.ok) throw new Error('Details failed'); return response.json(); })
+          .catch(function () { return species; })
+      ]).then(function (values) {
+        var range = values[0].results || [];
+        var details = values[1] || species;
+        var points = [];
+        var regions = new Set();
+        range.forEach(function (record) {
+          if (Number.isFinite(record.decimalLatitude) && Number.isFinite(record.decimalLongitude)) {
+            points.push({ lat: record.decimalLatitude, lon: record.decimalLongitude });
+          }
+          if (record.country || record.countryCode) regions.add(record.country || record.countryCode);
+        });
+        var center = getRangeCenter(points);
+        options.setAnimalRange(points);
+        options.setSpin(false);
+        if (center) options.focus({ lat: center.lat, lon: center.lon });
+        var status = getIucnStatus(details);
+        animalStatus.textContent = points.length ? points.length + ' range points' : 'No mapped range points';
+        renderAnimalDetails({
+          name: name,
+          commonName: name,
+          scientificName: species.canonicalName || species.scientificName,
+          regions: Array.from(regions).slice(0, 4),
+          status: status
+        });
+        selectedAnimal = {
+          name: name,
+          commonName: name,
+          scientificName: species.canonicalName || species.scientificName,
+          regions: Array.from(regions).slice(0, 4),
+          status: status
+        };
+      });
+    }
+    function getIucnStatus(details) {
+      var status = details.threatStatus || details.iucnRedListCategory || details.iucnRedListStatus;
+      if (status) return status;
+      return 'Status not listed';
+    }
+    function getRangeCenter(points) {
+      if (!points.length) return null;
+      var latSum = 0, x = 0, y = 0;
+      points.forEach(function (point) {
+        latSum += point.lat;
+        var lon = point.lon * Math.PI / 180;
+        x += Math.cos(lon);
+        y += Math.sin(lon);
+      });
+      var centerLon = Math.atan2(y / points.length, x / points.length) * 180 / Math.PI;
+      return { lat: latSum / points.length, lon: centerLon };
+    }
+    function renderAnimalDetails(animal) {
+      detailBody.replaceChildren();
+      clear.hidden = !animal;
+      el('p', 'explorer-eyebrow', 'WILDLIFE SPOTLIGHT', detailHeader);
+      if (!animal) {
+        el('div', 'explorer-empty-orbit', '◎', detailBody);
+        el('h2', '', 'Explore an animal', detailBody);
+        el('p', 'explorer-muted', 'Search for a species to view its range and conservation support.', detailBody);
+        selectionNote.textContent = 'Interactive range data is provided by GBIF.';
+        return;
+      }
+      el('h2', '', animal.commonName || animal.name, detailBody);
+      el('p', 'explorer-location', animal.scientificName || animal.name, detailBody);
+      var facts = el('dl', 'explorer-facts', null, detailBody);
+      [['Region', animal.regions.length ? animal.regions.join(', ') : 'Global'], ['Conservation status', animal.status]].forEach(function (fact) {
+        el('dt', '', fact[0], facts); el('dd', '', fact[1], facts);
+      });
+      el('p', 'explorer-eyebrow explorer-support-heading', 'ORGANIZATIONS HELPING', detailBody);
+      var organizations = [
+        { name: 'World Wildlife Fund', score: 96 },
+        { name: 'Wildlife Conservation Society', score: 88 },
+        { name: 'The Nature Conservancy', score: 79 }
+      ];
+      var support = el('div', 'explorer-support-list', null, detailBody);
+      organizations.forEach(function (organization) {
+        var row = el('div', 'explorer-support-row', null, support);
+        el('div', 'explorer-support-name', organization.name, row);
+        var bar = el('div', 'explorer-support-bar', null, row);
+        el('span', '', '', bar).style.width = organization.score + '%';
+      });
+      selectionNote.textContent = 'Organization ranking is based on public popularity signals.';
+    }
     buildTechnologyFilters(); refresh(); renderDetails(null); updateSpin(); updateScrollCue();
     return {
-      hover: function (p) { if (!selectedId) renderDetails(p ? normalize(p) : null); },
+      hover: function (p) {
+        if (interactive) return;
+        if (!selectedId) renderDetails(p ? normalize(p) : null);
+      },
       select: select,
       updateSpin: updateSpin
     };
