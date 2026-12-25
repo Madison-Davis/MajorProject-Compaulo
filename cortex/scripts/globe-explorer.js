@@ -82,6 +82,8 @@
     var overallPanel = el('section', 'explorer-panel explorer-overall-panel', null, sidebarScroll);
     el('h2', 'explorer-side-section-title', 'Overall stats', overallPanel);
     var overallStats = el('div', 'explorer-overall-stats', null, overallPanel);
+    historyPanel.hidden = true;
+    overallPanel.hidden = true;
     var searchHistory = [];
     var historyPage = 0;
     try {
@@ -223,8 +225,8 @@
     }
     function refresh() {
       interactivePanel.hidden = category !== 'conservation';
-      historyPanel.hidden = category !== 'conservation';
-      overallPanel.hidden = category !== 'conservation';
+      historyPanel.hidden = category !== 'conservation' || !interactive;
+      overallPanel.hidden = category !== 'conservation' || !interactive;
       if (category !== 'conservation' && interactive) {
         interactive = false;
         selectedAnimal = null;
@@ -328,6 +330,8 @@
       animalSearchWrap.hidden = !interactive;
       filterPanel.hidden = interactive;
       projectsPanel.hidden = interactive;
+      historyPanel.hidden = !interactive;
+      overallPanel.hidden = !interactive;
       left.setAttribute('aria-label', interactive ? 'Animal search' : 'Category information and project filters');
       if (interactive) {
         options.filter(new Set());
@@ -568,7 +572,6 @@
           searchAnimals(entry.name);
         });
         el('span', 'explorer-history-name', entry.name, item);
-        el('span', 'explorer-history-status', entry.status, item);
       });
       if (!searchHistory.length) el('p', 'explorer-empty', 'Selected animals will appear here.', historyList);
       renderOverallStats();
@@ -585,16 +588,7 @@
         var status = entry.status || 'Status not listed';
         statusCounts.set(status, (statusCounts.get(status) || 0) + 1);
       });
-      var topStats = [
-        ['Species searched', unique.size],
-        ['Nonprofits listed', 3]
-      ];
-      topStats.forEach(function (stat) {
-        var card = el('div', 'explorer-overall-card', null, overallStats);
-        el('strong', '', String(stat[1]), card);
-        el('span', '', stat[0], card);
-      });
-      el('p', 'explorer-stat-divider', 'By conservation status', overallStats);
+      el('p', 'explorer-stat-divider', 'Species by conservation status', overallStats);
       statusCounts.forEach(function (count, status) {
         var row = el('div', 'explorer-status-row', null, overallStats);
         el('span', '', status, row);

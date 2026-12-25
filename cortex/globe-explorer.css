@@ -120,11 +120,11 @@ body.globe-fullscreen { height: 100dvh !important; width: 100%; overflow: hidden
 .explorer-animal-common { font-size: 9px; color: #9d9da5; }
 .explorer-animal-status { min-height: 16px; margin: 8px 0 0; color: #9d9da5; font-size: 9px; }
 .explorer-side-section-title { font-size: 16px !important; margin: 0 0 14px !important; }
-.explorer-history-list { display: grid; gap: 7px; }
-.explorer-history-item { width: 100%; display: grid; gap: 3px; text-align: left; border: 1px solid #29292d; border-radius: 12px; background: #121214; color: #ededf1; padding: 9px 10px; }
-.explorer-history-item:hover { border-color: #77777f; background: #1b1b1f; }
-.explorer-history-name { font-size: 10px; font-weight: 700; }
-.explorer-history-status { font-size: 9px; color: #9d9da5; }
+.explorer-history-list { display: grid; gap: 4px; }
+.explorer-history-item { width: 100%; display: block; text-align: left; border: 0; border-radius: 0; background: transparent; color: #ededf1; padding: 5px 0; }
+.explorer-history-item:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.explorer-history-name { font-size: 10px; font-weight: 600; }
+.explorer-history-panel[hidden], .explorer-overall-panel[hidden] { display: none; }
 .explorer-history-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .explorer-overall-stats { display: grid; gap: 10px; }
 .explorer-overall-card { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid #29292d; padding-bottom: 10px; }
