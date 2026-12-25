@@ -547,7 +547,7 @@
           if (els.rangeGroup) grps.globe.remove(els.rangeGroup);
           els.rangeGroup = new THREE.Group();
           els.rangeGroup.name = 'AnimalRange';
-          var rangeGeometry = new THREE.SphereGeometry(4.5, 12, 12);
+          var rangeGeometry = new THREE.SphereGeometry(1.35, 10, 10);
           var rangeMaterial = new THREE.MeshBasicMaterial({ color: new THREE.Color('rgb(88, 220, 125)'), transparent: true, opacity: 0.96 });
           var seen = new Set();
           points.forEach(function (point) {
