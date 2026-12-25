@@ -325,12 +325,49 @@
     function searchAnimals(query) {
       var requestId = ++animalRequest;
       animalStatus.textContent = 'Searching...';
-      fetch('https://api.gbif.org/v1/species/search?q=' + encodeURIComponent(query) + '&rank=SPECIES&limit=8')
+      fetch('https://api.inaturalist.org/v1/taxa?q=' + encodeURIComponent(query) + '&rank=species&per_page=30')
         .then(function (response) { if (!response.ok) throw new Error('Search failed'); return response.json(); })
-        .then(function (data) { return enrichAnimalSuggestions(requestId, data.results || [], query); })
+        .then(function (data) {
+          if (requestId !== animalRequest) return;
+          var seen = new Set();
+          var results = (data.results || []).filter(function (item) {
+            var commonName = item.preferred_common_name;
+            var key = (commonName || item.name || '').toLowerCase();
+            if (!commonName || !item.name || seen.has(key)) return false;
+            if (item.iconic_taxon_name && item.iconic_taxon_name !== 'Animalia') return false;
+            seen.add(key);
+            return String(commonName).toLowerCase().includes(query.toLowerCase()) ||
+              String(item.name).toLowerCase().includes(query.toLowerCase());
+          }).slice(0, 8);
+          renderAnimalSuggestions(requestId, results);
+        })
         .catch(function () {
           if (requestId === animalRequest) animalStatus.textContent = 'Search unavailable. Try again.';
         });
+    }
+    function renderAnimalSuggestions(requestId, results) {
+      if (requestId !== animalRequest) return;
+      suggestions.replaceChildren();
+      if (!results.length) {
+        animalStatus.textContent = 'No animals found.';
+        return;
+      }
+      animalStatus.textContent = results.length + ' suggestions';
+      results.forEach(function (item) {
+        var suggestion = button('', 'explorer-animal-suggestion', suggestions, function () {
+          animalSearch.value = item.preferred_common_name;
+          suggestions.replaceChildren();
+          animalStatus.textContent = 'Loading range...';
+          selectAnimal({
+            commonName: item.preferred_common_name,
+            scientificName: item.name,
+            iNatId: item.id,
+            iNatStatus: item.conservation_status
+          });
+        });
+        el('span', 'explorer-animal-name', item.preferred_common_name, suggestion);
+        el('span', 'explorer-animal-common', item.name, suggestion);
+      });
     }
     function enrichAnimalSuggestions(requestId, results, query) {
       if (requestId !== animalRequest) return;
@@ -380,40 +417,52 @@
       });
     }
     function selectAnimal(species) {
-      var speciesKey = species.key || species.speciesKey;
-      if (!speciesKey) {
-        animalStatus.textContent = 'No range data available.';
-        return;
-      }
-      var name = species.commonName || species.vernacularName || species.canonicalName || species.scientificName;
+      var name = species.commonName || species.scientificName;
+      var scientificName = species.scientificName || species.canonicalName || species.scientificName;
       Promise.all([
-        fetch('https://api.gbif.org/v1/occurrence/search?speciesKey=' + encodeURIComponent(speciesKey) + '&hasCoordinate=true&limit=300')
-          .then(function (response) { if (!response.ok) throw new Error('Range failed'); return response.json(); })
+        fetch('https://api.gbif.org/v1/species/match?name=' + encodeURIComponent(scientificName))
+          .then(function (response) { return response.ok ? response.json() : {}; })
+          .then(function (match) {
+            var speciesKey = match.usageKey || match.nubKey || match.speciesKey;
+            if (!speciesKey) return { results: [] };
+            return fetch('https://api.gbif.org/v1/occurrence/search?taxon_key=' + encodeURIComponent(speciesKey) + '&hasCoordinate=true&limit=300')
+              .then(function (response) { return response.ok ? response.json() : { results: [] }; });
+          })
           .catch(function () { return { results: [] }; }),
-        fetch('https://api.gbif.org/v1/species/' + encodeURIComponent(speciesKey))
-          .then(function (response) { if (!response.ok) throw new Error('Details failed'); return response.json(); })
-          .catch(function () { return species; })
+        fetch('https://api.inaturalist.org/v1/observations?taxon_id=' + encodeURIComponent(species.iNatId) + '&geo=true&quality_grade=research&per_page=200')
+          .then(function (response) { return response.ok ? response.json() : { results: [] }; })
+          .catch(function () { return { results: [] }; })
       ]).then(function (values) {
-        var range = values[0].results || [];
-        var details = values[1] || species;
+        var gbifRange = values[0].results || [];
+        var iNatRange = values[1].results || [];
         var points = [];
         var regions = new Set();
-        range.forEach(function (record) {
+        gbifRange.forEach(function (record) {
           if (Number.isFinite(record.decimalLatitude) && Number.isFinite(record.decimalLongitude)) {
             points.push({ lat: record.decimalLatitude, lon: record.decimalLongitude });
           }
           if (record.country || record.countryCode) regions.add(record.country || record.countryCode);
         });
+        iNatRange.forEach(function (record) {
+          if (Number.isFinite(record.geojson ? record.geojson.coordinates[1] : NaN) &&
+              Number.isFinite(record.geojson ? record.geojson.coordinates[0] : NaN)) {
+            points.push({ lat: record.geojson.coordinates[1], lon: record.geojson.coordinates[0] });
+          }
+          if (record.place_guess) {
+            var place = record.place_guess.split(',').pop().trim();
+            if (place) regions.add(place);
+          }
+        });
         var center = getRangeCenter(points);
         options.setAnimalRange(points);
         options.setSpin(false);
         if (center) options.focus({ lat: center.lat, lon: center.lon });
-        var status = getIucnStatus(details);
+        var status = getIucnStatus(species);
         animalStatus.textContent = points.length ? points.length + ' range points' : 'No mapped range points';
         renderAnimalDetails({
           name: name,
           commonName: name,
-          scientificName: species.canonicalName || species.scientificName,
+          scientificName: scientificName,
           regions: Array.from(regions).slice(0, 4),
           status: status
         });
@@ -427,8 +476,11 @@
       });
     }
     function getIucnStatus(details) {
-      var status = details.threatStatus || details.iucnRedListCategory || details.iucnRedListStatus;
-      if (status) return status;
+      var status = details.iNatStatus;
+      if (status && status.status_name) return status.status_name.charAt(0).toUpperCase() + status.status_name.slice(1);
+      if (details.threatStatus || details.iucnRedListCategory || details.iucnRedListStatus) {
+        return details.threatStatus || details.iucnRedListCategory || details.iucnRedListStatus;
+      }
       return 'Status not listed';
     }
     function getRangeCenter(points) {
