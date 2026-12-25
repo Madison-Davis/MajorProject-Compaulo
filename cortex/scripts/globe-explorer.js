@@ -68,6 +68,28 @@
     suggestions.setAttribute('role', 'listbox');
     var animalStatus = el('p', 'explorer-animal-status', '', animalSearchWrap);
     animalStatus.setAttribute('role', 'status');
+    var historyPanel = el('section', 'explorer-panel explorer-history-panel', null, sidebarScroll);
+    el('h2', 'explorer-side-section-title', 'History of searches', historyPanel);
+    var historyList = el('div', 'explorer-history-list', null, historyPanel);
+    var historyControls = el('div', 'explorer-history-controls', null, historyPanel);
+    var historyPrevious = button('←', 'explorer-control-button', historyControls, function () {
+      historyPage = Math.max(0, historyPage - 1); renderSearchHistory();
+    });
+    var historyPageStatus = el('span', 'explorer-muted', '', historyControls);
+    var historyNext = button('→', 'explorer-control-button', historyControls, function () {
+      historyPage = Math.max(0, Math.min(historyPage + 1, Math.ceil(searchHistory.length / 5) - 1)); renderSearchHistory();
+    });
+    var overallPanel = el('section', 'explorer-panel explorer-overall-panel', null, sidebarScroll);
+    el('h2', 'explorer-side-section-title', 'Overall stats', overallPanel);
+    var overallStats = el('div', 'explorer-overall-stats', null, overallPanel);
+    var searchHistory = [];
+    var historyPage = 0;
+    try {
+      searchHistory = JSON.parse(localStorage.getItem('cortex-wildlife-history') || '[]');
+      if (!Array.isArray(searchHistory)) searchHistory = [];
+    } catch (error) {
+      searchHistory = [];
+    }
     var animalSearchTimer = null;
     animalSearch.addEventListener('input', function () {
       window.clearTimeout(animalSearchTimer);
@@ -154,7 +176,7 @@
     var right = el('aside', 'explorer-panel explorer-details', null, workspace);
     right.setAttribute('aria-label', 'Project details');
     var detailHeader = el('div', 'explorer-detail-header', null, right);
-    el('p', 'explorer-eyebrow', 'PROJECT SPOTLIGHT', detailHeader);
+    var detailEyebrow = el('p', 'explorer-eyebrow', 'PROJECT SPOTLIGHT', detailHeader);
     var clear = button('×', 'explorer-close', detailHeader, function () {
       if (interactive) {
         animalSearch.value = '';
@@ -201,6 +223,8 @@
     }
     function refresh() {
       interactivePanel.hidden = category !== 'conservation';
+      historyPanel.hidden = category !== 'conservation';
+      overallPanel.hidden = category !== 'conservation';
       if (category !== 'conservation' && interactive) {
         interactive = false;
         selectedAnimal = null;
@@ -267,6 +291,7 @@
     function renderDetails(p) {
       detailBody.replaceChildren();
       clear.hidden = !p;
+      detailEyebrow.textContent = 'PROJECT SPOTLIGHT';
       if (!p) {
         el('div', 'explorer-empty-orbit', '◎', detailBody);
         el('h2', '', matches.length ? 'A world of possibilities' : 'No projects in view', detailBody);
@@ -492,6 +517,11 @@
           regions: Array.from(regions).slice(0, 4),
           status: status
         });
+        recordAnimalSearch({
+          name: name,
+          scientificName: scientificName,
+          status: status
+        });
         selectedAnimal = {
           name: name,
           commonName: name,
@@ -509,6 +539,69 @@
       }
       return 'Status not listed';
     }
+    function recordAnimalSearch(animal) {
+      var key = (animal.scientificName || animal.name).toLowerCase();
+      searchHistory = searchHistory.filter(function (entry) {
+        return (entry.scientificName || entry.name || '').toLowerCase() !== key;
+      });
+      searchHistory.unshift({
+        name: animal.name,
+        scientificName: animal.scientificName,
+        status: animal.status
+      });
+      searchHistory = searchHistory.slice(0, 50);
+      try { localStorage.setItem('cortex-wildlife-history', JSON.stringify(searchHistory)); } catch (error) {}
+      historyPage = 0;
+      renderSearchHistory();
+    }
+    function renderSearchHistory() {
+      historyList.replaceChildren();
+      var pageCount = Math.max(1, Math.ceil(searchHistory.length / 5));
+      historyPage = Math.max(0, Math.min(historyPage, pageCount - 1));
+      historyPrevious.disabled = historyPage === 0;
+      historyNext.disabled = historyPage >= pageCount - 1;
+      historyPageStatus.textContent = searchHistory.length ? 'Page ' + (historyPage + 1) + ' of ' + pageCount : 'No searches';
+      var start = historyPage * 5;
+      searchHistory.slice(start, start + 5).forEach(function (entry) {
+        var item = button('', 'explorer-history-item', historyList, function () {
+          animalSearch.value = entry.name;
+          searchAnimals(entry.name);
+        });
+        el('span', 'explorer-history-name', entry.name, item);
+        el('span', 'explorer-history-status', entry.status, item);
+      });
+      if (!searchHistory.length) el('p', 'explorer-empty', 'Selected animals will appear here.', historyList);
+      renderOverallStats();
+    }
+    function renderOverallStats() {
+      overallStats.replaceChildren();
+      var unique = new Map();
+      searchHistory.forEach(function (entry) {
+        var key = (entry.scientificName || entry.name).toLowerCase();
+        if (!unique.has(key)) unique.set(key, entry);
+      });
+      var statusCounts = new Map();
+      unique.forEach(function (entry) {
+        var status = entry.status || 'Status not listed';
+        statusCounts.set(status, (statusCounts.get(status) || 0) + 1);
+      });
+      var topStats = [
+        ['Species searched', unique.size],
+        ['Nonprofits listed', 3]
+      ];
+      topStats.forEach(function (stat) {
+        var card = el('div', 'explorer-overall-card', null, overallStats);
+        el('strong', '', String(stat[1]), card);
+        el('span', '', stat[0], card);
+      });
+      el('p', 'explorer-stat-divider', 'By conservation status', overallStats);
+      statusCounts.forEach(function (count, status) {
+        var row = el('div', 'explorer-status-row', null, overallStats);
+        el('span', '', status, row);
+        el('strong', '', String(count), row);
+      });
+      if (!statusCounts.size) el('p', 'explorer-empty', 'Select an animal to build these stats.', overallStats);
+    }
     function getRangeCenter(points) {
       if (!points.length) return null;
       var latSum = 0, x = 0, y = 0;
@@ -524,7 +617,7 @@
     function renderAnimalDetails(animal) {
       detailBody.replaceChildren();
       clear.hidden = !animal;
-      el('p', 'explorer-eyebrow', 'WILDLIFE SPOTLIGHT', detailHeader);
+      detailEyebrow.textContent = 'WILDLIFE SPOTLIGHT';
       if (!animal) {
         el('div', 'explorer-empty-orbit', '◎', detailBody);
         el('h2', '', 'Explore an animal', detailBody);
@@ -553,7 +646,7 @@
       });
       selectionNote.textContent = 'Organization ranking is based on public popularity signals.';
     }
-    buildTechnologyFilters(); refresh(); renderDetails(null); updateSpin(); updateScrollCue();
+    buildTechnologyFilters(); refresh(); renderDetails(null); renderSearchHistory(); updateSpin(); updateScrollCue();
     return {
       hover: function (p) {
         if (interactive) return;
