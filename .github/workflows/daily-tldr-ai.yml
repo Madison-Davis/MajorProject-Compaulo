@@ -2,8 +2,8 @@ name: Update Cortex daily newspaper
 
 on:
   schedule:
-    - cron: "10 14 * * *"
-    - cron: "10 15 * * *"
+    - cron: "45 14 * * *"
+    - cron: "45 15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,9 +25,9 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-          elif [ "$(date +%Z)" = "PDT" ] && [ "$SCHEDULE" = "10 14 * * *" ]; then
+          elif [ "$(date +%Z)" = "PDT" ] && [ "$SCHEDULE" = "45 14 * * *" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-          elif [ "$(date +%Z)" = "PST" ] && [ "$SCHEDULE" = "10 15 * * *" ]; then
+          elif [ "$(date +%Z)" = "PST" ] && [ "$SCHEDULE" = "45 15 * * *" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
