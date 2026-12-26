@@ -2,9 +2,8 @@ name: Update Cortex daily newspaper
 
 on:
   schedule:
-    - cron: "40 14 * * *"
-    - cron: "40 15 * * *"
-    - cron: "40 16 * * *"
+    - cron: "45 14 * * *"
+    - cron: "45 15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,13 +21,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check Pacific time
+      - name: Check Pacific DST
         id: pacific
         env:
           TZ: America/Los_Angeles
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          HOUR="$(date +%H)"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$HOUR" = "07" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$(date +%Z)" = "PDT" ] && [ "$SCHEDULE" = "45 14 * * *" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$(date +%Z)" = "PST" ] && [ "$SCHEDULE" = "45 15 * * *" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
