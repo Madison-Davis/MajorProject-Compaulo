@@ -5,7 +5,8 @@ import json
 import os
 import smtplib
 import sys
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from email.message import EmailMessage
 from pathlib import Path
 
@@ -24,7 +25,7 @@ def short_date(payload):
     try:
         return date.fromisoformat(issue_date).strftime("%m/%d/%y")
     except ValueError:
-        return date.today().strftime("%m/%d/%y")
+        return datetime.now(ZoneInfo("America/Los_Angeles")).date().strftime("%m/%d/%y")
 
 
 def group_top_news(top_news):

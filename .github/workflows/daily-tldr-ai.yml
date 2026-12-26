@@ -2,13 +2,18 @@ name: Update Cortex daily newspaper
 
 on:
   schedule:
-    - cron: "10 14 * * *"
-    - cron: "10 15 * * *"
+    - cron: "40 14 * * *"
+    - cron: "40 15 * * *"
+    - cron: "40 16 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
   models: read
+
+concurrency:
+  group: daily-cortex-newspaper
+  cancel-in-progress: false
 
 jobs:
   update-newspaper:
@@ -23,8 +28,7 @@ jobs:
           TZ: America/Los_Angeles
         run: |
           HOUR="$(date +%H)"
-          MINUTE="$(date +%M)"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$HOUR" = "07" ] && [ "$MINUTE" = "10" ]; }; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$HOUR" = "07" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -36,15 +40,27 @@ jobs:
           GITHUB_MODELS_TOKEN: ${{ github.token }}
         run: python3 cortex/scripts/update-tldr-ai.py
 
-      - name: Send Gmail newsletter button
+      - name: Check for newspaper changes
+        id: update-status
         if: steps.pacific.outputs.run == 'true'
+        run: |
+          git add cortex/cortex-content/tldr-ai.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Newspaper is unchanged."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Send Gmail newsletter button
+        if: steps.pacific.outputs.run == 'true' && steps.update-status.outputs.changed == 'true'
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.COMPAULO_EMAIL }}
         run: python3 cortex/scripts/send-daily-email.py
 
       - name: Commit and trigger deployment
-        if: steps.pacific.outputs.run == 'true'
+        if: steps.pacific.outputs.run == 'true' && steps.update-status.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

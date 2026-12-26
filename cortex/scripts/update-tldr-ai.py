@@ -5,10 +5,11 @@ import json
 import re
 import sys
 import urllib.request
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 import os
 import urllib.error
+from zoneinfo import ZoneInfo
 
 
 AI_ARCHIVES_URL = "https://tldr.tech/ai/archives"
@@ -43,10 +44,11 @@ def strip_tags(value):
 
 def get_latest_issue_url(archive_url, newsletter_path):
     archive_html = fetch(archive_url)
-    match = re.search(r'href="(' + re.escape(newsletter_path) + r'/\d{4}-\d{2}-\d{2})"', archive_html)
-    if not match:
+    matches = re.findall(r'href="(' + re.escape(newsletter_path) + r'/(\d{4}-\d{2}-\d{2}))"', archive_html)
+    if not matches:
         raise RuntimeError("Could not find the latest TLDR issue in " + archive_url)
-    return "https://tldr.tech" + match.group(1)
+    latest_issue_path, latest_issue_date = max(matches, key=lambda match: date.fromisoformat(match[1]))
+    return "https://tldr.tech" + latest_issue_path
 
 
 def parse_issue(issue_url, source_name):
@@ -166,7 +168,7 @@ def main():
         hardware_issue_url = get_latest_issue_url(HARDWARE_ARCHIVES_URL, "/hardware")
         ai_issue_date = re.search(r"/ai/(\d{4}-\d{2}-\d{2})$", ai_issue_url).group(1)
         issue_date = ai_issue_date
-        parsed_date = date.fromisoformat(issue_date)
+        delivery_date = datetime.now(ZoneInfo("America/Los_Angeles")).date()
         ai_stories = parse_issue(ai_issue_url, "TLDR AI")
         hardware_stories = parse_issue(hardware_issue_url, "TLDR Hardware")
         top_stories = ai_stories + hardware_stories
@@ -246,8 +248,9 @@ def main():
             {"title": "Model Parallelism", "description": "Study tensor, pipeline, and expert parallelism for serving models across many accelerators.", "url": "https://www.google.com/search?q=tensor+pipeline+expert+model+parallelism", "sourceName": "NVIDIA", "sourceUrl": "https://developer.nvidia.com/blog/"},
         ]
         payload = {
-            "issueDate": issue_date,
-            "dateLabel": parsed_date.strftime("%A, %B %-d, %Y"),
+            "issueDate": delivery_date.isoformat(),
+            "dateLabel": delivery_date.strftime("%A, %B %-d, %Y"),
+            "sourceIssueDate": issue_date,
             "url": ai_issue_url,
             "hardwareUrl": hardware_issue_url,
             "topNews": personalized["topNews"] if personalized else top_stories,
