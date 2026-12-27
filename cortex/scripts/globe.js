@@ -9,7 +9,6 @@
     colors: {
       globeDotColor:    'rgb(155, 155, 155)',
       globeMarkerColor: 'rgb(200, 200, 200)',
-      globeMarkerGlow:  'rgb(255, 255, 255)',
       globeLines:       'rgb(190, 190, 190)',
       globeLinesDots:   'rgb(220, 220, 220)'
     },
@@ -20,7 +19,7 @@
   var els = {
     globe: null, atmosphere: null, globePoints: null,
     lineDots: [], markers: [], markerLabel: [], markerPoint: [], lines: [],
-    markerHits: [], rangeMarkers: [], rangeGroup: null
+    markerHits: [], rangeMarkers: [], rangeGroup: null, projectBoundaryGroup: null
   };
   var txs  = { markerLabels: [] };
   var grps = {
@@ -28,7 +27,7 @@
   points: null, markers: null, lineDots: null
   };
   var ctrs = { interval: 20000, selected: null, index: 0 };
-  var anims = { rotateSpeed: 0.0025, targetSpeed: 0.0025, hoveredMarkerIndex: -1, spinEnabled: true };
+  var anims = { rotateSpeed: 0.0025, targetSpeed: 0.0025, hoveredMarkerIndex: -1, spinEnabled: true, markerCameraDistance: cfg.sizes.globe * 2.2 };
 
   // ── Shaders ───────────────────────────────────────────────────────────────
   var shaders = { atmosphere: {}, globe: {}, dot: {} };
@@ -93,6 +92,225 @@
        r * Math.cos(phi),
       -r * Math.sin(phi) * Math.sin(theta)
     );
+  }
+
+  function rangeClusters(points) {
+    var grid = new Map();
+    points.forEach(function (point) {
+      var lat = Math.round(point.lat);
+      var lon = Math.round(point.lon);
+      grid.set(lat + ',' + lon, { lat: lat, lon: lon });
+    });
+    var denseGrid = new Set();
+    grid.forEach(function (point, key) {
+      var supported = 0;
+      for (var latOffset = -1; latOffset <= 1; latOffset++) {
+        for (var lonOffset = -1; lonOffset <= 1; lonOffset++) {
+          if (grid.has((point.lat + latOffset) + ',' + (point.lon + lonOffset))) supported++;
+        }
+      }
+      if (supported >= 3) denseGrid.add(key);
+    });
+    var unvisited = new Set(grid.keys());
+    if (denseGrid.size >= 3) unvisited = new Set(denseGrid);
+    var clusters = [];
+    var neighbors = [
+      [-1, -1], [-1, 0], [-1, 1],
+      [0, -1], [0, 1],
+      [1, -1], [1, 0], [1, 1]
+    ];
+    unvisited.forEach(function (key) {
+      if (!unvisited.has(key)) return;
+      var seed = grid.get(key);
+      var cluster = [];
+      var queue = [seed];
+      unvisited.delete(key);
+      while (queue.length) {
+        var current = queue.shift();
+        cluster.push(current);
+        neighbors.forEach(function (offset) {
+          var neighborKey = (current.lat + offset[0]) + ',' + (current.lon + offset[1]);
+          if (!unvisited.has(neighborKey)) return;
+          unvisited.delete(neighborKey);
+          queue.push(grid.get(neighborKey));
+        });
+      }
+      if (cluster.length >= 3) clusters.push(cluster);
+    });
+    clusters.sort(function (a, b) { return b.length - a.length; });
+    return clusters.slice(0, 3);
+  }
+
+  function convexHullLonLat(points) {
+    if (points.length < 3) return points.slice();
+    var sorted = points.slice().sort(function (a, b) {
+      return a.lon === b.lon ? a.lat - b.lat : a.lon - b.lon;
+    });
+    function cross(o, a, b) {
+      return (a.lon - o.lon) * (b.lat - o.lat) - (a.lat - o.lat) * (b.lon - o.lon);
+    }
+    var lower = [];
+    sorted.forEach(function (point) {
+      while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0) lower.pop();
+      lower.push(point);
+    });
+    var upper = [];
+    for (var i = sorted.length - 1; i >= 0; i--) {
+      var point = sorted[i];
+      while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0) upper.pop();
+      upper.push(point);
+    }
+    lower.pop();
+    upper.pop();
+    return lower.concat(upper);
+  }
+
+  function chaikinClosed(points, iterations) {
+    var ring = points.slice();
+    for (var pass = 0; pass < iterations; pass++) {
+      if (ring.length < 3) break;
+      var smoothed = [];
+      for (var i = 0; i < ring.length; i++) {
+        var current = ring[i];
+        var next = ring[(i + 1) % ring.length];
+        smoothed.push({
+          lon: current.lon * 0.75 + next.lon * 0.25,
+          lat: current.lat * 0.75 + next.lat * 0.25
+        });
+        smoothed.push({
+          lon: current.lon * 0.25 + next.lon * 0.75,
+          lat: current.lat * 0.25 + next.lat * 0.75
+        });
+      }
+      ring = smoothed;
+    }
+    return ring;
+  }
+
+  function triangulateLonLatPolygon(contour, holes) {
+    if (!THREE.ShapeUtils || !THREE.ShapeUtils.triangulateShape) return [];
+    var contourPoints = contour.map(function (point) {
+      return new THREE.Vector2(point.lon, point.lat);
+    });
+    var holePoints = (holes || []).map(function (hole) {
+      return hole.map(function (point) {
+        return new THREE.Vector2(point.lon, point.lat);
+      });
+    });
+    return THREE.ShapeUtils.triangulateShape(contourPoints, holePoints);
+  }
+
+  function addTriangulatedRange(group, contour, holes) {
+    var ring = chaikinClosed(contour, 3);
+    var smoothedHoles = (holes || []).map(function (hole) {
+      return chaikinClosed(hole, 3);
+    });
+    var triangles = triangulateLonLatPolygon(ring, smoothedHoles);
+    if (!triangles.length) return;
+    var fillPositions = [];
+    triangles.forEach(function (triangle) {
+      triangle.forEach(function (index) {
+        var point = ring[index];
+        var position = coordToPos(point.lat, point.lon, cfg.sizes.globe + 4);
+        fillPositions.push(position.x, position.y, position.z);
+      });
+    });
+    var fillGeometry = new THREE.BufferGeometry();
+    fillGeometry.addAttribute('position', new THREE.BufferAttribute(new Float32Array(fillPositions), 3));
+    fillGeometry.computeVertexNormals();
+    var fillMaterial = new THREE.MeshBasicMaterial({
+      color: new THREE.Color('rgb(255, 255, 255)'),
+      transparent: true,
+      opacity: 0.28,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    group.add(new THREE.Mesh(fillGeometry, fillMaterial));
+  }
+
+  function pointInRing(lon, lat, ring) {
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var xi = ring[i][0], yi = ring[i][1];
+      var xj = ring[j][0], yj = ring[j][1];
+      var intersects = ((yi > lat) !== (yj > lat)) &&
+        (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 0.000001) + xi);
+      if (intersects) inside = !inside;
+    }
+    return inside;
+  }
+
+  function pointInPolygon(lon, lat, polygon) {
+    if (!polygon.length) return false;
+    if (!pointInRing(lon, lat, polygon[0])) return false;
+    for (var i = 1; i < polygon.length; i++) {
+      if (pointInRing(lon, lat, polygon[i])) return false;
+    }
+    return true;
+  }
+
+  function pointInGeoJson(lon, lat, geometry) {
+    if (!geometry) return false;
+    if (geometry.type === 'Polygon') return pointInPolygon(lon, lat, geometry.coordinates);
+    if (geometry.type === 'MultiPolygon') {
+      return geometry.coordinates.some(function (polygon) {
+        return pointInPolygon(lon, lat, polygon);
+      });
+    }
+    return false;
+  }
+
+  function addGenericRangeRegions(group, clusters) {
+    if (!clusters.length) return;
+    var borderPositions = [];
+    clusters.forEach(function (cluster) {
+      var hull = convexHullLonLat(cluster);
+      if (hull.length < 3) return;
+      var ring = chaikinClosed(hull, 4).map(function (point) {
+        return { lat: point.lat, lon: point.lon };
+      });
+      addTriangulatedRange(group, hull, []);
+      for (var i = 0; i < ring.length; i++) {
+        var next = ring[(i + 1) % ring.length];
+        var a = coordToPos(ring[i].lat, ring[i].lon, cfg.sizes.globe + 5);
+        var b = coordToPos(next.lat, next.lon, cfg.sizes.globe + 5);
+        borderPositions.push(a.x, a.y, a.z, b.x, b.y, b.z);
+      }
+    });
+    if (borderPositions.length) {
+      var borderGeometry = new THREE.BufferGeometry();
+      borderGeometry.addAttribute('position', new THREE.BufferAttribute(new Float32Array(borderPositions), 3));
+      var borderMaterial = new THREE.LineBasicMaterial({
+        color: new THREE.Color('rgb(255, 255, 255)'),
+        transparent: true,
+        opacity: 0.95
+      });
+      group.add(new THREE.LineSegments(borderGeometry, borderMaterial));
+    }
+  }
+
+  function addProjectBoundary(group, boundary) {
+    if (!boundary || boundary.length < 3) return;
+    var ring = boundary.map(function (pair) {
+      return { lon: pair[0], lat: pair[1] };
+    });
+    addTriangulatedRange(group, ring, []);
+
+    var borderPositions = [];
+    for (var i = 0; i < ring.length; i++) {
+      var next = ring[(i + 1) % ring.length];
+      var a = coordToPos(ring[i].lat, ring[i].lon, cfg.sizes.globe + 6);
+      var b = coordToPos(next.lat, next.lon, cfg.sizes.globe + 6);
+      borderPositions.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    }
+    var borderGeometry = new THREE.BufferGeometry();
+    borderGeometry.addAttribute('position', new THREE.BufferAttribute(new Float32Array(borderPositions), 3));
+    var borderMaterial = new THREE.LineBasicMaterial({
+      color: new THREE.Color('rgb(255, 255, 255)'),
+      transparent: true,
+      opacity: 0.95
+    });
+    group.add(new THREE.LineSegments(borderGeometry, borderMaterial));
   }
 
   function splineFromCoords(latA, lonA, latB, lonB, size) {
@@ -225,7 +443,6 @@
 
   // ── Marker class ──────────────────────────────────────────────────────────
   function Marker(sharedMat, sharedGeo, hitGeo, label, cords, projectData) {
-    this.isAnimating = false;
     this.group = new THREE.Group();
     this.group.name = 'Marker';
 
@@ -235,13 +452,6 @@
     this.group.add(this.point);
     els.markerPoint.push(this.point);
 
-    // glow
-    this.glow = new THREE.Mesh(sharedGeo, sharedMat.clone());
-    this.glow.material.color.set(new THREE.Color(cfg.colors.globeMarkerGlow));
-    this.glow.material.opacity = 0.6;
-    this.group.add(this.glow);
-    els.markerPoint.push(this.glow);
-
     // invisible hit zone — larger sphere so raycasting is forgiving
     var hitMesh = new THREE.Mesh(hitGeo, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 }));
     this.group.add(hitMesh);
@@ -249,27 +459,17 @@
 
     this.group.position.copy(cords);
     grps.markers.add(this.group);
-  }
 
-  Marker.prototype.animateGlow = function () {
-    if (!this.isAnimating) {
-      if (Math.random() > 0.99) this.isAnimating = true;
-    } else {
-      this.glow.scale.x += 0.025; this.glow.scale.y += 0.025; this.glow.scale.z += 0.025;
-      this.glow.material.opacity -= 0.005;
-      if (this.glow.scale.x >= 4) {
-        this.glow.scale.set(1, 1, 1);
-        this.glow.material.opacity = 0.6;
-        this.isAnimating = false;
-      }
-    }
-  };
+  }
 
   function Markers(countries) {
     var radius  = cfg.sizes.globe + cfg.sizes.globe * cfg.scale.markers;
-    var geo     = new THREE.SphereGeometry(2, 15, 15);
+    var geo     = new THREE.SphereGeometry(2, 32, 32);
     var hitGeo  = new THREE.SphereGeometry(10, 8, 8);
-    var mat     = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.8 });
+    var mat     = new THREE.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0.8
+    });
 
     grps.markers = new THREE.Group();
     grps.markers.name = 'GlobeMarkers';
@@ -389,8 +589,11 @@
     app.camera.position.y = 0;
     app.controls.enableDamping = true;
     app.controls.dampingFactor = 0.05;
-    app.controls.rotateSpeed   = 0.07;
-    app.controls.enableZoom    = false;
+    app.controls.rotateSpeed   = 0.04;
+    app.controls.zoomSpeed     = 0.6;
+    app.controls.enableZoom    = true;
+    app.controls.minDistance   = cfg.sizes.globe * 1.25;
+    app.controls.maxDistance   = cfg.sizes.globe * 2.2;
     app.controls.enablePan     = false;
 
     grps.main = new THREE.Group(); grps.main.name = 'Main';
@@ -406,6 +609,7 @@
         return Object.assign({}, p, { name: p.title, latitude: p.lat, longitude: p.lon });
       });
       new Markers(cortexMarkers);
+      els.markerHits.forEach(function (h) { h.group.visible = true; });
       grps.globe.add(grps.markers);
     }
 
@@ -416,15 +620,11 @@
     for (var j = 0; j < els.markers.length; j++) {
       var m = els.markers[j];
       m.point.material.color.set(cfg.colors.globeMarkerColor);
-      m.glow.material.color.set(cfg.colors.globeMarkerGlow);
-      m.animateGlow();
     }
     for (var k = 0; k < els.markerHits.length; k++) {
       var h = els.markerHits[k];
-      var tgt = (h.group.visible && k === anims.hoveredMarkerIndex) ? 3 : 1;
-      h.point.scale.x += (tgt - h.point.scale.x) * 0.15;
-      h.point.scale.y += (tgt - h.point.scale.y) * 0.15;
-      h.point.scale.z += (tgt - h.point.scale.z) * 0.15;
+      var desired = 1;
+      h.point.scale.set(desired, desired, desired);
     }
     anims.rotateSpeed += (anims.targetSpeed - anims.rotateSpeed) * 0.05;
     grps.globe.rotation.y -= anims.rotateSpeed;
@@ -460,8 +660,7 @@
     renderer.domElement.style.height = '100%';
     container.appendChild(renderer.domElement);
 
-    container.addEventListener('mouseenter', function () { if (anims.spinEnabled) anims.targetSpeed = 0; });
-    container.addEventListener('mouseleave', function () { if (anims.spinEnabled) anims.targetSpeed = 0.0025; anims.hoveredMarkerIndex = -1; });
+    container.addEventListener('mouseleave', function () { anims.hoveredMarkerIndex = -1; });
 
     // Fullscreen owns the project explorer; the embedded view is globe-only.
     if (isFullscreenView) {
@@ -515,7 +714,13 @@
     container.addEventListener('mouseleave', function () { if (explorer) explorer.hover(null); });
     // Ignore drag gestures when deciding whether a click selects a project.
     var pointerStart = null;
-    container.addEventListener('pointerdown', function (e) { pointerStart = { x: e.clientX, y: e.clientY }; });
+    container.addEventListener('pointerdown', function (e) {
+      pointerStart = { x: e.clientX, y: e.clientY };
+      anims.spinEnabled = false;
+      anims.targetSpeed = 0;
+      anims.rotateSpeed = 0;
+      if (explorer) explorer.updateSpin();
+    });
     container.addEventListener('pointerup', function (e) {
       if (!explorer || !pointerStart || Math.hypot(e.clientX - pointerStart.x, e.clientY - pointerStart.y) > 5) return;
       var hit = markerAtEvent(e);
@@ -524,6 +729,15 @@
     });
 
     var orbitControls = new THREE.OrbitControls(camera, renderer.domElement);
+    function stopSpinning() {
+      anims.spinEnabled = false;
+      anims.targetSpeed = 0;
+      anims.rotateSpeed = 0;
+      if (explorer) explorer.updateSpin();
+    }
+    renderer.domElement.addEventListener('wheel', stopSpinning, { passive: true });
+    renderer.domElement.addEventListener('mousedown', stopSpinning);
+    renderer.domElement.addEventListener('touchstart', stopSpinning, { passive: true });
 
     var app = { scene: scene, camera: camera, controls: orbitControls, renderer: renderer, showProjects: isFullscreenView };
     setup(app);
@@ -536,30 +750,59 @@
           anims.spinEnabled = enabled;
           anims.targetSpeed = enabled ? 0.0025 : 0;
         },
+        resetView: function () {
+          grps.globe.rotation.set(0, 0, 0);
+          camera.position.set(0, 0, cfg.sizes.globe * 2.2);
+          orbitControls.target.set(0, 0, 0);
+          orbitControls.update();
+          anims.markerCameraDistance = cfg.sizes.globe * 2.2;
+          anims.spinEnabled = true;
+          anims.targetSpeed = 0.0025;
+          anims.rotateSpeed = 0.0025;
+        },
         filter: function (ids) {
           els.markerHits.forEach(function (h) { h.group.visible = ids.has(h.data.id); });
           anims.hoveredMarkerIndex = -1;
         },
         highlight: function (id) {
           anims.hoveredMarkerIndex = els.markerHits.findIndex(function (h) { return h.data.id === id; });
+          if (els.projectBoundaryGroup) grps.globe.remove(els.projectBoundaryGroup);
+          els.projectBoundaryGroup = null;
+          var project = CORTEX_PROJECTS.find(function (p) { return p.id === id; });
+          if (project && project.boundary) {
+            els.projectBoundaryGroup = new THREE.Group();
+            els.projectBoundaryGroup.name = 'ProjectBoundary';
+            addProjectBoundary(els.projectBoundaryGroup, project.boundary);
+            grps.globe.add(els.projectBoundaryGroup);
+          }
         },
-        setAnimalRange: function (points) {
+        previewBoundary: function (id) {
+          if (els.projectBoundaryGroup) grps.globe.remove(els.projectBoundaryGroup);
+          els.projectBoundaryGroup = null;
+          var project = CORTEX_PROJECTS.find(function (p) { return p.id === id; });
+          if (project && project.boundary) {
+            els.projectBoundaryGroup = new THREE.Group();
+            els.projectBoundaryGroup.name = 'ProjectBoundaryPreview';
+            addProjectBoundary(els.projectBoundaryGroup, project.boundary);
+            grps.globe.add(els.projectBoundaryGroup);
+          }
+        },
+        setAnimalRange: function (points, scientificName) {
           if (els.rangeGroup) grps.globe.remove(els.rangeGroup);
           els.rangeGroup = new THREE.Group();
           els.rangeGroup.name = 'AnimalRange';
-          var rangeGeometry = new THREE.SphereGeometry(1.35, 10, 10);
-          var rangeMaterial = new THREE.MeshBasicMaterial({ color: new THREE.Color('rgb(88, 220, 125)'), transparent: true, opacity: 0.96 });
           var seen = new Set();
+          var rangePoints = [];
           points.forEach(function (point) {
             var lat = Math.round(point.lat * 2) / 2;
             var lon = Math.round(point.lon * 2) / 2;
             var key = lat + ',' + lon;
             if (seen.has(key)) return;
             seen.add(key);
-            var mesh = new THREE.Mesh(rangeGeometry, rangeMaterial);
-            mesh.position.copy(coordToPos(lat, lon, cfg.sizes.globe + 4));
-            els.rangeGroup.add(mesh);
+            rangePoints.push({ lat: lat, lon: lon });
           });
+          var regionalClusters = rangeClusters(rangePoints);
+          addGenericRangeRegions(els.rangeGroup, regionalClusters);
           grps.globe.add(els.rangeGroup);
         },
         focus: function (p) {
@@ -577,6 +820,7 @@
       W = container.clientWidth;
       H = container.clientHeight || W;
       if (!W || !H) return;
+      anims.markerCameraDistance = camera.position.distanceTo(orbitControls.target);
       camera.aspect = W / H;
       camera.updateProjectionMatrix();
       var pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -596,6 +840,7 @@
     }
 
     function loop() {
+      anims.markerCameraDistance = camera.position.distanceTo(orbitControls.target);
       animate();
       orbitControls.update();
       renderer.render(scene, camera);

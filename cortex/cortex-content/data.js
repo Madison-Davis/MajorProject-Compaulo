@@ -1,13 +1,20 @@
 // Local project records. Replace CORTEX_PROJECTS with API records using this schema.
-// demo: true identifies fictional projects; no impact metrics or external links are fabricated.
+// demo: true identifies fictional projects; external links are not fabricated.
 var CORTEX_CATEGORIES = {
   "conservation": {
     "label": "Conservation",
     "description": "Protecting ecosystems through sensing, restoration, and better decisions.",
     "technologies": [
       "Biodiversity",
+      "Animal GPS collars",
+      "Camera traps",
       "Forest monitoring",
-      "Restoration"
+      "Geofencing",
+      "Mobile field monitoring",
+      "Patrol tracking",
+      "Ranger satellite communication",
+      "Restoration",
+      "Satellite imagery"
     ]
   },
   "water": {
@@ -69,7 +76,6 @@ const CORTEX_PROJECTS = [
     "technology": "Forest monitoring",
     "stage": "Pilot",
     "description": "Acoustic sensors help local teams identify changes in forest wildlife activity.",
-    "impact": "Earlier signals of ecosystem change",
     "demo": true,
     "featured": false
   },
@@ -84,7 +90,6 @@ const CORTEX_PROJECTS = [
     "technology": "Biodiversity",
     "stage": "Deployed",
     "description": "Low-power wildlife cameras map animal movement around protected corridors.",
-    "impact": "Better-connected wildlife corridors",
     "demo": true,
     "featured": false
   },
@@ -99,9 +104,198 @@ const CORTEX_PROJECTS = [
     "technology": "Restoration",
     "stage": "Research",
     "description": "Image analysis helps restoration teams compare reef recovery across survey sites.",
-    "impact": "Clearer restoration progress",
     "demo": true,
     "featured": false
+  },
+  {
+    "id": "colossal-laboratories",
+    "title": "Colossal Laboratories",
+    "theme": "conservation",
+    "lat": 32.7767,
+    "lon": -96.7970,
+    "location": "Dallas, United States",
+    "region": "North America",
+    "technology": "Biodiversity",
+    "stage": "Research",
+    "description": "Using the power of genetic technology to bring animals back from extinction.",
+    "funding": "$200M Series C",
+    "image": "cortex-content/images/conservation-2.webp",
+    "link": "https://colossal.com",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-mushingashi",
+    "title": "EVERYWHERE + EarthRanger",
+    "theme": "conservation",
+    "lat": -13.0,
+    "lon": 27.8,
+    "location": "Mushingashi Conservancy, Zambia",
+    "region": "Africa",
+    "technology": "Ranger satellite communication",
+    "stage": "Deployed",
+    "description": "Garmin inReach devices connect ranger check-ins and SOS alerts to EarthRanger over satellite in areas without cellular coverage.",
+    "link": "https://www.earthranger.com/integrations",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-osa",
+    "title": "Osa Conservation",
+    "theme": "conservation",
+    "lat": 8.42,
+    "lon": -83.5,
+    "location": "Osa Peninsula, Costa Rica",
+    "region": "Latin America",
+    "technology": "Camera traps",
+    "stage": "Deployed",
+    "description": "EarthRanger connects a 222-camera biodiversity network, GPS-tagged wildlife, satellite fire alerts, and drone infrared surveys.",
+    "boundary": [[-83.82,8.78],[-83.70,8.30],[-83.45,8.05],[-83.28,8.16],[-83.55,8.52],[-83.82,8.78]],
+    "boundaryApproximate": true,
+    "link": "https://www.earthranger.com/success-stories/osa-conservation",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-amboseli",
+    "title": "Big Life Foundation",
+    "theme": "conservation",
+    "lat": -2.65,
+    "lon": 37.26,
+    "location": "Amboseli Ecosystem, Kenya",
+    "region": "Africa",
+    "technology": "Camera traps",
+    "stage": "Deployed",
+    "description": "Ranger reports and camera-trap data are consolidated in EarthRanger to monitor wildlife corridors and reduce human-wildlife conflict.",
+    "boundary": [[37.05,-2.20],[37.50,-2.20],[37.62,-2.78],[37.50,-3.18],[37.00,-3.12],[36.82,-2.78],[37.05,-2.20]],
+    "boundaryApproximate": true,
+    "link": "https://www.earthranger.com/success-stories/big-life",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-ol-pejeta",
+    "title": "Ol Pejeta Conservancy",
+    "theme": "conservation",
+    "lat": 0.0,
+    "lon": 36.9,
+    "location": "Laikipia, Kenya",
+    "region": "Africa",
+    "technology": "Animal GPS collars",
+    "stage": "Deployed",
+    "description": "VHF and satellite collars, ranger tracking devices, digital radio, and EarthRanger improve patrol coverage and emergency response.",
+    "link": "https://www.earthranger.com/success-stories/ol-pejeta",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-liwonde",
+    "title": "Liwonde National Park",
+    "theme": "conservation",
+    "lat": -14.8,
+    "lon": 35.35,
+    "location": "Liwonde, Malawi",
+    "region": "Africa",
+    "technology": "Geofencing",
+    "stage": "Deployed",
+    "description": "EarthRanger geofences alert rangers when elephants approach park boundaries, allowing teams to intervene before crop-raiding conflicts escalate.",
+    "boundary": [[34.98,-14.57],[35.44,-14.54],[35.68,-14.78],[35.62,-15.05],[35.18,-15.15],[34.92,-14.88],[34.98,-14.57]],
+    "boundaryApproximate": true,
+    "link": "https://www.earthranger.com/success-stories/liwonde",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-grumeti",
+    "title": "Grumeti Fund",
+    "theme": "conservation",
+    "lat": -2.0,
+    "lon": 34.2,
+    "location": "Western Serengeti, Tanzania",
+    "region": "Africa",
+    "technology": "Patrol tracking",
+    "stage": "Deployed",
+    "description": "Ranger activity heatmaps and organized field reports help monitor boundaries and identify unusual patrol patterns.",
+    "link": "https://www.earthranger.com/success-stories/grumeti",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-upemba",
+    "title": "Upemba National Park",
+    "theme": "conservation",
+    "lat": -8.6,
+    "lon": 26.8,
+    "location": "Katanga, Democratic Republic of the Congo",
+    "region": "Africa",
+    "technology": "Ranger satellite communication",
+    "stage": "Deployed",
+    "description": "Garmin inReach positions and EarthRanger base layers provide ranger safety, wildlife tracking, camera-trap surveys, and aerial patrol support.",
+    "link": "https://www.earthranger.com/success-stories/upemba-ranger-safety",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-nyungwe",
+    "title": "Nyungwe National Park",
+    "theme": "conservation",
+    "lat": -2.48,
+    "lon": 29.2,
+    "location": "Nyungwe, Rwanda",
+    "region": "Africa",
+    "technology": "Mobile field monitoring",
+    "stage": "Deployed",
+    "description": "EarthRanger Mobile logs chimpanzee behavior and habitat data, while 80 camera traps support poaching hotspot and snare monitoring.",
+    "boundary": [[29.06,-2.30],[29.40,-2.30],[29.48,-2.62],[29.20,-2.72],[29.02,-2.55],[29.06,-2.30]],
+    "boundaryApproximate": true,
+    "link": "https://www.earthranger.com/success-stories/nyungwe-national-park-harnessing-tech-to-protect-chimpanzees",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-dzanga-sangha",
+    "title": "Dzanga-Sangha Protected Area",
+    "theme": "conservation",
+    "lat": 2.5,
+    "lon": 16.25,
+    "location": "Dzanga-Sangha, Central African Republic",
+    "region": "Africa",
+    "technology": "Patrol tracking",
+    "stage": "Deployed",
+    "description": "EarthRanger Mobile and inReach devices connect patrol observations, gorilla habituation records, satellite data, and incident alerts.",
+    "link": "https://www.earthranger.com/success-stories/dzanga-sangha",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-twiga",
+    "title": "Twiga Tracker",
+    "theme": "conservation",
+    "lat": -1.3,
+    "lon": 31.5,
+    "location": "Giraffe tracking range, Uganda",
+    "region": "Africa",
+    "technology": "Animal GPS collars",
+    "stage": "Deployed",
+    "description": "More than 225 solar GPS units transmit giraffe movements through a satellite network into EarthRanger across sub-Saharan Africa.",
+    "link": "https://www.earthranger.com/success-stories/twiga-tracker-largest-gps-satellite-tracking-study",
+    "demo": false,
+    "featured": true
+  },
+  {
+    "id": "earthranger-karingani",
+    "title": "Karingani Game Reserve",
+    "theme": "conservation",
+    "lat": -25.1,
+    "lon": 31.9,
+    "location": "Mozambique",
+    "region": "Africa",
+    "technology": "Patrol tracking",
+    "stage": "Deployed",
+    "description": "EarthRanger supports real-time incident tracking across the reserve and its nearly 350,000-acre wilderness buffer near Kruger National Park.",
+    "link": "https://www.earthranger.com/news/karingani-game-reserve-in-mozambique-commits-to-de",
+    "demo": false,
+    "featured": true
   },
   {
     "id": "demo-04",
@@ -114,7 +308,6 @@ const CORTEX_PROJECTS = [
     "technology": "Biodiversity",
     "stage": "Pilot",
     "description": "Satellite observations help planners identify habitats under pressure.",
-    "impact": "More informed habitat protection",
     "demo": true,
     "featured": false
   },
@@ -129,7 +322,6 @@ const CORTEX_PROJECTS = [
     "technology": "Water quality",
     "stage": "Pilot",
     "description": "Connected sensors monitor river conditions and flag unusual readings.",
-    "impact": "Faster local water-quality alerts",
     "demo": true,
     "featured": false
   },
@@ -144,7 +336,6 @@ const CORTEX_PROJECTS = [
     "technology": "Water access",
     "stage": "Deployed",
     "description": "Modular treatment units recover usable water from small industrial facilities.",
-    "impact": "More water reused locally",
     "demo": true,
     "featured": false
   },
@@ -159,7 +350,6 @@ const CORTEX_PROJECTS = [
     "technology": "Ocean monitoring",
     "stage": "Research",
     "description": "Compact buoys collect coastal observations for community science teams.",
-    "impact": "More accessible coastal data",
     "demo": true,
     "featured": false
   },
@@ -174,7 +364,6 @@ const CORTEX_PROJECTS = [
     "technology": "Water access",
     "stage": "Pilot",
     "description": "Remote pump monitoring helps operators plan maintenance at shared water points.",
-    "impact": "More reliable water access",
     "demo": true,
     "featured": false
   },
@@ -189,7 +378,6 @@ const CORTEX_PROJECTS = [
     "technology": "Clean generation",
     "stage": "Deployed",
     "description": "Neighborhood solar forecasting helps community energy operators balance supply.",
-    "impact": "More useful local solar power",
     "demo": true,
     "featured": false
   },
@@ -204,7 +392,6 @@ const CORTEX_PROJECTS = [
     "technology": "Energy storage",
     "stage": "Pilot",
     "description": "Reusable battery modules provide flexible storage for small commercial buildings.",
-    "impact": "Longer battery service life",
     "demo": true,
     "featured": false
   },
@@ -219,7 +406,6 @@ const CORTEX_PROJECTS = [
     "technology": "Grid intelligence",
     "stage": "Pilot",
     "description": "Grid monitoring software helps operators identify demand spikes and equipment issues.",
-    "impact": "More resilient local grids",
     "demo": true,
     "featured": false
   },
@@ -234,7 +420,6 @@ const CORTEX_PROJECTS = [
     "technology": "Clean generation",
     "stage": "Research",
     "description": "Low-cost solar controllers test ways to support shared community power systems.",
-    "impact": "Affordable community generation",
     "demo": true,
     "featured": false
   },
@@ -249,7 +434,6 @@ const CORTEX_PROJECTS = [
     "technology": "Remote care",
     "stage": "Pilot",
     "description": "A lightweight care platform connects remote patients with local clinical teams.",
-    "impact": "Fewer barriers to follow-up care",
     "demo": true,
     "featured": false
   },
@@ -264,7 +448,6 @@ const CORTEX_PROJECTS = [
     "technology": "Diagnostics",
     "stage": "Research",
     "description": "Portable imaging prototypes explore earlier screening in community settings.",
-    "impact": "Screening closer to home",
     "demo": true,
     "featured": false
   },
@@ -279,7 +462,6 @@ const CORTEX_PROJECTS = [
     "technology": "Medical devices",
     "stage": "Pilot",
     "description": "Connected monitoring devices help clinic staff follow patient observations.",
-    "impact": "Clearer information for care teams",
     "demo": true,
     "featured": false
   },
@@ -294,7 +476,6 @@ const CORTEX_PROJECTS = [
     "technology": "Remote care",
     "stage": "Deployed",
     "description": "Accessible scheduling tools coordinate home visits across community care teams.",
-    "impact": "Better coordinated home care",
     "demo": true,
     "featured": false
   },
@@ -309,7 +490,6 @@ const CORTEX_PROJECTS = [
     "technology": "Soil health",
     "stage": "Pilot",
     "description": "Field sampling tools turn soil observations into practical seasonal records.",
-    "impact": "Better understanding of soil health",
     "demo": true,
     "featured": false
   },
@@ -324,7 +504,6 @@ const CORTEX_PROJECTS = [
     "technology": "Precision farming",
     "stage": "Deployed",
     "description": "Field sensors help growers plan irrigation using local moisture conditions.",
-    "impact": "More targeted irrigation",
     "demo": true,
     "featured": false
   },
@@ -339,7 +518,6 @@ const CORTEX_PROJECTS = [
     "technology": "Precision farming",
     "stage": "Research",
     "description": "Small agricultural robots test precise weeding between crop rows.",
-    "impact": "Fewer inputs in the field",
     "demo": true,
     "featured": false
   },
@@ -354,7 +532,6 @@ const CORTEX_PROJECTS = [
     "technology": "Food systems",
     "stage": "Pilot",
     "description": "Shared forecasting tools connect surplus produce with nearby food distributors.",
-    "impact": "Less produce lost after harvest",
     "demo": true,
     "featured": false
   },
@@ -369,7 +546,6 @@ const CORTEX_PROJECTS = [
     "technology": "Urban resilience",
     "stage": "Pilot",
     "description": "Street-level sensors help cities understand localized flood exposure.",
-    "impact": "Better prepared neighborhoods",
     "demo": true,
     "featured": false
   },
@@ -384,7 +560,6 @@ const CORTEX_PROJECTS = [
     "technology": "Materials",
     "stage": "Research",
     "description": "Material tracking tools explore reuse of components from existing buildings.",
-    "impact": "More construction materials reused",
     "demo": true,
     "featured": false
   },
@@ -399,7 +574,6 @@ const CORTEX_PROJECTS = [
     "technology": "Mobility",
     "stage": "Deployed",
     "description": "Open planning tools help operators coordinate neighborhood transit connections.",
-    "impact": "More connected daily journeys",
     "demo": true,
     "featured": false
   },
@@ -414,7 +588,6 @@ const CORTEX_PROJECTS = [
     "technology": "Urban resilience",
     "stage": "Pilot",
     "description": "Compact structural sensors help inspection teams prioritize bridge maintenance.",
-    "impact": "Earlier maintenance insights",
     "demo": true,
     "featured": false
   },

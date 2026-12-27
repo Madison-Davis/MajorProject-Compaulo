@@ -132,6 +132,9 @@
     var spin = button('Pause rotation', 'explorer-control-button', viewing, function () {
       options.setSpin(!options.isSpinning()); updateSpin();
     });
+    var resetView = button('Reset view', 'explorer-control-button', viewing, function () {
+      if (options.resetView) options.resetView();
+    });
     function updateSpin() {
       spin.textContent = options.isSpinning() ? 'Pause rotation' : 'Resume rotation';
       spin.setAttribute('aria-pressed', String(!options.isSpinning()));
@@ -305,22 +308,24 @@
       el('span', 'explorer-badge', CORTEX_CATEGORIES[p.theme].label, detailBody);
       el('h2', '', p.title || p.name, detailBody);
       el('p', 'explorer-location', p.location, detailBody);
+      if (p.image) {
+        var projectImage = el('img', 'explorer-animal-image', null, detailBody);
+        projectImage.src = p.image;
+        projectImage.alt = p.title + ' project';
+      }
       el('p', 'explorer-project-description', p.description, detailBody);
       var facts = el('dl', 'explorer-facts', null, detailBody);
-      [['Technology', p.technology], ['Stage', p.stage], ['Region', p.region]].forEach(function (fact) {
+      var factRows = [['Technology', p.technology], ['Stage', p.stage], ['Region', p.region]];
+      if (p.funding) factRows.push(['Funding', p.funding]);
+      factRows.forEach(function (fact) {
         el('dt', '', fact[0], facts); el('dd', '', fact[1], facts);
       });
-      if (p.impact) {
-        var impact = el('div', 'explorer-impact', null, detailBody);
-        el('p', 'explorer-eyebrow', 'WHAT IT WORKS TOWARD', impact);
-        el('p', '', p.impact, impact);
-      }
-      el('p', 'explorer-coordinates', Math.abs(p.latitude).toFixed(3) + '° ' + (p.latitude < 0 ? 'S' : 'N') + ' / ' + Math.abs(p.longitude).toFixed(3) + '° ' + (p.longitude < 0 ? 'W' : 'E'), detailBody);
       if (p.link && /^https?:\/\//.test(p.link)) {
-        var link = el('a', 'explorer-project-link', 'Visit project ↗', detailBody);
+        var link = el('a', 'explorer-project-link', 'Visit website', detailBody);
         link.href = p.link; link.target = '_blank'; link.rel = 'noopener noreferrer';
       }
       if (p.demo) el('p', 'explorer-demo-note', 'Demo project · Fictional information for this preview.', detailBody);
+      if (p.boundaryApproximate) el('p', 'explorer-demo-note', 'Sanctuary boundary is approximate and shown for regional context.', detailBody);
       selectionNote.textContent = selectedId ? 'Selected project · Click × to clear' : 'Hover preview · Click the dot to keep it selected';
     }
     function normalize(p) { return Object.assign({}, p, { latitude: p.latitude == null ? p.lat : p.latitude, longitude: p.longitude == null ? p.lon : p.longitude }); }
@@ -511,11 +516,11 @@
           }
         });
         var center = getRangeCenter(points);
-        options.setAnimalRange(points);
+        options.setAnimalRange(points, scientificName);
         options.setSpin(false);
         if (center) options.focus({ lat: center.lat, lon: center.lon });
         var status = getIucnStatus(species);
-        animalStatus.textContent = points.length ? points.length + ' range points' : 'No mapped range points';
+        animalStatus.textContent = points.length ? points.length + ' occurrence records · Regional range ready' : 'No mapped range records';
         renderAnimalDetails({
           name: name,
           commonName: name,
@@ -636,13 +641,24 @@
         el('div', 'explorer-empty-orbit', '◎', detailBody);
         el('h2', '', 'Explore an animal', detailBody);
         el('p', 'explorer-muted', 'Search for a species to view its range and conservation support.', detailBody);
-        selectionNote.textContent = 'Interactive range data is provided by GBIF.';
+        selectionNote.textContent = 'Ecological range estimates are derived from GBIF and iNaturalist occurrence data.';
         return;
       }
       el('h2', '', animal.commonName || animal.name, detailBody);
-      el('p', 'explorer-location', animal.scientificName || animal.name, detailBody);
+      var isAfricanElephant = /african elephant/i.test(animal.commonName || animal.name || '') ||
+        /loxodonta africana/i.test(animal.scientificName || '');
+      if (isAfricanElephant) {
+        var image = el('img', 'explorer-animal-image', null, detailBody);
+        image.src = 'cortex-content/images/painterly-elephant-with-curled-trunk.png';
+        image.alt = 'Painterly illustration of an African elephant';
+      } else {
+        el('p', 'explorer-location', animal.scientificName || animal.name, detailBody);
+      }
       var facts = el('dl', 'explorer-facts', null, detailBody);
-      [['Region', animal.regions.length ? animal.regions.join(', ') : 'Global'], ['Conservation status', animal.status]].forEach(function (fact) {
+      var factRows = isAfricanElephant
+        ? [['Status', 'Vulnerable']]
+        : [['Region', animal.regions.length ? animal.regions.join(', ') : 'Global'], ['Status', animal.status]];
+      factRows.forEach(function (fact) {
         el('dt', '', fact[0], facts); el('dd', '', fact[1], facts);
       });
       el('p', 'explorer-eyebrow explorer-support-heading', 'ORGANIZATIONS HELPING', detailBody);
@@ -658,12 +674,13 @@
         var bar = el('div', 'explorer-support-bar', null, row);
         el('span', '', '', bar).style.width = organization.score + '%';
       });
-      selectionNote.textContent = 'Organization ranking is based on public popularity signals.';
+      selectionNote.textContent = 'Ecological range estimate uses GBIF and iNaturalist occurrences. Organization ranking uses public popularity signals.';
     }
     buildTechnologyFilters(); refresh(); renderDetails(null); renderSearchHistory(); updateSpin(); updateScrollCue();
     return {
       hover: function (p) {
         if (interactive) return;
+        if (options.previewBoundary) options.previewBoundary(p ? p.id : selectedId);
         if (!selectedId) renderDetails(p ? normalize(p) : null);
       },
       select: select,
