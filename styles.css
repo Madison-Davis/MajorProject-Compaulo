@@ -1951,7 +1951,7 @@ p {
     max-width: 92vw;
     margin: 0 auto;
     /* Keep the 3D mascot behind the copy and CTA on narrow screens. */
-    transform: translateY(3.5rem) scale(0.62) !important;
+    transform: translateY(6rem) scale(0.42) !important;
     transform-origin: center center;
   }
 
@@ -1961,6 +1961,13 @@ p {
 
   .portfolio-page .hero-actions {
     transform: translateY(1rem) !important;
+  }
+
+  .portfolio-page #hero-spline-mask {
+    right: 8.75rem !important;
+    bottom: 0 !important;
+    width: 2.75rem !important;
+    height: 2.5rem !important;
   }
 
   .portfolio-page #iphone-showcase {
