@@ -1924,6 +1924,12 @@ p {
   margin-top: 300px;
 }
 
+/* Keep the Spline dimensions in the stylesheet so responsive rules can win. */
+.portfolio-page #iphone-spline {
+  width: 100%;
+  height: 100%;
+}
+
 @media (max-width: 700px) {
   .portfolio-page main {
     padding-bottom: 3rem;
@@ -1980,20 +1986,35 @@ p {
   }
 
   .portfolio-page #iphone-showcase {
-    width: 100vw;
-    height: 42svh !important;
-    max-width: none;
+    position: relative;
+    width: 100%;
+    /* Scales height proportionally with width, while staying between 320px and 75svh */
+    height: clamp(320px, 56.25vw, 75svh) !important;
+    max-width: 100vw;
     margin-inline: auto;
     border-radius: 0;
+    overflow: hidden;
   }
 
   .portfolio-page #iphone-spline {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transform: scale(0.92);
-    transform-origin: center center;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .portfolio-page #iphone-spline-vignette {
+    /* Keep the vertical fade, but don't darken the Spline's title at the sides. */
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.9) 0%,
+      transparent 28%,
+      transparent 65%,
+      rgba(0, 0, 0, 0.9) 100%
+    ) !important;
+  }
+
+  .portfolio-page #iphone-spline-mask {
+    height: 18% !important;
   }
 
   .portfolio-page #feature-split {

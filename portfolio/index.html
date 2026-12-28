@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261228-portfolio-mobile-2">
 
   <!-- External Scripts -->
   <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.92/build/spline-viewer.js"></script>
@@ -145,24 +145,55 @@
     <section
       id="iphone-showcase"
       style="position:relative;width:100%;height:80vh;overflow:hidden;">
-      <!--Spline viewer -->
-      <script type="module" src="https://cdn.spline.design/@splinetool/viewer@2.0.111/build/spline-viewer.js"></script>
       <spline-viewer
         id="iphone-spline"
         url="https://prod.spline.design/EnSrlxtLTabI3u4F/scene.splinecode"
-        style="display:block;width:100%;height:100%;opacity:0;transition:opacity 1s ease-in-out;"
-      ></spline-viewer>
+        style="opacity:0;transition:opacity 1s ease-in-out;">
+      </spline-viewer>
       <!-- Radial black vignette -->
-      <div aria-hidden="true"
+      <div id="iphone-spline-vignette" aria-hidden="true"
         style="position:absolute;inset:0;pointer-events:none;z-index:10;background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 28%, transparent 65%, rgba(0,0,0,0.9) 100%), radial-gradient(ellipse at 35% center, transparent 30%, rgba(0,0,0,0.7) 55%, #000 80%);">
       </div>
       <!-- Cover bottom 10% of the Spline -->
-      <div aria-hidden="true" style="position:absolute;bottom:0;left:0;width:100%;height:7%;background:#000;z-index:20;pointer-events:none;"></div>
+      <div id="iphone-spline-mask" aria-hidden="true" style="position:absolute;bottom:0;left:0;width:100%;height:7%;background:#000;z-index:20;pointer-events:none;"></div>
     </section>
     <script>
       const iphoneViewer = document.getElementById("iphone-spline");
+      const DESIGN_WIDTH = 1280; // Desktop width (px) where your scene fits nicely
+
       if (iphoneViewer) {
-        iphoneViewer.addEventListener("load-complete", () => {
+        iphoneViewer.addEventListener("load-complete", (e) => {
+          const splineApp = iphoneViewer._spline || e.detail;
+
+          if (splineApp && splineApp._camera) {
+            const cam = splineApp._camera;
+            let lastAppliedZoom = cam.zoom;
+            let tweenZoom = cam.zoom;
+
+            function updateResponsiveZoom() {
+              // If Spline's internal tween updated cam.zoom on this frame, capture the new tween value
+              if (cam.zoom !== lastAppliedZoom) {
+                tweenZoom = cam.zoom;
+              }
+
+              const currentWidth = iphoneViewer.clientWidth || window.innerWidth;
+              const ratio = Math.min(1, currentWidth / DESIGN_WIDTH);
+
+              // Multiply Spline's live tween zoom by the screen-width ratio
+              const targetZoom = tweenZoom * ratio;
+              if (cam.zoom !== targetZoom) {
+                cam.zoom = targetZoom;
+                cam.updateProjectionMatrix();
+              }
+              lastAppliedZoom = cam.zoom;
+
+              requestAnimationFrame(updateResponsiveZoom);
+            }
+
+            requestAnimationFrame(updateResponsiveZoom);
+          }
+
+          // Fade in the viewer once scaling is active
           requestAnimationFrame(() => {
             iphoneViewer.style.opacity = "1";
           });
