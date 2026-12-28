@@ -1950,8 +1950,17 @@ p {
     height: 76%;
     max-width: 92vw;
     margin: 0 auto;
-    transform: scale(0.88);
+    /* Keep the 3D mascot behind the copy and CTA on narrow screens. */
+    transform: translateY(3.5rem) scale(0.62) !important;
     transform-origin: center center;
+  }
+
+  .portfolio-page .hero-top {
+    transform: none !important;
+  }
+
+  .portfolio-page .hero-actions {
+    transform: translateY(1rem) !important;
   }
 
   .portfolio-page #iphone-showcase {
