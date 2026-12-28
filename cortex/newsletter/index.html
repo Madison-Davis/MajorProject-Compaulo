@@ -35,6 +35,22 @@
       cursor: pointer;
     }
     .newsletter-learn-button:disabled { cursor: not-allowed; opacity: 0.45; }
+    .newsletter-selection-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .newsletter-obsidian-status { flex-basis: 100%; color: var(--color-text-muted); font-size: 0.78rem; }
+    .newsletter-selection-action { flex-wrap: wrap; }
+    .newsletter-obsidian-button {
+      min-height: 44px;
+      border: 1px solid #777777;
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.1rem;
+      background: transparent;
+      color: #ffffff;
+      font: 800 0.72rem/1 var(--font-body);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .newsletter-obsidian-button:disabled { cursor: not-allowed; opacity: 0.45; }
     .newsletter-page details summary {
       display: list-item;
       cursor: pointer;
@@ -99,7 +115,8 @@
         flex-direction: column;
         padding: 1rem;
       }
-      .newsletter-learn-button { width: 100%; }
+      .newsletter-selection-actions { width: 100%; flex-direction: column; }
+      .newsletter-learn-button, .newsletter-obsidian-button { width: 100%; }
     }
   </style>
 </head>
@@ -190,7 +207,11 @@
 
           <div class="newsletter-selection-action">
             <span id="newsletter-selection-count" class="newsletter-selection-count">0 articles selected</span>
-            <button type="button" id="newsletter-learn-button" class="newsletter-learn-button" disabled>Let's Learn More</button>
+            <div class="newsletter-selection-actions">
+              <button type="button" id="newsletter-learn-button" class="newsletter-learn-button" disabled>Let's Learn More</button>
+              <button type="button" id="newsletter-obsidian-button" class="newsletter-obsidian-button" disabled>Add to Obsidian</button>
+            </div>
+            <span id="newsletter-obsidian-status" class="newsletter-obsidian-status" role="status" aria-live="polite"></span>
           </div>
         </div>
       </div>
@@ -205,7 +226,10 @@
       var technologyRows = document.getElementById("technology-rows");
       var countLabel = document.getElementById("newsletter-selection-count");
       var learnButton = document.getElementById("newsletter-learn-button");
+      var obsidianButton = document.getElementById("newsletter-obsidian-button");
+      var obsidianStatus = document.getElementById("newsletter-obsidian-status");
       var selectedUrls = new Set();
+      var selectedTitles = new Map();
 
       function renderRows(tableBody, items) {
         tableBody.replaceChildren();
@@ -245,8 +269,13 @@
           checkbox.checked = url ? selectedUrls.has(url) : false;
           checkbox.addEventListener("change", function () {
             if (!url) return;
-            if (checkbox.checked) selectedUrls.add(url);
-            else selectedUrls.delete(url);
+            if (checkbox.checked) {
+              selectedUrls.add(url);
+              selectedTitles.set(url, item.title || "Untitled");
+            } else {
+              selectedUrls.delete(url);
+              selectedTitles.delete(url);
+            }
             updateSelection();
           });
           selectCell.appendChild(checkbox);
@@ -263,6 +292,7 @@
         var count = selectedUrls.size;
         countLabel.textContent = count + (count === 1 ? " article selected" : " articles selected");
         learnButton.disabled = count === 0;
+        obsidianButton.disabled = count === 0;
       }
 
       learnButton.addEventListener("click", function () {
@@ -270,6 +300,21 @@
         var prompt = "Summarize these links simply, in bullet point form:\n" +
           Array.from(selectedUrls).join("\n");
         window.location.href = "https://chatgpt.com/?prompt=" + encodeURIComponent(prompt);
+      });
+
+      obsidianButton.addEventListener("click", async function () {
+        if (!selectedUrls.size) return;
+        var markdown = Array.from(selectedUrls).map(function (url) {
+          return "- [" + selectedTitles.get(url) + "](" + url + ")";
+        }).join("\n");
+        try {
+          await navigator.clipboard.writeText(markdown);
+          obsidianStatus.textContent = "Copied " + selectedUrls.size + " bullet(s). Paste them into Learn - News in your Obsidian note.";
+          window.location.href = "obsidian://open?vault=" + encodeURIComponent("codex") +
+            "&file=" + encodeURIComponent("Learn/Learn - Career/Career - Drafts");
+        } catch (error) {
+          obsidianStatus.textContent = "Clipboard access was blocked. Allow clipboard access and try again.";
+        }
       });
 
       fetch("../cortex-content/tldr-ai.json", { cache: "no-store" })
