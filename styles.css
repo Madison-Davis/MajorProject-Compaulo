@@ -696,6 +696,15 @@ p {
   transition: border-color 300ms ease, background 300ms ease;
 }
 
+.angled-btn-arrow::before {
+  content: "";
+  width: 0.48rem;
+  height: 0.48rem;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: translate(-1px, 1px) rotate(45deg);
+}
+
 .angled-btn:hover .angled-btn-arrow {
   border-color: var(--color-border-hover);
   background: rgba(255, 255, 255, 0.12);
@@ -1925,15 +1934,15 @@ p {
   }
 
   .portfolio-page main > section ~ section {
-    margin-top: 3rem;
+    margin-top: 5.5rem;
   }
 
-  .portfolio-page main > #iphone-showcase + #projects {
-    margin-top: 1.25rem;
+  .portfolio-page main > #iphone-showcase + script + #projects {
+    margin-top: 5.5rem;
   }
 
   .portfolio-page main > #feature-split {
-    margin-top: 3rem;
+    margin-top: 5.5rem;
   }
 
   .portfolio-page #home {
@@ -1971,11 +1980,11 @@ p {
   }
 
   .portfolio-page #iphone-showcase {
-    width: 92vw;
+    width: 100vw;
     height: 42svh !important;
-    max-width: 92vw;
+    max-width: none;
     margin-inline: auto;
-    border-radius: 18px;
+    border-radius: 0;
   }
 
   .portfolio-page #iphone-spline {
@@ -2011,6 +2020,14 @@ p {
   .portfolio-page .angled-btn {
     min-height: 58px;
     transform: none;
+  }
+
+  .portfolio-page .angled-btn-label {
+    text-align: center;
+  }
+
+  .portfolio-page .angled-btn-arrow {
+    display: none;
   }
 
   .portfolio-page .feature-split-right {
