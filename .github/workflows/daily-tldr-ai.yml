@@ -1,9 +1,6 @@
 name: Update Cortex daily newspaper
 
 on:
-  schedule:
-    - cron: "45 14 * * *"
-    - cron: "45 15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,31 +18,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check Pacific DST
-        id: pacific
-        env:
-          TZ: America/Los_Angeles
-          SCHEDULE: ${{ github.event.schedule }}
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          elif [ "$(date +%Z)" = "PDT" ] && [ "$SCHEDULE" = "45 14 * * *" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          elif [ "$(date +%Z)" = "PST" ] && [ "$SCHEDULE" = "45 15 * * *" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Update TLDR newspaper
-        if: steps.pacific.outputs.run == 'true'
         env:
           GITHUB_MODELS_TOKEN: ${{ github.token }}
         run: python3 cortex/scripts/update-tldr-ai.py
 
       - name: Check for newspaper changes
         id: update-status
-        if: steps.pacific.outputs.run == 'true'
         run: |
           git add cortex/cortex-content/tldr-ai.json
           if git diff --cached --quiet; then
@@ -56,14 +35,14 @@ jobs:
           fi
 
       - name: Send Gmail newsletter button
-        if: steps.pacific.outputs.run == 'true' && steps.update-status.outputs.changed == 'true'
+        if: steps.update-status.outputs.changed == 'true'
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.COMPAULO_EMAIL }}
         run: python3 cortex/scripts/send-daily-email.py
 
       - name: Commit newspaper update
-        if: steps.pacific.outputs.run == 'true' && steps.update-status.outputs.changed == 'true'
+        if: steps.update-status.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -76,7 +55,7 @@ jobs:
           git push
 
       - name: Trigger site deployment
-        if: steps.pacific.outputs.run == 'true' && steps.update-status.outputs.changed == 'true'
+        if: steps.update-status.outputs.changed == 'true'
         run: |
           curl -sf -X POST \
             -H "Authorization: Bearer ${{ secrets.GH_ACTIONS_PAT }}" \
