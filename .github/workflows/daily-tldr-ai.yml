@@ -62,7 +62,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.COMPAULO_EMAIL }}
         run: python3 cortex/scripts/send-daily-email.py
 
-      - name: Commit and trigger deployment
+      - name: Commit newspaper update
         if: steps.pacific.outputs.run == 'true' && steps.update-status.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
@@ -74,3 +74,12 @@ jobs:
           fi
           git commit -m "Update daily Cortex newspaper"
           git push
+
+      - name: Trigger site deployment
+        if: steps.pacific.outputs.run == 'true' && steps.update-status.outputs.changed == 'true'
+        run: |
+          curl -sf -X POST \
+            -H "Authorization: Bearer ${{ secrets.GH_ACTIONS_PAT }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/Madison-Davis/MajorProject-Compaulo/actions/workflows/static.yml/dispatches \
+            -d '{"ref":"main"}'
