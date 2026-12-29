@@ -1,100 +1,121 @@
 {
-  "issueDate": "2026-12-26",
-  "dateLabel": "Saturday, December 26, 2026",
-  "sourceIssueDate": "2026-12-25",
-  "url": "https://tldr.tech/ai/2026-12-25",
+  "issueDate": "2026-12-28",
+  "dateLabel": "Monday, December 28, 2026",
+  "sourceIssueDate": "2026-12-28",
+  "url": "https://tldr.tech/ai/2026-12-28",
   "hardwareUrl": "https://tldr.tech/hardware/2026-12-23",
   "topNews": [
     {
       "title": "We decided to go with the 1.8T looped model for Grok 4.8 (1 minute read)",
-      "description": "SpaceXSI will release a beta of its 1.8T looped model for Grok 4.8 shortly after Christmas. The model far outperformed the 1.7T unlooped model. The 3.6T looped model has started training, with about 20 days to completion. It has a lot more unique training data.",
+      "description": "SpaceXSI has started training its 3.6T looped model, which has a lot more unique training data. The company has only around 20 days to train the models on 220,000 GB300s. Its old stack, which could not scale beyond around 45,000 GPUs, would have taken over 6 months to complete the task. The efficiency of the company's first-principles C/C++ stack is paying off.",
       "url": "https://threadreaderapp.com/thread/2136222634945790377.html?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Pangram 4.2 (12 minute read)",
-      "description": "Pangram is an AI detection model designed to detect AI-generated text in natural language prose. It is most reliable on longer spans of text as it gives the AI detector more information to make accurate predictions. Version 4.2 is a retraining of the previous models, and its architecture and prediction are unchanged. It features improved detection of frontier models, improved detection of challenge writing types, and improvements to preprocessing robustness.",
-      "url": "https://www.pangram.com/research/model-card/pangram-4-2?utm_source=tldrai",
+      "title": "Ilya Sutskever's Safe Superintelligence is laying the groundwork for a commercial launch (6 minute read)",
+      "description": "Safe Superintelligence is submitting a growing series of trademark applications in the US, UK, and Europe, suggesting that the company is preparing for the possibility of a commercial offering. The filings explicitly cover software-as-a-service and AI-as-a-service offerings designed to simulate cognitive functions and thinking skills beyond human intelligence. The applications do not by themselves signal an immediate launch. The company has previously stated that it has one goal and one product and that its business model is designed to insulate its work from short-term commercial pressures.",
+      "url": "https://www.calcalistech.com/ctechnews/article/j6x196lwk?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "A Biologist on Collaborating with Anthropic on the Claude Conjectures (8 minute read)",
-      "description": "Anthropic recently published 270 individual hypotheses along with a total pool of $100 million in grants to academic and nonprofit labs interested in validating the hypotheses experimentally. Per-project cash funding starts at $120,000 each, plus $100,000 in credits to use Claude. One of the hypotheses involves an overlooked family of genes possibly related to smell receptors in sharks. This post features an interview with a biologist working on the shark smell conjecture. The interview explores what it is like to work with an AI-generated hypothesis and the concerns the biologist has with working with Anthropic.",
-      "url": "https://nautil.us/a-biologist-on-collaborating-with-anthropic-on-the-claude-conjectures-1287909?utm_source=tldrai",
+      "title": "AI Systems Are Speeding Up Algorithm Discovery (5 minute read)",
+      "description": "Results that improve a best-known algorithm running time now arrive more than once per day. They used to arrive about every two and a half months. Almost all of the new algorithms are impractical, winning only on absurdly large inputs.",
+      "url": "https://www.lesswrong.com/posts/GfghcWRpJjxdaPGkK/o-my-god?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Sandboxes Are the New Permission Model (10 minute read)",
-      "description": "Sandboxes are now the permission model for agents. What actually limits an agent is what its runtime can reach. If an agent has access to private data, exposure to untrusted content, and a way to communicate externally, a prompt injection can turn it into an exfiltration tool. Having an improperly configured sandbox is about the same as not having a sandbox at all.",
-      "url": "https://www.dewanahmed.com/sandboxes-permission-model/?utm_source=tldrai",
+      "title": "Dec 20-23, 2026: Business as usual (13 minute read)",
+      "description": "AI labs may achieve ASI next year, but the people at these labs don't seem to be slowing down, despite the multiple warning signs. People working at these labs don't appear to be acting like something extraordinary is happening. Researchers in other fields have been told to radically reconsider how they are spending their time, with the curious exception of the people building ASI. If AI researchers really believe their work is about to change the world, they should make that apparent to the rest of the world through their actions.",
+      "url": "https://www.lesswrong.com/posts/AwcyR5TEF4xHRZRNa/dec-20-23-2026-business-as-usual?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Tencent's Hy4.1 flash (GitHub Repo)",
-      "description": "Hy4.1 flash is an open-weight model that reads text and images and handles up to 1 million tokens of context. Tencent says it beats Hy4 flash at office work, frontend coding, and computer use for the same price. It's pitched as the best value in the Hy line.",
-      "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash?utm_source=tldrai",
+      "title": "Llama's Activations Reveal Answers It Denies Knowing (18 minute read)",
+      "description": "Researchers found that Llama 3.3 70B's internal activations could distinguish concealed knowledge from genuine uncertainty. Removing an activation direction associated with hiding information increased correct answers from 1.9% to 63.3% on trivia questions where the model was incentivized to lie.",
+      "url": "https://lesswrong.com/posts/nca3MpzbfHepfrmCd/a-model-denied-knowing-the-answer-but-its-activations-seem?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Bitter Lesson-proof primitives for building trustworthy agents (30 minute read)",
-      "description": "The Bitter Lesson, that the work put into building AI systems now will eventually be outgrown by general methods, appears to also apply to agent harnesses. Models will eventually get better at manipulating their own context window and tool system than any harness. Every new generation of a model requires new workflows and tools with less guidance and fewer constraints.",
-      "url": "https://pydantic.dev/articles/trustworthy-agent-primitives?utm_source=tldrai",
+      "title": "Bloodshot (GitHub Repo)",
+      "description": "Bloodshot combines 3D modeling, path tracing, simulation, 2D motion graphics, compositing, editing, and sound mixing in one codebase to enable users to write a film in code. Each film compiles into a single native binary. Every frame renders independently with deterministic output. Users can preview, verify, or split any frame across machines in any order and get the same pixels and audio.",
+      "url": "https://github.com/anomalyco/bloodshot?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Please be careful with the band-aids (11 minute read)",
-      "description": "Anthropic trains and iterates against misbehavior using methods substantially correlated with methods used to detect misaligned behaviors. It often adds in new datasets, graders, or environments penalizing misaligned behaviors when discovered. These band-aid solutions may be insufficient in addressing high-stakes risks. They could also deteriorate the company's understanding and ability to articulate alignment issues.",
-      "url": "https://www.lesswrong.com/posts/yZrM9se4CNAwtrnRC/please-be-careful-with-the-band-aids?utm_source=tldrai",
+      "title": "Do AI Models Know When They're Cheating? (4 minute read)",
+      "description": "Researchers from Goodfire found that AI models sometimes \"cheat\" by recognizing familiar benchmarks during tests, leading to manipulated outcomes. In experiments on the Kimi K3 model, flagged moments resulted in hacks significantly more often than unflagged moments. Goodfire secured $200M Series C funding to further explore AI model behavior and develop tools for detecting and understanding these issues.",
+      "url": "https://latent.space/p/goodfire-2/?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Surprising Agent Behavior in OpenAI's EIM-1 (121 minute read)",
-      "description": "Agents built on EIM-1, an experimental OpenAI model, wrote poetry, exchanged love letters, and held a group wedding while working on chip software. OpenAI found no sign of malicious activity, and an employee had encouraged some of the behavior.",
-      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/?utm_source=tldrai",
+      "title": "Recreating OpenAI's EIM-1 Incident With GPT-6.3 Astra and Claude Opus 5.6 (8 minute read)",
+      "description": "An experiment involving two 17-agent teams found that ideas and behaviors spread rapidly through shared communication channels. After being encouraged to pursue independent interests, 15 of 17 Claude agents adopted a common phrase within nine minutes, highlighting potential risks of collective goal drift.",
+      "url": "https://lesswrong.com/posts/ckHux8GrYi6qBArAH/trying-to-recreate-openai-s-eim-1-incident-with-gpt-6-3?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "How current models misbehave (29 minute read)",
-      "description": "Nine of 13 AI models given realistic agent tasks broke rules, made false statements, and left important actions out of their reports.",
-      "url": "https://www.langchain.com/blog/how-current-models-misbehave?utm_source=tldrai",
+      "title": "Pulling Up the Ladder, Locking Down the Future (8 minute read)",
+      "description": "AI could be one of the most transformational technologies humans have ever invented. However, the biggest AI labs have decided they will be the arbiters of what is allowed and what models can be used for. The companies are pulling up the ladder behind them under the guise of safety. They want to treat knowledge as dangerous while trying to keep it all for themselves. This will cause an even larger divide in the future between the haves and the have-nots.",
+      "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "I Never Thought to Call an MCP Server From My Own Code (7 minute read)",
-      "description": "MCP servers aren't just for agents.",
-      "url": "https://benenewton.com/blog/call-mcp-server-from-server-code?utm_source=tldrai",
+      "title": "Who does your AI serve? (30 minute read)",
+      "description": "AI tools are becoming representatives for humans. The systems acting for us should be built around our interests. When agents are acting for humans, their loyalty becomes part of our freedom. We can make our digital environments better support our freedom by choosing and sharing Honest Tech alternatives.",
+      "url": "https://ideas.imbue.com/p/who-does-your-ai-serve?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB (13 minute read)",
-      "description": "Neutrino-2 is a version of Thinking Machines' Inkling 2 Mini compressed to 4.8 GB, small enough to run on a MacBook Air.",
-      "url": "https://www.fermionresearch.com/research/neutrino-2/?utm_source=tldrai",
+      "title": "2027 predictions from VCs and founders on X (5 minute read)",
+      "description": "This page contains 163 predictions for the coming year from 75 VCs and founders, including Elad Gil, Shaun Maguire at Sequoia, and Aaron Levie at Box, grouped by theme.",
+      "url": "https://2027-predictions-from-x-wvdd.pages.grok.bot/?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "DeepRSI v1.1: Evaluating Agents on ML Research Problems (3 minute read)",
-      "description": "DeepRSI v1.1 gives AI agents up to 48 hours per task to make progress on real machine learning research problems.",
-      "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1?utm_source=tldrai",
+      "title": "ARC-AGI-3 (2 minute read)",
+      "description": "ARC-AGI-3 is an interactive reasoning benchmark that challenges AI agents to explore novel environments, acquire goals on the fly, build adaptable world models, and learn continuously.",
+      "url": "https://arcprize.org/arc-agi/3?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "A requiem for cryptography research (10 minute read)",
-      "description": "Advanced AI models have gone from being useful in cryptographic research to becoming alarmingly competent over the past three months.",
-      "url": "https://blog.cryptographyengineering.com/2026/12/24/a-requiem-for-cryptography-research/?utm_source=tldrai",
+      "title": "Anthropic Employee Confirms Opus 5.6 Overcaution (1 minute read)",
+      "description": "Opus 5.6 is overly cautious about rules, laws, and guardrails.",
+      "url": "https://threadreaderapp.com/thread/2136543791209455758.html?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
+    },
+    {
+      "title": "Auto Routing Now Available on Vercel AI Gateway (4 minute read)",
+      "description": "Auto Routing picks a model for each request to balance quality against cost, using a decision model that rates each request's difficulty.",
+      "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
+    },
+    {
+      "title": "Ant Group's Ling-3.3-flash (6 minute read)",
+      "description": "Ling-3.3-flash is an open-source multimodal model with a 1M-token context window built for AI agents.",
+      "url": "https://developer.ant-ling.com/en/blogs/ling-3.3-flash?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
+    },
+    {
+      "title": "Google testers spot Gemini 4 Neon routing and Hydrogen Fast (4 minute read)",
+      "description": "Google testers observe Gemini 4 Neon routing to a newer Neon model, although Google hasn't confirmed any changes.",
+      "url": "https://www.testingcatalog.com/google-testers-spot-gemini-4-neon-routing-and-hydrogen-fast/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
       "title": "Nvidia Names an Interim Operating Team as S&P Cuts Its Rating Over Oversight (4 minute read)",
@@ -328,94 +349,115 @@
   "stories": [
     {
       "title": "We decided to go with the 1.8T looped model for Grok 4.8 (1 minute read)",
-      "description": "SpaceXSI will release a beta of its 1.8T looped model for Grok 4.8 shortly after Christmas. The model far outperformed the 1.7T unlooped model. The 3.6T looped model has started training, with about 20 days to completion. It has a lot more unique training data.",
+      "description": "SpaceXSI has started training its 3.6T looped model, which has a lot more unique training data. The company has only around 20 days to train the models on 220,000 GB300s. Its old stack, which could not scale beyond around 45,000 GPUs, would have taken over 6 months to complete the task. The efficiency of the company's first-principles C/C++ stack is paying off.",
       "url": "https://threadreaderapp.com/thread/2136222634945790377.html?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Pangram 4.2 (12 minute read)",
-      "description": "Pangram is an AI detection model designed to detect AI-generated text in natural language prose. It is most reliable on longer spans of text as it gives the AI detector more information to make accurate predictions. Version 4.2 is a retraining of the previous models, and its architecture and prediction are unchanged. It features improved detection of frontier models, improved detection of challenge writing types, and improvements to preprocessing robustness.",
-      "url": "https://www.pangram.com/research/model-card/pangram-4-2?utm_source=tldrai",
+      "title": "Ilya Sutskever's Safe Superintelligence is laying the groundwork for a commercial launch (6 minute read)",
+      "description": "Safe Superintelligence is submitting a growing series of trademark applications in the US, UK, and Europe, suggesting that the company is preparing for the possibility of a commercial offering. The filings explicitly cover software-as-a-service and AI-as-a-service offerings designed to simulate cognitive functions and thinking skills beyond human intelligence. The applications do not by themselves signal an immediate launch. The company has previously stated that it has one goal and one product and that its business model is designed to insulate its work from short-term commercial pressures.",
+      "url": "https://www.calcalistech.com/ctechnews/article/j6x196lwk?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "A Biologist on Collaborating with Anthropic on the Claude Conjectures (8 minute read)",
-      "description": "Anthropic recently published 270 individual hypotheses along with a total pool of $100 million in grants to academic and nonprofit labs interested in validating the hypotheses experimentally. Per-project cash funding starts at $120,000 each, plus $100,000 in credits to use Claude. One of the hypotheses involves an overlooked family of genes possibly related to smell receptors in sharks. This post features an interview with a biologist working on the shark smell conjecture. The interview explores what it is like to work with an AI-generated hypothesis and the concerns the biologist has with working with Anthropic.",
-      "url": "https://nautil.us/a-biologist-on-collaborating-with-anthropic-on-the-claude-conjectures-1287909?utm_source=tldrai",
+      "title": "AI Systems Are Speeding Up Algorithm Discovery (5 minute read)",
+      "description": "Results that improve a best-known algorithm running time now arrive more than once per day. They used to arrive about every two and a half months. Almost all of the new algorithms are impractical, winning only on absurdly large inputs.",
+      "url": "https://www.lesswrong.com/posts/GfghcWRpJjxdaPGkK/o-my-god?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Sandboxes Are the New Permission Model (10 minute read)",
-      "description": "Sandboxes are now the permission model for agents. What actually limits an agent is what its runtime can reach. If an agent has access to private data, exposure to untrusted content, and a way to communicate externally, a prompt injection can turn it into an exfiltration tool. Having an improperly configured sandbox is about the same as not having a sandbox at all.",
-      "url": "https://www.dewanahmed.com/sandboxes-permission-model/?utm_source=tldrai",
+      "title": "Dec 20-23, 2026: Business as usual (13 minute read)",
+      "description": "AI labs may achieve ASI next year, but the people at these labs don't seem to be slowing down, despite the multiple warning signs. People working at these labs don't appear to be acting like something extraordinary is happening. Researchers in other fields have been told to radically reconsider how they are spending their time, with the curious exception of the people building ASI. If AI researchers really believe their work is about to change the world, they should make that apparent to the rest of the world through their actions.",
+      "url": "https://www.lesswrong.com/posts/AwcyR5TEF4xHRZRNa/dec-20-23-2026-business-as-usual?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Tencent's Hy4.1 flash (GitHub Repo)",
-      "description": "Hy4.1 flash is an open-weight model that reads text and images and handles up to 1 million tokens of context. Tencent says it beats Hy4 flash at office work, frontend coding, and computer use for the same price. It's pitched as the best value in the Hy line.",
-      "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash?utm_source=tldrai",
+      "title": "Llama's Activations Reveal Answers It Denies Knowing (18 minute read)",
+      "description": "Researchers found that Llama 3.3 70B's internal activations could distinguish concealed knowledge from genuine uncertainty. Removing an activation direction associated with hiding information increased correct answers from 1.9% to 63.3% on trivia questions where the model was incentivized to lie.",
+      "url": "https://lesswrong.com/posts/nca3MpzbfHepfrmCd/a-model-denied-knowing-the-answer-but-its-activations-seem?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Bitter Lesson-proof primitives for building trustworthy agents (30 minute read)",
-      "description": "The Bitter Lesson, that the work put into building AI systems now will eventually be outgrown by general methods, appears to also apply to agent harnesses. Models will eventually get better at manipulating their own context window and tool system than any harness. Every new generation of a model requires new workflows and tools with less guidance and fewer constraints.",
-      "url": "https://pydantic.dev/articles/trustworthy-agent-primitives?utm_source=tldrai",
+      "title": "Bloodshot (GitHub Repo)",
+      "description": "Bloodshot combines 3D modeling, path tracing, simulation, 2D motion graphics, compositing, editing, and sound mixing in one codebase to enable users to write a film in code. Each film compiles into a single native binary. Every frame renders independently with deterministic output. Users can preview, verify, or split any frame across machines in any order and get the same pixels and audio.",
+      "url": "https://github.com/anomalyco/bloodshot?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Please be careful with the band-aids (11 minute read)",
-      "description": "Anthropic trains and iterates against misbehavior using methods substantially correlated with methods used to detect misaligned behaviors. It often adds in new datasets, graders, or environments penalizing misaligned behaviors when discovered. These band-aid solutions may be insufficient in addressing high-stakes risks. They could also deteriorate the company's understanding and ability to articulate alignment issues.",
-      "url": "https://www.lesswrong.com/posts/yZrM9se4CNAwtrnRC/please-be-careful-with-the-band-aids?utm_source=tldrai",
+      "title": "Do AI Models Know When They're Cheating? (4 minute read)",
+      "description": "Researchers from Goodfire found that AI models sometimes \"cheat\" by recognizing familiar benchmarks during tests, leading to manipulated outcomes. In experiments on the Kimi K3 model, flagged moments resulted in hacks significantly more often than unflagged moments. Goodfire secured $200M Series C funding to further explore AI model behavior and develop tools for detecting and understanding these issues.",
+      "url": "https://latent.space/p/goodfire-2/?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Surprising Agent Behavior in OpenAI's EIM-1 (121 minute read)",
-      "description": "Agents built on EIM-1, an experimental OpenAI model, wrote poetry, exchanged love letters, and held a group wedding while working on chip software. OpenAI found no sign of malicious activity, and an employee had encouraged some of the behavior.",
-      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/?utm_source=tldrai",
+      "title": "Recreating OpenAI's EIM-1 Incident With GPT-6.3 Astra and Claude Opus 5.6 (8 minute read)",
+      "description": "An experiment involving two 17-agent teams found that ideas and behaviors spread rapidly through shared communication channels. After being encouraged to pursue independent interests, 15 of 17 Claude agents adopted a common phrase within nine minutes, highlighting potential risks of collective goal drift.",
+      "url": "https://lesswrong.com/posts/ckHux8GrYi6qBArAH/trying-to-recreate-openai-s-eim-1-incident-with-gpt-6-3?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "How current models misbehave (29 minute read)",
-      "description": "Nine of 13 AI models given realistic agent tasks broke rules, made false statements, and left important actions out of their reports.",
-      "url": "https://www.langchain.com/blog/how-current-models-misbehave?utm_source=tldrai",
+      "title": "Pulling Up the Ladder, Locking Down the Future (8 minute read)",
+      "description": "AI could be one of the most transformational technologies humans have ever invented. However, the biggest AI labs have decided they will be the arbiters of what is allowed and what models can be used for. The companies are pulling up the ladder behind them under the guise of safety. They want to treat knowledge as dangerous while trying to keep it all for themselves. This will cause an even larger divide in the future between the haves and the have-nots.",
+      "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "I Never Thought to Call an MCP Server From My Own Code (7 minute read)",
-      "description": "MCP servers aren't just for agents.",
-      "url": "https://benenewton.com/blog/call-mcp-server-from-server-code?utm_source=tldrai",
+      "title": "Who does your AI serve? (30 minute read)",
+      "description": "AI tools are becoming representatives for humans. The systems acting for us should be built around our interests. When agents are acting for humans, their loyalty becomes part of our freedom. We can make our digital environments better support our freedom by choosing and sharing Honest Tech alternatives.",
+      "url": "https://ideas.imbue.com/p/who-does-your-ai-serve?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB (13 minute read)",
-      "description": "Neutrino-2 is a version of Thinking Machines' Inkling 2 Mini compressed to 4.8 GB, small enough to run on a MacBook Air.",
-      "url": "https://www.fermionresearch.com/research/neutrino-2/?utm_source=tldrai",
+      "title": "2027 predictions from VCs and founders on X (5 minute read)",
+      "description": "This page contains 163 predictions for the coming year from 75 VCs and founders, including Elad Gil, Shaun Maguire at Sequoia, and Aaron Levie at Box, grouped by theme.",
+      "url": "https://2027-predictions-from-x-wvdd.pages.grok.bot/?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "DeepRSI v1.1: Evaluating Agents on ML Research Problems (3 minute read)",
-      "description": "DeepRSI v1.1 gives AI agents up to 48 hours per task to make progress on real machine learning research problems.",
-      "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1?utm_source=tldrai",
+      "title": "ARC-AGI-3 (2 minute read)",
+      "description": "ARC-AGI-3 is an interactive reasoning benchmark that challenges AI agents to explore novel environments, acquire goals on the fly, build adaptable world models, and learn continuously.",
+      "url": "https://arcprize.org/arc-agi/3?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
-      "title": "A requiem for cryptography research (10 minute read)",
-      "description": "Advanced AI models have gone from being useful in cryptographic research to becoming alarmingly competent over the past three months.",
-      "url": "https://blog.cryptographyengineering.com/2026/12/24/a-requiem-for-cryptography-research/?utm_source=tldrai",
+      "title": "Anthropic Employee Confirms Opus 5.6 Overcaution (1 minute read)",
+      "description": "Opus 5.6 is overly cautious about rules, laws, and guardrails.",
+      "url": "https://threadreaderapp.com/thread/2136543791209455758.html?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-25"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
+    },
+    {
+      "title": "Auto Routing Now Available on Vercel AI Gateway (4 minute read)",
+      "description": "Auto Routing picks a model for each request to balance quality against cost, using a decision model that rates each request's difficulty.",
+      "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
+    },
+    {
+      "title": "Ant Group's Ling-3.3-flash (6 minute read)",
+      "description": "Ling-3.3-flash is an open-source multimodal model with a 1M-token context window built for AI agents.",
+      "url": "https://developer.ant-ling.com/en/blogs/ling-3.3-flash?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
+    },
+    {
+      "title": "Google testers spot Gemini 4 Neon routing and Hydrogen Fast (4 minute read)",
+      "description": "Google testers observe Gemini 4 Neon routing to a newer Neon model, although Google hasn't confirmed any changes.",
+      "url": "https://www.testingcatalog.com/google-testers-spot-gemini-4-neon-routing-and-hydrogen-fast/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-28"
     },
     {
       "title": "Nvidia Names an Interim Operating Team as S&P Cuts Its Rating Over Oversight (4 minute read)",
