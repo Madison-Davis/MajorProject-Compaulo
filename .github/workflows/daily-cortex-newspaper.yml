@@ -37,12 +37,12 @@ jobs:
           REPO="Madison-Davis/MajorProject-Cortex"
           FILE="suggested-concepts.json"
 
-          curl -sfL \
+          curl -sSL \
             -H "Authorization: Bearer ${{ secrets.CORTEX_NEWSLETTER_CONTENT }}" \
             -H "Accept: application/vnd.github.raw" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://${HOST}/repos/${REPO}/contents/${FILE}" \
-            -o cortex/cortex-content/concepts.json
+            -w "\nHTTP Status: %{http_code}\n" \
+            "https://api.github.com/repos/Madison-Davis/MajorProject-Cortex/contents/suggested-concepts.json"
 
       - name: Check for newspaper changes
         id: update-status
