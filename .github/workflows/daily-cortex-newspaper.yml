@@ -34,7 +34,7 @@ jobs:
       - name: Check for newspaper changes
         id: update-status
         run: |
-          git add cortex/cortex-content/tldr-ai.json
+          git add cortex/cortex-content/tldr-ai.json cortex/cortex-content/youtube-picks.json cortex/cortex-content/youtube-seen.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Newspaper is unchanged."
@@ -47,7 +47,7 @@ jobs:
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.COMPAULO_EMAIL }}
-        run: python3 cortex/scripts/email-fetch-youtube.py
+        run: python3 cortex/scripts/send-daily-email.py
 
       - name: Commit newspaper update
         if: steps.update-status.outputs.changed == 'true'
