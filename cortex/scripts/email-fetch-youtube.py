@@ -9,14 +9,6 @@ Pulls recent science videos for the Cortex newspaper from three sources:
 
 Writes results to cortex/cortex-content/youtube-picks.json for the site
 to consume, and keeps a small history file to avoid repeats.
-
-Required env vars:
-  CODEX_YOUTUBE                       - YouTube Data API key
-  CODEX_YOUTUBE_OAUTH_CLIENT_ID        - OAuth client ID (for subscriptions)
-  CODEX_YOUTUBE_OAUTH_CLIENT_SECRET    - OAuth client secret
-  CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN    - OAuth refresh token
-(The OAuth vars are optional — if missing, subscriptions are skipped and
-the script falls back to curated channels + discovery only.)
 """
 
 import json
@@ -30,9 +22,9 @@ from urllib.error import HTTPError, URLError
 
 # --- Config -------------------------------------------------------------
 
-API_KEY = os.environ.get("CODEX_YOUTUBE")
+API_KEY = os.environ.get("CODEX_YOUTUBE_DATA_API")
 if not API_KEY:
-    print("ERROR: CODEX_YOUTUBE env var not set.", file=sys.stderr)
+    print("ERROR: CODEX_YOUTUBE_DATA_API env var not set.", file=sys.stderr)
     sys.exit(1)
 
 CLIENT_ID = os.environ.get("CODEX_YOUTUBE_OAUTH_CLIENT_ID")

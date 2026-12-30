@@ -25,7 +25,7 @@ jobs:
 
       - name: Fetch YouTube science picks
         env:
-          CODEX_YOUTUBE: ${{ secrets.CODEX_YOUTUBE }}
+          CODEX_YOUTUBE_DATA_API: ${{ secrets.CODEX_YOUTUBE_DATA_API }}
           CODEX_YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.CODEX_YOUTUBE_OAUTH_CLIENT_ID }}
           CODEX_YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.CODEX_YOUTUBE_OAUTH_CLIENT_SECRET }}
           CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN }}
