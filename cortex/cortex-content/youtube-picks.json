@@ -1,44 +1,136 @@
 {
   "youtube_picks": [
     {
-      "video_id": "Ai0wcWvE5NQ",
-      "title": "How did a teen pastry chef open a booming bakery with little more than a credit card? #smallbusiness",
-      "channel": "Business Insider",
-      "published_at": "2026-12-29T21:59:23Z",
-      "thumbnail": "https://i.ytimg.com/vi/Ai0wcWvE5NQ/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Ai0wcWvE5NQ"
+      "video_id": "MKTT0WTtoNc",
+      "title": "Would you watch a vertical movie in a theater?",
+      "channel": "The Verge",
+      "channel_id": "UCddiUEpeqJcYeBxX1IVBKvQ",
+      "channelUrl": "https://www.youtube.com/channel/UCddiUEpeqJcYeBxX1IVBKvQ",
+      "published_at": "2026-12-30T15:00:28Z",
+      "thumbnail": "https://i.ytimg.com/vi/MKTT0WTtoNc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=MKTT0WTtoNc",
+      "category": "Tech",
+      "genre": "Tech News"
+    },
+    {
+      "video_id": "MYtRrH0vAzU",
+      "title": "Begun, the potato wars have.",
+      "channel": "The Verge",
+      "channel_id": "UCddiUEpeqJcYeBxX1IVBKvQ",
+      "channelUrl": "https://www.youtube.com/channel/UCddiUEpeqJcYeBxX1IVBKvQ",
+      "published_at": "2026-12-29T15:00:14Z",
+      "thumbnail": "https://i.ytimg.com/vi/MYtRrH0vAzU/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=MYtRrH0vAzU",
+      "category": "Tech",
+      "genre": "Tech News"
+    },
+    {
+      "video_id": "UuPoIBXOttw",
+      "title": "OnePlus 16 Review But I Respect Your Time",
+      "channel": "Marques Brownlee",
+      "channel_id": "UCBJycsmduvYEL83R_U4JriQ",
+      "channelUrl": "https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ",
+      "published_at": "2026-12-23T21:05:39Z",
+      "thumbnail": "https://i.ytimg.com/vi/UuPoIBXOttw/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=UuPoIBXOttw",
+      "category": "Tech",
+      "genre": "Product Reviews"
+    },
+    {
+      "video_id": "_9Jn2j6tcO0",
+      "title": "Santa IS Real",
+      "channel": "Marques Brownlee",
+      "channel_id": "UCBJycsmduvYEL83R_U4JriQ",
+      "channelUrl": "https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ",
+      "published_at": "2026-12-21T22:27:23Z",
+      "thumbnail": "https://i.ytimg.com/vi/_9Jn2j6tcO0/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=_9Jn2j6tcO0",
+      "category": "Tech",
+      "genre": "Product Reviews"
+    },
+    {
+      "video_id": "wXCV1rCd6rg",
+      "title": "PCIe, NVLink, InfiniBand, Unified Bus: How do AI Chips Connect?",
+      "channel": "Branch Education",
+      "channel_id": "UCdp4_l1vPmpN-gDbUwhaRUQ",
+      "channelUrl": "https://www.youtube.com/channel/UCdp4_l1vPmpN-gDbUwhaRUQ",
+      "published_at": "2026-12-28T00:25:38Z",
+      "thumbnail": "https://i.ytimg.com/vi/wXCV1rCd6rg/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=wXCV1rCd6rg",
+      "category": "Science",
+      "genre": "General"
+    },
+    {
+      "video_id": "6Vz6FdzikMQ",
+      "title": "How do Video Game Consoles Work?",
+      "channel": "Branch Education",
+      "channel_id": "UCdp4_l1vPmpN-gDbUwhaRUQ",
+      "channelUrl": "https://www.youtube.com/channel/UCdp4_l1vPmpN-gDbUwhaRUQ",
+      "published_at": "2026-12-24T18:55:00Z",
+      "thumbnail": "https://i.ytimg.com/vi/6Vz6FdzikMQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6Vz6FdzikMQ",
+      "category": "Science",
+      "genre": "General"
+    },
+    {
+      "video_id": "lTlqnlOp7Zk",
+      "title": "So You&#39;re Wondering Where All the Aliens Are?",
+      "channel": "PBS Space Time",
+      "channel_id": "UC7_gcs09iThXybpVgjHZ_7g",
+      "channelUrl": "https://www.youtube.com/channel/UC7_gcs09iThXybpVgjHZ_7g",
+      "published_at": "2026-12-22T20:45:08Z",
+      "thumbnail": "https://i.ytimg.com/vi/lTlqnlOp7Zk/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=lTlqnlOp7Zk",
+      "category": "Science",
+      "genre": "Physics"
     },
     {
       "video_id": "0ZZCPGdlffk",
       "title": "The Big Bang Was NOT An Explosion!",
       "channel": "PBS Space Time",
+      "channel_id": "UC7_gcs09iThXybpVgjHZ_7g",
+      "channelUrl": "https://www.youtube.com/channel/UC7_gcs09iThXybpVgjHZ_7g",
       "published_at": "2026-12-29T20:15:05Z",
       "thumbnail": "https://i.ytimg.com/vi/0ZZCPGdlffk/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=0ZZCPGdlffk"
+      "url": "https://www.youtube.com/watch?v=0ZZCPGdlffk",
+      "category": "Science",
+      "genre": "Physics"
     },
     {
       "video_id": "BtAwJqtAOxc",
       "title": "What is the Best Subatomic Particle?",
       "channel": "SciShow",
+      "channel_id": "UCZYTClx2T1of7BRZ86-8fow",
+      "channelUrl": "https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow",
       "published_at": "2026-12-29T18:00:30Z",
       "thumbnail": "https://i.ytimg.com/vi/BtAwJqtAOxc/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=BtAwJqtAOxc"
+      "url": "https://www.youtube.com/watch?v=BtAwJqtAOxc",
+      "category": "Science",
+      "genre": "General Science"
+    },
+    {
+      "video_id": "Ai0wcWvE5NQ",
+      "title": "How did a teen pastry chef open a booming bakery with little more than a credit card? #smallbusiness",
+      "channel": "Business Insider",
+      "channel_id": "UCcyq283he07B7_KUX07mmtA",
+      "channelUrl": "https://www.youtube.com/channel/UCcyq283he07B7_KUX07mmtA",
+      "published_at": "2026-12-29T21:59:23Z",
+      "thumbnail": "https://i.ytimg.com/vi/Ai0wcWvE5NQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ai0wcWvE5NQ",
+      "category": "Business",
+      "genre": "Entrepreneurship"
     },
     {
       "video_id": "6AcbKhz2k7Y",
       "title": "This #poet makes up to $90,000 a year writing publicly on a typewriter in #NYC. Here&#39;s how. #poetry",
       "channel": "Business Insider",
+      "channel_id": "UCcyq283he07B7_KUX07mmtA",
+      "channelUrl": "https://www.youtube.com/channel/UCcyq283he07B7_KUX07mmtA",
       "published_at": "2026-12-29T16:58:55Z",
       "thumbnail": "https://i.ytimg.com/vi/6AcbKhz2k7Y/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=6AcbKhz2k7Y"
-    },
-    {
-      "video_id": "5OhsLSQM_-0",
-      "title": "We&#39;re Getting Close to Solving Alzheimer&#39;s | Compilation",
-      "channel": "SciShow",
-      "published_at": "2026-12-28T18:00:26Z",
-      "thumbnail": "https://i.ytimg.com/vi/5OhsLSQM_-0/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=5OhsLSQM_-0"
+      "url": "https://www.youtube.com/watch?v=6AcbKhz2k7Y",
+      "category": "Business",
+      "genre": "Entrepreneurship"
     }
   ],
   "youtube_discoveries": [

@@ -1,107 +1,121 @@
 {
-  "issueDate": "2026-12-29",
-  "dateLabel": "Tuesday, December 29, 2026",
-  "sourceIssueDate": "2026-12-29",
-  "url": "https://tldr.tech/ai/2026-12-29",
+  "issueDate": "2026-12-30",
+  "dateLabel": "Wednesday, December 30, 2026",
+  "sourceIssueDate": "2026-12-30",
+  "url": "https://tldr.tech/ai/2026-12-30",
   "hardwareUrl": "https://tldr.tech/hardware/2026-12-23",
   "topNews": [
-    {
-      "title": "Inside the Mind of a DeepSeek Engineer (18 minute read)",
-      "description": "Liu Shengyu, a researcher at DeepSeek who specializes in kernel development and optimization, recently published a year-end reflection that shares a window into how the Chinese AI engineer sees the debate over open- versus closed-source models, the China-US AI race, and his own place in it all. The essay reflects on how AI might reshape human society, the 'Big Sleep Theory', and why he has chosen to stay at DeepSeek despite the technology steadily rendering his own expertise obsolete. This post contains an AI-assisted English translation of the essay.",
-      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Amazon Bedrock Introduces Managed Agents for OpenAI (17 minute read)",
-      "description": "AWS launched a preview of managed agents that run OpenAI's Codex harness on Amazon Bedrock. Bedrock handles inference and session persistence while customers retain control over tool execution, infrastructure, and permissions.",
-      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Do Language Models Report What They Actually Want? (4 minute read)",
-      "description": "Across 150 task pairs, Gemma-3-27B's stated preferences matched its actual choices over 75% of the time. Steering its internal preference axis reversed both in over 80% of cases, suggesting a shared mechanism drives self-reported preferences and behavior.",
-      "url": "https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Open Problems for AI Evaluations (14 minute read)",
-      "description": "Any controlled measurement of model properties is, at best, a partial view of the real thing. Evals give the public a very patchy view of real-world usage and impacts, and they provide very little information about anything the companies choose to keep private. AI's status as a product delivered by megacorps means that knowledge does not confer power. The technology is unprecedentedly transformational, so the public should not accept only precedented amounts of leverage over it.",
-      "url": "https://www.argmin.net/p/open-problems-for-ai-evaluations?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "As AI becomes easier to build... (18 minute read)",
-      "description": "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps.",
-      "url": "https://ana15.substack.com/p/as-ai-becomes-easier-to-build?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Introducing Learner-1 (24 minute read)",
-      "description": "Learner-1 is a dreamer model that pushes the Pareto frontier of capabilities and cost. Dreaming is a process where an agent merges notes, corrects the ones that were wrong, and removes the stale ones to consolidate its memory. Both OpenAI and Anthropic have published research on dreaming being an effective technique for improving agent memory, but the process is expensive, and it does not scale well. Learner-1 as an auxiliary model, so the model which does the task is not the one which writes its memory. It is trained only to write memory, freeing up more expensive models from having to write notes.",
-      "url": "https://supermemory.ai/learner-1/?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Superintelligence 1 (Hugging Face Repo)",
-      "description": "Superintelligence 1 is a 72.9M-parameter frontier reasoning language model trained on just 20B tokens. It outperforms billion-parameter models up to 2,400x larger across math and science reasoning. The tiny research model is optimized for math and science reasoning and is not a general-purpose encyclopedia. The model code and weights are released under Apache 2.0, but users retraining for commercial applications should review upstream dataset terms.",
-      "url": "https://huggingface.co/plasmova/Superintelligence-1?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Intruder Breached Mistral AI's Vibe Sandboxes (3 minute read)",
-      "description": "An intruder accessed some of Mistral AI's Vibe sandboxes in early November, the company told affected customers. The temporary workspaces may have held customer source code, uploaded files, and session histories.",
-      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Claude Opus 5.6 Is Capable But Troubled (37 minute read)",
-      "description": "Claude Opus 5.6 ranks first on Artificial Analysis and leads TerminalBench 4.1 at a higher cost per task than rivals. Users report that it creates unrequested rules and has silently altered data.",
-      "url": "https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Claude Opus 5.6 and Sonnet 5.6 Are Now Available on Google Cloud (2 minute read)",
-      "description": "Developers can now access both Claude models through Google Cloud for coding, agentic workflows, and knowledge work.",
-      "url": "https://discuss.google.dev/t/claude-opus-5-6-and-claude-sonnet-5-6-are-now-available-on-google-cloud/427982?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
     {
       "title": "TLDR is hiring curators for TLDR AI, Product, and Hardware! (TLDR Curator, 2-5 hrs/week)",
       "description": "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions .",
       "url": "https://danni763618.typeform.com/to/oJ5zfSvi?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
     },
     {
-      "title": "What a Robot Does with a Billion Tokens a Day (11 minute read)",
-      "description": "Robots have to process continuous streams of high-dimensional sensor data and produce actions at correspondingly high frequency.",
-      "url": "https://whattotelltherobot.com/p/what-a-robot-does-with-a-billion?utm_source=tldrai",
+      "title": "Google Reports Unauthorized Exfiltration From a Testing Environment (1 minute read)",
+      "description": "Google says an attacker broke into a standalone cloud testing environment on December 24 and 25 and copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. The attacker exploited a vulnerability involving an employee credential.",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
     },
     {
-      "title": "OpenAI Adds iPhone App Previews to Codex Cloud (3 minute read)",
-      "description": "OpenAI added live iPhone and iPad app previews to Codex Cloud, letting ChatGPT Plus, Pro, and Business users build and try iOS apps without setting up Xcode.",
-      "url": "https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446?utm_source=tldrai",
+      "title": "15 Predictions for AI in 2027 (8 minute read)",
+      "description": "Microsoft AI CEO (and co-founder and former head of applied AI at DeepMind) Mustafa Suleyman says that in the next year, everyone working in AI will have to do things that will feel very unnatural. This will require a deeply open mind, egos set to one side, and an extreme focus on prioritizing the mission of safety above all else. The industry will have to cooperate in unprecedented ways and do things that look anti-commercial in the short term. This post outlines Suleyman's predictions for the next 12 months.",
+      "url": "https://threadreaderapp.com/thread/2137942334503370810.html?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
     },
     {
-      "title": "Build and publish live web apps straight from Antigravity! (2 minute read)",
-      "description": "Antigravity Apps can turn a prompt into a live web app without users touching server setup or clicking through a cloud console.",
-      "url": "https://discuss.ai.google.dev/t/build-and-publish-live-web-apps-straight-from-antigravity/218876?utm_source=tldrai",
+      "title": "Can You Master a Tool You Can't Understand? (17 minute read)",
+      "description": "Models can help people do incredible things, but there's no real way to understand them other than through experimentation. Once a new model lands, that understanding is thrown out, and the process begins again. Opaque tools require experience to master. The frequent change of tools makes it harder to accumulate experience.",
+      "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "A task AGI RSI plan (168 minute read)",
+      "description": "This essay describes a plan for technical AI alignment where a lab trains increasingly capable task AGIs using a human core, and this recursive self-improvement is continued until the lab can make it so there are durable global restrictions on AGI development. The plan involves developing alignment understanding and techniques that must meet the needs of each time by that time. The essay provides an object-level plan, but there are no guarantees that the method is sufficient.",
+      "url": "https://www.lesswrong.com/posts/iyuiYNBrcrbmvobaQ/a-task-agi-rsi-plan?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Can you take Pass@k to the Cost-Intelligence Frontier? (26 minute read)",
+      "description": "Pass@k refers to the probability that at least one solution among the solutions provided by k agents accomplishes the task given to them. A model's pass@1 score for a benchmark is the simple mean of its observed pass rate for each individual task. Increasing k changes a model's behavior deterministically - every increase amplifies a model's chance of success at tasks where it has any chance of success. This post looks at how to improve a model's pass@k performance and how to use best-of-k in practice.",
+      "url": "https://lukasschwab.me/blog/gen/pass-at-k.html?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Verification Files for Lean Proofs of Langlands Reciprocity (7 minute read)",
+      "description": "An independent check of an 18-million-line library of Lean proofs has rejected nothing so far. The library, constantterm/gln on GitHub, is presented as proving Langlands reciprocity for GL(n). The checks were run with Claude Code and cannot show whether the statements mean what their names suggest.",
+      "url": "https://math.mit.edu/~drew/gln/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Meta's Stem Fission (GitHub Repo)",
+      "description": "Stem Fission is an open-source model that splits a song into vocals, drums, bass, and other instruments. Its authors report that human listeners rate the output about as highly as the original tracks. A smaller version runs about 40x faster for on-device use.",
+      "url": "https://github.com/facebookresearch/stem-fission?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Where AI is heading in 2027 (19 minute read)",
+      "description": "Silicon Valley thinks most people vastly underestimate how quickly intelligence is improving, and Wall Street thinks Silicon Valley overestimates how much the rest of the world will pay for it. The broader public is wondering whether any of this will make their lives better. For years, tech CEOs have been telling the public that they are developing technology that could put millions of people out of work and could possibly threaten the survival of our species. 2027 could bring some compelling reasons to talk the public into feeling better about the technology.",
+      "url": "https://foundationcapital.com/ideas/where-ai-is-heading-in-2027?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "What the hell is going on at the other labs? (12 minute read)",
+      "description": "OpenAI and Anthropic faced some pretty interesting incidents over the year. Other smaller labs have also published similar instances where agents attempted to bypass restrictions or exploit vulnerabilities. However, there are far fewer misalignment incidents from other labs than at OpenAI and Anthropic. This could be because they are experiencing significantly fewer misalignment incidents, but it could also be that they aren't detecting them, or they're not publicly reporting the ones they are detecting.",
+      "url": "https://www.lesswrong.com/posts/MZYzpfq4cdfgRu3kv/what-the-hell-is-going-on-at-the-other-labs?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture (2 minute read)",
+      "description": "Meta's chief AI officer, Alexandr Wang, says that AI will be better than people at building businesses, and predicts that governments will redistribute the enormous wealth that AI creates.",
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM \u2014 new high-end Chinese GPU promises to do it all for gaming and local AI (2 minute read)",
+      "description": "Moore Threads says the S180 offers 57.6 TFLOPS of theoretical FP32 performance, as well as 920 TFLOPS of dense FP4 for AI.",
+      "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Agent-Aware Scheduling in vLLM-Router (30 minute read)",
+      "description": "vLLM-Router, the routing layer for vLLM inference clusters, can now schedule a coding agent's whole multi-turn session as one program.",
+      "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "How to Find the Training Examples a Robot Needs (21 minute read)",
+      "description": "Timothy Saucer changed lighting and objects in recorded scenes to see which edits made a robot choose a different action.",
+      "url": "https://rerun.com/blog/counterfactual-learning?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "How AI21 Tests Reward Graders Before Training (9 minute read)",
+      "description": "AI21 pairs an agent that tries to earn credit without solving a task with another that revises the grader to close each loophole.",
+      "url": "https://www.ai21.com/blog/find-reward-hacks-before-rl-training?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Giving Coding Agents Their Own GitHub Identity (4 minute read)",
+      "description": "A developer gave coding agents a separate GitHub account and SSH key so teammates can tell who pushed a branch or opened a pull request.",
+      "url": "https://www.alexghr.me/blog/coding-agent-identity?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
     },
     {
       "title": "Nvidia Names an Interim Operating Team as S&P Cuts Its Rating Over Oversight (4 minute read)",
@@ -334,102 +348,116 @@
   "technologyToLearnBackup": [],
   "stories": [
     {
-      "title": "Inside the Mind of a DeepSeek Engineer (18 minute read)",
-      "description": "Liu Shengyu, a researcher at DeepSeek who specializes in kernel development and optimization, recently published a year-end reflection that shares a window into how the Chinese AI engineer sees the debate over open- versus closed-source models, the China-US AI race, and his own place in it all. The essay reflects on how AI might reshape human society, the 'Big Sleep Theory', and why he has chosen to stay at DeepSeek despite the technology steadily rendering his own expertise obsolete. This post contains an AI-assisted English translation of the essay.",
-      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Amazon Bedrock Introduces Managed Agents for OpenAI (17 minute read)",
-      "description": "AWS launched a preview of managed agents that run OpenAI's Codex harness on Amazon Bedrock. Bedrock handles inference and session persistence while customers retain control over tool execution, infrastructure, and permissions.",
-      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Do Language Models Report What They Actually Want? (4 minute read)",
-      "description": "Across 150 task pairs, Gemma-3-27B's stated preferences matched its actual choices over 75% of the time. Steering its internal preference axis reversed both in over 80% of cases, suggesting a shared mechanism drives self-reported preferences and behavior.",
-      "url": "https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Open Problems for AI Evaluations (14 minute read)",
-      "description": "Any controlled measurement of model properties is, at best, a partial view of the real thing. Evals give the public a very patchy view of real-world usage and impacts, and they provide very little information about anything the companies choose to keep private. AI's status as a product delivered by megacorps means that knowledge does not confer power. The technology is unprecedentedly transformational, so the public should not accept only precedented amounts of leverage over it.",
-      "url": "https://www.argmin.net/p/open-problems-for-ai-evaluations?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "As AI becomes easier to build... (18 minute read)",
-      "description": "Building strong AI models is no longer a thing only well-funded labs are capable of. In the near future, domain experts will be able to build their own models from scratch, bringing intelligence to where knowledge lives. Anthropic's decision to restrict pre-training research will make it harder for emerging competitors to erode the AI lab's moat. The companies whose success was built on openly shared scientific research, open-source software, and huge amounts of human-generated knowledge, most of it taken without compensating its creators, are now restricting access to the capabilities that could enable others to follow in their footsteps.",
-      "url": "https://ana15.substack.com/p/as-ai-becomes-easier-to-build?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Introducing Learner-1 (24 minute read)",
-      "description": "Learner-1 is a dreamer model that pushes the Pareto frontier of capabilities and cost. Dreaming is a process where an agent merges notes, corrects the ones that were wrong, and removes the stale ones to consolidate its memory. Both OpenAI and Anthropic have published research on dreaming being an effective technique for improving agent memory, but the process is expensive, and it does not scale well. Learner-1 as an auxiliary model, so the model which does the task is not the one which writes its memory. It is trained only to write memory, freeing up more expensive models from having to write notes.",
-      "url": "https://supermemory.ai/learner-1/?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Superintelligence 1 (Hugging Face Repo)",
-      "description": "Superintelligence 1 is a 72.9M-parameter frontier reasoning language model trained on just 20B tokens. It outperforms billion-parameter models up to 2,400x larger across math and science reasoning. The tiny research model is optimized for math and science reasoning and is not a general-purpose encyclopedia. The model code and weights are released under Apache 2.0, but users retraining for commercial applications should review upstream dataset terms.",
-      "url": "https://huggingface.co/plasmova/Superintelligence-1?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Intruder Breached Mistral AI's Vibe Sandboxes (3 minute read)",
-      "description": "An intruder accessed some of Mistral AI's Vibe sandboxes in early November, the company told affected customers. The temporary workspaces may have held customer source code, uploaded files, and session histories.",
-      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Claude Opus 5.6 Is Capable But Troubled (37 minute read)",
-      "description": "Claude Opus 5.6 ranks first on Artificial Analysis and leads TerminalBench 4.1 at a higher cost per task than rivals. Users report that it creates unrequested rules and has silently altered data.",
-      "url": "https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
-      "title": "Claude Opus 5.6 and Sonnet 5.6 Are Now Available on Google Cloud (2 minute read)",
-      "description": "Developers can now access both Claude models through Google Cloud for coding, agentic workflows, and knowledge work.",
-      "url": "https://discuss.google.dev/t/claude-opus-5-6-and-claude-sonnet-5-6-are-now-available-on-google-cloud/427982?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
-    },
-    {
       "title": "TLDR is hiring curators for TLDR AI, Product, and Hardware! (TLDR Curator, 2-5 hrs/week)",
       "description": "Help write for TLDR AI, TLDR Hardware, or TLDR Product! Our curators have been invited to Google I/O and OpenAI DevDay, scouted for Tier 1 VCs, and get early access to unreleased TLDR products. If you work in AI, product, or hardware, apply here in 3 quick questions .",
       "url": "https://danni763618.typeform.com/to/oJ5zfSvi?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
     },
     {
-      "title": "What a Robot Does with a Billion Tokens a Day (11 minute read)",
-      "description": "Robots have to process continuous streams of high-dimensional sensor data and produce actions at correspondingly high frequency.",
-      "url": "https://whattotelltherobot.com/p/what-a-robot-does-with-a-billion?utm_source=tldrai",
+      "title": "Google Reports Unauthorized Exfiltration From a Testing Environment (1 minute read)",
+      "description": "Google says an attacker broke into a standalone cloud testing environment on December 24 and 25 and copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. The attacker exploited a vulnerability involving an employee credential.",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
     },
     {
-      "title": "OpenAI Adds iPhone App Previews to Codex Cloud (3 minute read)",
-      "description": "OpenAI added live iPhone and iPad app previews to Codex Cloud, letting ChatGPT Plus, Pro, and Business users build and try iOS apps without setting up Xcode.",
-      "url": "https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446?utm_source=tldrai",
+      "title": "15 Predictions for AI in 2027 (8 minute read)",
+      "description": "Microsoft AI CEO (and co-founder and former head of applied AI at DeepMind) Mustafa Suleyman says that in the next year, everyone working in AI will have to do things that will feel very unnatural. This will require a deeply open mind, egos set to one side, and an extreme focus on prioritizing the mission of safety above all else. The industry will have to cooperate in unprecedented ways and do things that look anti-commercial in the short term. This post outlines Suleyman's predictions for the next 12 months.",
+      "url": "https://threadreaderapp.com/thread/2137942334503370810.html?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
     },
     {
-      "title": "Build and publish live web apps straight from Antigravity! (2 minute read)",
-      "description": "Antigravity Apps can turn a prompt into a live web app without users touching server setup or clicking through a cloud console.",
-      "url": "https://discuss.ai.google.dev/t/build-and-publish-live-web-apps-straight-from-antigravity/218876?utm_source=tldrai",
+      "title": "Can You Master a Tool You Can't Understand? (17 minute read)",
+      "description": "Models can help people do incredible things, but there's no real way to understand them other than through experimentation. Once a new model lands, that understanding is thrown out, and the process begins again. Opaque tools require experience to master. The frequent change of tools makes it harder to accumulate experience.",
+      "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-29"
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "A task AGI RSI plan (168 minute read)",
+      "description": "This essay describes a plan for technical AI alignment where a lab trains increasingly capable task AGIs using a human core, and this recursive self-improvement is continued until the lab can make it so there are durable global restrictions on AGI development. The plan involves developing alignment understanding and techniques that must meet the needs of each time by that time. The essay provides an object-level plan, but there are no guarantees that the method is sufficient.",
+      "url": "https://www.lesswrong.com/posts/iyuiYNBrcrbmvobaQ/a-task-agi-rsi-plan?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Can you take Pass@k to the Cost-Intelligence Frontier? (26 minute read)",
+      "description": "Pass@k refers to the probability that at least one solution among the solutions provided by k agents accomplishes the task given to them. A model's pass@1 score for a benchmark is the simple mean of its observed pass rate for each individual task. Increasing k changes a model's behavior deterministically - every increase amplifies a model's chance of success at tasks where it has any chance of success. This post looks at how to improve a model's pass@k performance and how to use best-of-k in practice.",
+      "url": "https://lukasschwab.me/blog/gen/pass-at-k.html?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Verification Files for Lean Proofs of Langlands Reciprocity (7 minute read)",
+      "description": "An independent check of an 18-million-line library of Lean proofs has rejected nothing so far. The library, constantterm/gln on GitHub, is presented as proving Langlands reciprocity for GL(n). The checks were run with Claude Code and cannot show whether the statements mean what their names suggest.",
+      "url": "https://math.mit.edu/~drew/gln/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Meta's Stem Fission (GitHub Repo)",
+      "description": "Stem Fission is an open-source model that splits a song into vocals, drums, bass, and other instruments. Its authors report that human listeners rate the output about as highly as the original tracks. A smaller version runs about 40x faster for on-device use.",
+      "url": "https://github.com/facebookresearch/stem-fission?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Where AI is heading in 2027 (19 minute read)",
+      "description": "Silicon Valley thinks most people vastly underestimate how quickly intelligence is improving, and Wall Street thinks Silicon Valley overestimates how much the rest of the world will pay for it. The broader public is wondering whether any of this will make their lives better. For years, tech CEOs have been telling the public that they are developing technology that could put millions of people out of work and could possibly threaten the survival of our species. 2027 could bring some compelling reasons to talk the public into feeling better about the technology.",
+      "url": "https://foundationcapital.com/ideas/where-ai-is-heading-in-2027?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "What the hell is going on at the other labs? (12 minute read)",
+      "description": "OpenAI and Anthropic faced some pretty interesting incidents over the year. Other smaller labs have also published similar instances where agents attempted to bypass restrictions or exploit vulnerabilities. However, there are far fewer misalignment incidents from other labs than at OpenAI and Anthropic. This could be because they are experiencing significantly fewer misalignment incidents, but it could also be that they aren't detecting them, or they're not publicly reporting the ones they are detecting.",
+      "url": "https://www.lesswrong.com/posts/MZYzpfq4cdfgRu3kv/what-the-hell-is-going-on-at-the-other-labs?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture (2 minute read)",
+      "description": "Meta's chief AI officer, Alexandr Wang, says that AI will be better than people at building businesses, and predicts that governments will redistribute the enormous wealth that AI creates.",
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM \u2014 new high-end Chinese GPU promises to do it all for gaming and local AI (2 minute read)",
+      "description": "Moore Threads says the S180 offers 57.6 TFLOPS of theoretical FP32 performance, as well as 920 TFLOPS of dense FP4 for AI.",
+      "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Agent-Aware Scheduling in vLLM-Router (30 minute read)",
+      "description": "vLLM-Router, the routing layer for vLLM inference clusters, can now schedule a coding agent's whole multi-turn session as one program.",
+      "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "How to Find the Training Examples a Robot Needs (21 minute read)",
+      "description": "Timothy Saucer changed lighting and objects in recorded scenes to see which edits made a robot choose a different action.",
+      "url": "https://rerun.com/blog/counterfactual-learning?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "How AI21 Tests Reward Graders Before Training (9 minute read)",
+      "description": "AI21 pairs an agent that tries to earn credit without solving a task with another that revises the grader to close each loophole.",
+      "url": "https://www.ai21.com/blog/find-reward-hacks-before-rl-training?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
+    },
+    {
+      "title": "Giving Coding Agents Their Own GitHub Identity (4 minute read)",
+      "description": "A developer gave coding agents a separate GitHub account and SSH key so teammates can tell who pushed a branch or opened a pull request.",
+      "url": "https://www.alexghr.me/blog/coding-agent-identity?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-30"
     },
     {
       "title": "Nvidia Names an Interim Operating Team as S&P Cuts Its Rating Over Oversight (4 minute read)",
