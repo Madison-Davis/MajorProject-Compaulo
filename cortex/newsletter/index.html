@@ -69,6 +69,16 @@
       width: 20px;
       height: 20px;
     }
+    .newsletter-discoveries {
+      padding: 1rem 1.25rem 1.25rem;
+      color: var(--color-text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--card-border);
+    }
+    .newsletter-discoveries a {
+      color: var(--color-text);
+      text-decoration: underline;
+    }
     @media (max-width: 700px) {
       .newsletter-page main { padding: 6.25rem 0 3rem; }
       .newsletter-page .container { padding-inline: 0.75rem; }
@@ -184,6 +194,26 @@
                 </table>
               </div>
             </details>
+            <!-- NEW: Science Videos -->
+            <details>
+              <summary id="youtube-summary">Science Videos</summary>
+              <div class="daily-newspaper-table-wrap">
+                <table class="daily-newspaper-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Title</th>
+                      <th scope="col">Channel</th>
+                      <th scope="col">Source</th>
+                      <th scope="col" class="daily-newspaper-read-column">Select</th>
+                    </tr>
+                  </thead>
+                  <tbody id="youtube-rows">
+                    <tr><td colspan="4" class="daily-newspaper-loading">Loading science videos...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div id="youtube-discoveries" class="newsletter-discoveries"></div>
+            </details>
           </div>
 
           <div class="daily-newspaper-section">
@@ -224,6 +254,8 @@
       var aiRows = document.getElementById("tldr-ai-rows");
       var hardwareRows = document.getElementById("tldr-hardware-rows");
       var technologyRows = document.getElementById("technology-rows");
+      var youtubeRows = document.getElementById("youtube-rows");
+      var youtubeDiscoveriesEl = document.getElementById("youtube-discoveries");
       var countLabel = document.getElementById("newsletter-selection-count");
       var learnButton = document.getElementById("newsletter-learn-button");
       var obsidianButton = document.getElementById("newsletter-obsidian-button");
@@ -288,6 +320,27 @@
         });
       }
 
+      function renderDiscoveries(container, discoveries) {
+        if (!discoveries || !discoveries.length) {
+          container.textContent = "";
+          return;
+        }
+        var label = document.createElement("span");
+        label.textContent = "New channels to try: ";
+        container.replaceChildren(label);
+        discoveries.forEach(function (d, i) {
+          var link = document.createElement("a");
+          link.href = d.url || "#";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = d.title || "Untitled channel";
+          container.appendChild(link);
+          if (i < discoveries.length - 1) {
+            container.appendChild(document.createTextNode(", "));
+          }
+        });
+      }
+
       function updateSelection() {
         var count = selectedUrls.size;
         countLabel.textContent = count + (count === 1 ? " article selected" : " articles selected");
@@ -344,6 +397,34 @@
           aiRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No TLDR AI issue is available yet.</td></tr>';
           hardwareRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No TLDR Hardware issue is available yet.</td></tr>';
           technologyRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No learning recommendations are available yet.</td></tr>';
+        });
+
+      // NEW: Science Videos (youtube-picks.json) — fetched independently so a
+      // missing/failed file here doesn't affect the TLDR sections above.
+      fetch("../cortex-content/youtube-picks.json", { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Science videos unavailable");
+          return response.json();
+        })
+        .then(function (data) {
+          var picks = data.youtube_picks || [];
+          var discoveries = data.youtube_discoveries || [];
+          document.getElementById("youtube-summary").textContent =
+            "Science Videos (" + picks.length + ")";
+          var rowItems = picks.map(function (v) {
+            return {
+              title: v.title,
+              description: v.channel,
+              url: v.url,
+              sourceName: "YouTube",
+              sourceUrl: v.url
+            };
+          });
+          renderRows(youtubeRows, rowItems);
+          renderDiscoveries(youtubeDiscoveriesEl, discoveries);
+        })
+        .catch(function () {
+          youtubeRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No science videos are available yet.</td></tr>';
         });
     }());
   </script>
