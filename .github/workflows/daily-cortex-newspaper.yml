@@ -23,6 +23,14 @@ jobs:
           GITHUB_MODELS_TOKEN: ${{ github.token }}
         run: python3 cortex/scripts/update-tldr-ai.py
 
+      - name: Fetch YouTube science picks
+        env:
+          CODEX_YOUTUBE: ${{ secrets.CODEX_YOUTUBE }}
+          CODEX_YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.CODEX_YOUTUBE_OAUTH_CLIENT_ID }}
+          CODEX_YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.CODEX_YOUTUBE_OAUTH_CLIENT_SECRET }}
+          CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN }}
+        run: python3 cortex/scripts/fetch-youtube-science.py
+
       - name: Check for newspaper changes
         id: update-status
         run: |
@@ -46,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cortex/cortex-content/tldr-ai.json
+          git add cortex/cortex-content/tldr-ai.json cortex/cortex-content/youtube-picks.json cortex/cortex-content/youtube-seen.json
           if git diff --cached --quiet; then
             echo "Newspaper is unchanged."
             exit 0
