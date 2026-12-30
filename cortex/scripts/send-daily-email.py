@@ -14,6 +14,7 @@ from pathlib import Path
 DEFAULT_RECIPIENT = "madisondaviiis@gmail.com"
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 NEWSPAPER_PATH = REPOSITORY_ROOT / "cortex" / "cortex-content" / "tldr-ai.json"
+CONCEPTS_PATH = REPOSITORY_ROOT / "cortex" / "cortex-content" / "concepts.json"
 
 
 def escape(value):
@@ -28,20 +29,47 @@ def short_date(payload):
         return datetime.now(ZoneInfo("America/Los_Angeles")).date().strftime("%m/%d/%y")
 
 
-def group_top_news(top_news):
-    ai = []
-    hardware = []
-    for item in top_news:
-        source = str(item.get("sourceName") or "").casefold()
-        if "hardware" in source:
-            hardware.append(item)
-        else:
-            ai.append(item)
-    return ai, hardware
+def load_concepts():
+    if not CONCEPTS_PATH.exists():
+        return []
+    try:
+        data = json.loads(CONCEPTS_PATH.read_text(encoding="utf-8"))
+        return data.get("concepts", [])
+    except Exception:
+        return []
 
 
-def build_html(payload):
+def build_concepts_html(concepts):
+    if not concepts:
+        return ""
+
+    rows = []
+    for item in concepts:
+        title = escape(item.get("title", ""))
+        genre = escape(item.get("genre", ""))
+        category = escape(item.get("category", ""))
+        desc = escape(item.get("description", ""))
+        badge = f"{category} · {genre}" if category and genre else (category or genre)
+
+        rows.append(f"""
+        <tr><td style="padding:12px 0;border-bottom:1px solid #ececec;">
+          <p style="margin:0 0 4px;font-size:10px;font-weight:700;color:#666666;text-transform:uppercase;letter-spacing:.08em;">{badge}</p>
+          <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#171717;">{title}</p>
+          <p style="margin:0;font-size:13px;line-height:1.45;color:#444444;">{desc}</p>
+        </td></tr>
+        """)
+
+    return f"""
+    <p style="margin:0 0 8px;font-size:11px;font-weight:800;color:#171717;text-transform:uppercase;letter-spacing:.14em;">Today's 10 Obsidian Concepts</p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 24px;border-top:2px solid #171717;">
+      {''.join(rows)}
+    </table>
+    """
+
+
+def build_html(payload, concepts):
     short = escape(short_date(payload))
+    concepts_section = build_concepts_html(concepts)
     return f"""<!doctype html>
 <html>
 <body style="margin:0;padding:0;background:#f2f2f2;font-family:Arial,Helvetica,sans-serif;">
@@ -57,6 +85,7 @@ def build_html(payload):
 <tr><td align="center">
 <a href="https://compaulo.com/cortex/newsletter/" style="display:inline-block;padding:16px 20px;background:#171717;color:#ffffff;text-decoration:none;border-radius:999px;font-size:13px;font-weight:800;">SEE TODAY'S SELECTION</a>
 </td></tr></table>
+{concepts_section}
 </td></tr>
 </table>
 </td></tr></table>
@@ -64,7 +93,7 @@ def build_html(payload):
 """
 
 
-def build_plain(payload):
+def build_plain(payload, concepts):
     short = short_date(payload)
     lines = [
         f"Compaulo Cortex - {short}",
@@ -72,6 +101,10 @@ def build_plain(payload):
         "See today's selection:",
         "https://compaulo.com/cortex/newsletter/",
     ]
+    if concepts:
+        lines.extend(["", "TODAY'S 10 OBSIDIAN CONCEPTS:"])
+        for item in concepts:
+            lines.append(f"- {item.get('title')} ({item.get('genre')}): {item.get('description')}")
     return "\n".join(lines)
 
 
@@ -90,6 +123,7 @@ def main():
         return 1
 
     payload = json.loads(NEWSPAPER_PATH.read_text(encoding="utf-8"))
+    concepts = load_concepts()
     short = short_date(payload)
     subject = f"Compaulo Cortex - {short}"
 
@@ -97,8 +131,8 @@ def main():
     message["Subject"] = subject
     message["From"] = f"Compaulo <{sender}>"
     message["To"] = recipient
-    message.set_content(build_plain(payload))
-    message.add_alternative(build_html(payload), subtype="html")
+    message.set_content(build_plain(payload, concepts))
+    message.add_alternative(build_html(payload, concepts), subtype="html")
 
     try:
         with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as smtp:

@@ -31,18 +31,18 @@ jobs:
           CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN }}
         run: python3 cortex/scripts/email-fetch-youtube.py
 
-      - name: Fetch Obsidian suggested concepts
+      - name: Fetch Concepts
         run: |
           curl -sfL \
-            -H "Authorization: Bearer ${{ secrets.CORTEX_NEWSLETTER_CRON }}" \
+            -H "Authorization: Bearer ${{ secrets.GH_ACTIONS_PAT }}" \
             -H "Accept: application/vnd.github.raw+json" \
-            https://github.com \
-            -o cortex/cortex-content/suggested-concepts.json
+            "https://github.com" \
+            -o cortex/cortex-content/concepts.json
 
       - name: Check for newspaper changes
         id: update-status
         run: |
-          git add cortex/cortex-content/suggested-concepts.json cortex/cortex-content/tldr-ai.json cortex/cortex-content/youtube-picks.json cortex/cortex-content/youtube-seen.json
+          git add cortex/cortex-content/concepts.json cortex/cortex-content/tldr-ai.json cortex/cortex-content/youtube-picks.json cortex/cortex-content/youtube-seen.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Newspaper is unchanged."
@@ -62,7 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cortex/cortex-content/tldr-ai.json cortex/cortex-content/youtube-picks.json cortex/cortex-content/youtube-seen.json
+          git add cortex/cortex-content/concepts.json cortex/cortex-content/tldr-ai.json cortex/cortex-content/youtube-picks.json cortex/cortex-content/youtube-seen.json
           if git diff --cached --quiet; then
             echo "Newspaper is unchanged."
             exit 0
