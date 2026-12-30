@@ -75,6 +75,36 @@
       ]
     },
     {
+      "video_id": "0ZZCPGdlffk",
+      "title": "The Big Bang Was NOT An Explosion!",
+      "channel": "PBS Space Time",
+      "channel_id": "UC7_gcs09iThXybpVgjHZ_7g",
+      "channelUrl": "https://www.youtube.com/channel/UC7_gcs09iThXybpVgjHZ_7g",
+      "published_at": "2026-12-29T20:15:05Z",
+      "thumbnail": "https://i.ytimg.com/vi/0ZZCPGdlffk/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=0ZZCPGdlffk",
+      "category": "Science",
+      "genre": "Physics",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Knowledge"
+      ]
+    },
+    {
+      "video_id": "BtAwJqtAOxc",
+      "title": "What is the Best Subatomic Particle?",
+      "channel": "SciShow",
+      "channel_id": "UCZYTClx2T1of7BRZ86-8fow",
+      "channelUrl": "https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow",
+      "published_at": "2026-12-29T18:00:30Z",
+      "thumbnail": "https://i.ytimg.com/vi/BtAwJqtAOxc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=BtAwJqtAOxc",
+      "category": "Science",
+      "genre": "General Science",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Knowledge"
+      ]
+    },
+    {
       "video_id": "TMY_h6TvQ9g",
       "title": "His best friend will NEVER forget this\u2026 \ud83e\udd79",
       "channel": "Simon Squibb",
@@ -103,36 +133,6 @@
       "genre": "General",
       "topic_categories": [
         "https://en.wikipedia.org/wiki/Entertainment"
-      ]
-    },
-    {
-      "video_id": "Mij2a6NaE6M",
-      "title": "Every Zoo&#39;s Best Habitats | PART THREE",
-      "channel": "Zoo Tours",
-      "channel_id": "UC4JrYvfxstuXjsmR1pa9h8A",
-      "channelUrl": "https://www.youtube.com/channel/UC4JrYvfxstuXjsmR1pa9h8A",
-      "published_at": "2026-12-27T13:00:07Z",
-      "thumbnail": "https://i.ytimg.com/vi/Mij2a6NaE6M/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Mij2a6NaE6M",
-      "category": "Science",
-      "genre": "General",
-      "topic_categories": [
-        "https://en.wikipedia.org/wiki/Lifestyle_(sociology)"
-      ]
-    },
-    {
-      "video_id": "0ZZCPGdlffk",
-      "title": "The Big Bang Was NOT An Explosion!",
-      "channel": "PBS Space Time",
-      "channel_id": "UC7_gcs09iThXybpVgjHZ_7g",
-      "channelUrl": "https://www.youtube.com/channel/UC7_gcs09iThXybpVgjHZ_7g",
-      "published_at": "2026-12-29T20:15:05Z",
-      "thumbnail": "https://i.ytimg.com/vi/0ZZCPGdlffk/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=0ZZCPGdlffk",
-      "category": "Science",
-      "genre": "Physics",
-      "topic_categories": [
-        "https://en.wikipedia.org/wiki/Knowledge"
       ]
     },
     {
@@ -168,18 +168,18 @@
   ],
   "youtube_discoveries": [
     {
-      "channel_id": "UCy0tKL1T7wFoYcxCe0xjN6Q",
-      "title": "Technology Connections",
-      "description": "",
-      "category": "Tech",
-      "url": "https://www.youtube.com/channel/UCy0tKL1T7wFoYcxCe0xjN6Q"
-    },
-    {
       "channel_id": "UCcN3IuIAR6Fn74FWMQf6lFA",
       "title": "Science ABC",
       "description": "Science gets a bad rep for being boring, difficult and for very smart people (see: nerds). But that doesn't have to be the case.",
       "category": "Science",
       "url": "https://www.youtube.com/channel/UCcN3IuIAR6Fn74FWMQf6lFA"
+    },
+    {
+      "channel_id": "UCEZzgq43ou12Kto6mxypvfA",
+      "title": "Abderrazak Yousfi",
+      "description": "Investment Advisor & Fundraising Strategist | CEO of Media Digital Invest | Exited Founder (Moteur.ma) behind Morocco's 1st ...",
+      "category": "Business",
+      "url": "https://www.youtube.com/channel/UCEZzgq43ou12Kto6mxypvfA"
     }
   ]
 }
