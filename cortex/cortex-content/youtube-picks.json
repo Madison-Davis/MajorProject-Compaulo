@@ -1,0 +1,58 @@
+{
+  "youtube_picks": [
+    {
+      "video_id": "Ai0wcWvE5NQ",
+      "title": "How did a teen pastry chef open a booming bakery with little more than a credit card? #smallbusiness",
+      "channel": "Business Insider",
+      "published_at": "2026-12-29T21:59:23Z",
+      "thumbnail": "https://i.ytimg.com/vi/Ai0wcWvE5NQ/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ai0wcWvE5NQ"
+    },
+    {
+      "video_id": "0ZZCPGdlffk",
+      "title": "The Big Bang Was NOT An Explosion!",
+      "channel": "PBS Space Time",
+      "published_at": "2026-12-29T20:15:05Z",
+      "thumbnail": "https://i.ytimg.com/vi/0ZZCPGdlffk/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=0ZZCPGdlffk"
+    },
+    {
+      "video_id": "BtAwJqtAOxc",
+      "title": "What is the Best Subatomic Particle?",
+      "channel": "SciShow",
+      "published_at": "2026-12-29T18:00:30Z",
+      "thumbnail": "https://i.ytimg.com/vi/BtAwJqtAOxc/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=BtAwJqtAOxc"
+    },
+    {
+      "video_id": "6AcbKhz2k7Y",
+      "title": "This #poet makes up to $90,000 a year writing publicly on a typewriter in #NYC. Here&#39;s how. #poetry",
+      "channel": "Business Insider",
+      "published_at": "2026-12-29T16:58:55Z",
+      "thumbnail": "https://i.ytimg.com/vi/6AcbKhz2k7Y/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6AcbKhz2k7Y"
+    },
+    {
+      "video_id": "5OhsLSQM_-0",
+      "title": "We&#39;re Getting Close to Solving Alzheimer&#39;s | Compilation",
+      "channel": "SciShow",
+      "published_at": "2026-12-28T18:00:26Z",
+      "thumbnail": "https://i.ytimg.com/vi/5OhsLSQM_-0/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5OhsLSQM_-0"
+    }
+  ],
+  "youtube_discoveries": [
+    {
+      "channel_id": "UCbprhISv-0ReKPPyhf7-Dtw",
+      "title": "Science Max - Scholastic",
+      "description": "Have you ever done a science experiment and wondered \u201cWhat would this be like if it were HUGE?\u201d Welcome to Science Max, the ...",
+      "url": "https://www.youtube.com/channel/UCbprhISv-0ReKPPyhf7-Dtw"
+    },
+    {
+      "channel_id": "UCcN3IuIAR6Fn74FWMQf6lFA",
+      "title": "Science ABC",
+      "description": "Science gets a bad rep for being boring, difficult and for very smart people (see: nerds). But that doesn't have to be the case.",
+      "url": "https://www.youtube.com/channel/UCcN3IuIAR6Fn74FWMQf6lFA"
+    }
+  ]
+}
