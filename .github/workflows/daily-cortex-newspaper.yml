@@ -31,10 +31,18 @@ jobs:
           CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN }}
         run: python3 cortex/scripts/email-fetch-youtube.py
 
+      - name: Fetch Obsidian suggested concepts
+        run: |
+          curl -sfL \
+            -H "Authorization: Bearer ${{ secrets.CORTEX_NEWSLETTER_CRON }}" \
+            -H "Accept: application/vnd.github.raw+json" \
+            https://github.com \
+            -o cortex/cortex-content/suggested-concepts.json
+
       - name: Check for newspaper changes
         id: update-status
         run: |
-          git add cortex/cortex-content/tldr-ai.json cortex/cortex-content/youtube-picks.json cortex/cortex-content/youtube-seen.json
+          git add cortex/cortex-content/suggested-concepts.json cortex/cortex-content/tldr-ai.json cortex/cortex-content/youtube-picks.json cortex/cortex-content/youtube-seen.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Newspaper is unchanged."
@@ -46,7 +54,7 @@ jobs:
         if: steps.update-status.outputs.changed == 'true'
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
-          GMAIL_APP_PASSWORD: ${{ secrets.COMPAULO_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.CORTEX_NEWSLETTER_SMTP }}
         run: python3 cortex/scripts/send-daily-email.py
 
       - name: Commit newspaper update
@@ -66,7 +74,7 @@ jobs:
         if: steps.update-status.outputs.changed == 'true'
         run: |
           curl -sf -X POST \
-            -H "Authorization: Bearer ${{ secrets.GH_ACTIONS_PAT }}" \
+            -H "Authorization: Bearer ${{ secrets.CORTEX_NEWSLETTER_CRON }}" \
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/Madison-Davis/MajorProject-Compaulo/actions/workflows/static.yml/dispatches \
             -d '{"ref":"main"}'

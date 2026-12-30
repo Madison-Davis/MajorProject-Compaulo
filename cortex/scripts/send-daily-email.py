@@ -86,7 +86,7 @@ def main():
         sender = recipient
     password = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
     if not password:
-        print("COMPAULO_EMAIL repository secret is required.", file=sys.stderr)
+        print("CORTEX_NEWSLETTER_SMTP repository secret is required.", file=sys.stderr)
         return 1
 
     payload = json.loads(NEWSPAPER_PATH.read_text(encoding="utf-8"))
