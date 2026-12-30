@@ -158,6 +158,7 @@ def discover_new_channels(exclude_ids: set[str], max_results: int = MAX_DISCOVER
         "key": API_KEY,
         "q": "science",
         "type": "channel",
+        "part": "snippet",
         "order": "relevance",
         "maxResults": max_results + len(exclude_ids),
     }
