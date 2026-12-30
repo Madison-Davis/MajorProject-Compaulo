@@ -1,24 +1,64 @@
 {
   "concepts": [
-    {"title":"CXL Memory Tiering","category":"Tech","subgenre":"AI/Hardware","description":"Study how CXL pools and tiers memory across CPUs, accelerators, and storage.","url":"https://www.computeexpresslink.org/"},
-    {"title":"Optical I/O","category":"Tech","subgenre":"AI/Hardware","description":"Learn how optical chip-to-chip links could reduce latency and expand rack-scale bandwidth.","url":"https://www.google.com/search?q=optical+I%2FO+chip+interconnect"},
-    {"title":"UCIe Chiplet Interconnect","category":"Tech","subgenre":"AI/Hardware","description":"Explore the standard connecting chiplets across advanced packages.","url":"https://www.uciexpress.org/"},
-    {"title":"Inference Disaggregation","category":"Tech","subgenre":"AI/Hardware","description":"Separate prefill and decode infrastructure to understand routing, memory, and serving tradeoffs.","url":"https://www.google.com/search?q=inference+disaggregation+prefill+decode"},
-    {"title":"KV-Cache Transfer","category":"Tech","subgenre":"AI/Hardware","description":"Study how inference state moves between prefill and decode nodes over AI fabrics.","url":"https://www.google.com/search?q=KV+cache+transfer+prefill+decode"},
-    {"title":"Solid-State Battery Electrochemistry","category":"Science","subgenre":"Chemistry","description":"Learn how solid electrolytes, interfaces, and ion transport affect battery performance.","url":"https://www.google.com/search?q=solid-state+battery+electrochemistry"},
-    {"title":"CRISPR Base Editing","category":"Science","subgenre":"Biology","description":"Study precise single-base genome edits without double-stranded DNA breaks.","url":"https://www.google.com/search?q=CRISPR+base+editing"},
-    {"title":"Topological Qubits","category":"Science","subgenre":"Quantum","description":"Explore how topological states may protect quantum information from local errors.","url":"https://www.google.com/search?q=topological+qubits"},
-    {"title":"Quantum Error Correction","category":"Science","subgenre":"Quantum","description":"Understand surface codes, syndrome measurements, and logical qubit overhead.","url":"https://www.google.com/search?q=quantum+error+correction+surface+code"},
-    {"title":"Tensor Networks for Many-Body Physics","category":"Science","subgenre":"Physics","description":"Use tensor networks to represent entangled states and simulate complex physical systems.","url":"https://www.google.com/search?q=tensor+networks+many-body+physics"},
-    {"title":"Marginal Analysis in Platform Economics","category":"Business","subgenre":"Microeconomics","description":"Apply marginal cost, elasticity, and network effects to two-sided platforms.","url":"https://www.google.com/search?q=marginal+analysis+two-sided+platform+economics"},
-    {"title":"Bayesian Inference for Decisions","category":"Business","subgenre":"Statistics","description":"Update beliefs with evidence and quantify uncertainty for business decisions.","url":"https://www.google.com/search?q=Bayesian+inference+business+decisions"},
-    {"title":"Regression Discontinuity","category":"Business","subgenre":"Statistics","description":"Estimate causal effects near a cutoff using quasi-experimental data.","url":"https://www.google.com/search?q=regression+discontinuity+causal+inference"},
-    {"title":"Mechanism Design for Markets","category":"Business","subgenre":"Microeconomics","description":"Design rules and incentives that produce efficient market outcomes.","url":"https://www.google.com/search?q=mechanism+design+markets"},
-    {"title":"A/B Testing and Causal Inference","category":"Business","subgenre":"Statistics","description":"Connect experiments, confidence intervals, and causal estimates for product decisions.","url":"https://www.google.com/search?q=A%2FB+testing+causal+inference"},
-    {"title":"Neuromorphic Computing","category":"Tech","subgenre":"AI/Hardware","description":"Study event-driven hardware that mimics neural dynamics for low-power inference.","url":"https://www.google.com/search?q=neuromorphic+computing+hardware"},
-    {"title":"RISC-V Custom Silicon","category":"Tech","subgenre":"AI/Hardware","description":"Explore open instruction-set architecture for domain-specific accelerators.","url":"https://www.google.com/search?q=RISC-V+custom+silicon+accelerator"},
-    {"title":"Protein Language Models","category":"Science","subgenre":"Biology","description":"Learn how sequence models infer structure, function, and evolution from proteins.","url":"https://www.google.com/search?q=protein+language+models"},
-    {"title":"Quantum Sensing","category":"Science","subgenre":"Quantum","description":"Use coherent quantum states to measure fields, time, and motion with high precision.","url":"https://www.google.com/search?q=quantum+sensing"},
-    {"title":"Econometric Causal Trees","category":"Business","subgenre":"Statistics","description":"Estimate heterogeneous treatment effects with causal trees and economic data.","url":"https://www.google.com/search?q=econometric+causal+trees"}
+    {
+      "title": "Conflict Serializability and Two-Phase Locking",
+      "category": "Adjacent",
+      "genre": "Software - Networks",
+      "description": "Explores database concurrency control mechanisms to guarantee ACID properties under high-load multi-transaction environments."
+    },
+    {
+      "title": "Raft Consensus Algorithm",
+      "category": "Adjacent",
+      "genre": "Software - Containerization",
+      "description": "Studies distributed consensus protocols used by modern orchestrators like Kubernetes and key-value stores to manage replicated state machines."
+    },
+    {
+      "title": "Vector Quantization for Approximate Nearest Neighbor Search",
+      "category": "Adjacent",
+      "genre": "AIML - Deep Learning",
+      "description": "Examines compression techniques used in vector databases like Milvus to scale high-dimensional similarity search efficiently."
+    },
+    {
+      "title": "Zero-Knowledge Proofs in Cryptography",
+      "category": "Adjacent",
+      "genre": "Software - Security",
+      "description": "Investigates cryptographic methods that allow one party to prove to another that a statement is true without revealing any information beyond its validity."
+    },
+    {
+      "title": "Vector Autoregression (VAR) Models",
+      "category": "Adjacent",
+      "genre": "Business - Economics",
+      "description": "Expands on time-series forecasting by capturing the linear interdependencies among multiple multivariate time-series variables."
+    },
+    {
+      "title": "Bioinformatics and Genomic Sequencing Pipelines",
+      "category": "New Horizon",
+      "genre": "Science - Chemistry",
+      "description": "Explores computational approaches to analyzing DNA and RNA sequences, bridging high-performance computing with molecular biology."
+    },
+    {
+      "title": "Edge Computing and TinyML",
+      "category": "New Horizon",
+      "genre": "AIML - Machine Learning",
+      "description": "Studies the deployment of ultra-low-power machine learning models on microcontrollers and edge hardware devices."
+    },
+    {
+      "title": "Algorithmic Trading and Market Microstructure",
+      "category": "New Horizon",
+      "genre": "Business - Finance & Accounting",
+      "description": "Examines how financial exchanges operate at a micro-level, focusing on order books, latency arbitrage, and automated execution strategies."
+    },
+    {
+      "title": "Biomimetics in Robotics and Actuators",
+      "category": "New Horizon",
+      "genre": "Hardware - Power",
+      "description": "Investigates how biological mechanisms and natural movement systems inspire novel mechanical actuators and soft robotic designs."
+    },
+    {
+      "title": "Synthetic Biology and Metabolic Engineering",
+      "category": "New Horizon",
+      "genre": "Science - Chemistry",
+      "description": "Explores the redesign of organisms for useful purposes by engineering them to have new abilities, such as producing biofuels or pharmaceuticals."
+    }
   ]
 }
