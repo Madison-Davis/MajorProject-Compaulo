@@ -149,12 +149,22 @@
       padding: 0.75rem 1.25rem;
       background: transparent;
       color: #ffffff;
-      border-top: 1px solid #ffffff;
-      border-bottom: 1px solid #ffffff;
+      border: none;
+      position: relative;
       font: 800 0.72rem/1 var(--font-body);
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
+    .newsletter-concept-category td::after {
+      content: "";
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      bottom: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .newsletter-concept-category td::after { bottom: 0; }
     @media (max-width: 700px) {
       .newsletter-page main { padding: 6.25rem 0 3rem; }
       .newsletter-page .container { padding-inline: 0.75rem; }
@@ -291,27 +301,23 @@
           </div>
 
           <div id="youtube-panel" class="daily-newspaper-section newsletter-source-panel" hidden>
-            <h4>Top News</h4>
-            <details>
-              <summary id="youtube-summary">Science Videos</summary>
-              <div class="daily-newspaper-table-wrap">
-                <table class="daily-newspaper-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Title</th>
-                      <th scope="col">Channel</th>
-                      <th scope="col">Source</th>
-                      <th scope="col" class="daily-newspaper-read-column">Select</th>
-                    </tr>
-                  </thead>
-                  <tbody id="youtube-rows">
-                    <tr><td colspan="4" class="daily-newspaper-loading">Loading science videos...</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div id="youtube-discoveries" class="newsletter-discoveries"></div>
-            </details>
+          <div class="daily-newspaper-table-wrap">
+            <table class="daily-newspaper-table newsletter-concepts-table">
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">Genre</th>
+                  <th scope="col">Channel</th>
+                  <th scope="col" class="daily-newspaper-read-column">Select</th>
+                </tr>
+              </thead>
+              <tbody id="youtube-rows">
+                <tr><td colspan="4" class="daily-newspaper-loading">Loading science videos...</td></tr>
+              </tbody>
+            </table>
           </div>
+          <div id="youtube-discoveries" class="newsletter-discoveries"></div>
+        </div>
 
           <div id="concepts-panel" class="daily-newspaper-section newsletter-source-panel" hidden>
             <div class="daily-newspaper-table-wrap">
@@ -364,14 +370,15 @@
       var conceptPool = [];
       var conceptShownUrls = new Set();
 
-      function renderRows(tableBody, items, conceptMode) {
+      function renderRows(tableBody, items, mode) {
+        mode = mode || "standard";
         tableBody.replaceChildren();
         (items || []).forEach(function (item) {
           var url = item.url || item.sourceUrl;
           var tr = document.createElement("tr");
           var titleCell = document.createElement("td");
           var genreCell = document.createElement("td");
-          var descriptionCell = document.createElement("td");
+          var middleCell = document.createElement("td");
           var sourceCell = document.createElement("td");
           var selectCell = document.createElement("td");
           var checkbox = document.createElement("input");
@@ -382,10 +389,26 @@
           titleLink.rel = "noopener noreferrer";
           titleLink.textContent = item.title || "Untitled";
           titleCell.appendChild(titleLink);
-          descriptionCell.textContent = item.description || "";
-          genreCell.textContent = item.subgenre || "—";
+          genreCell.textContent = item.subgenre || item.genre || "—";
 
-          if (!conceptMode && item.sourceName && item.sourceUrl) {
+          if (mode === "youtube") {
+            var channelUrl = item.channelUrl || item.sourceUrl || url;
+            if (item.channel && channelUrl) {
+              var channelLink = document.createElement("a");
+              channelLink.className = "daily-newspaper-source-link";
+              channelLink.href = channelUrl;
+              channelLink.target = "_blank";
+              channelLink.rel = "noopener noreferrer";
+              channelLink.textContent = item.channel;
+              middleCell.appendChild(channelLink);
+            } else {
+              middleCell.textContent = item.channel || "—";
+            }
+          } else {
+            middleCell.textContent = item.description || "";
+          }
+
+          if (mode === "standard" && item.sourceName && item.sourceUrl) {
             var sourceLink = document.createElement("a");
             sourceLink.className = "daily-newspaper-source-link";
             sourceLink.href = item.sourceUrl;
@@ -393,7 +416,7 @@
             sourceLink.rel = "noopener noreferrer";
             sourceLink.textContent = item.sourceName;
             sourceCell.appendChild(sourceLink);
-          } else {
+          } else if (mode === "standard") {
             sourceCell.textContent = "—";
           }
 
@@ -411,7 +434,7 @@
               selectedUrls.delete(url);
               selectedTitles.delete(url);
             }
-            if (conceptMode) {
+            if (mode === "concept") {
               if (checkbox.checked) conceptSelectedUrls.add(url);
               else conceptSelectedUrls.delete(url);
             }
@@ -420,11 +443,32 @@
           selectCell.appendChild(checkbox);
 
           tr.appendChild(titleCell);
-          if (conceptMode) tr.appendChild(genreCell);
-          tr.appendChild(descriptionCell);
-          if (!conceptMode) tr.appendChild(sourceCell);
+          if (mode === "concept" || mode === "youtube") tr.appendChild(genreCell);
+          tr.appendChild(middleCell);
+          if (mode === "standard") tr.appendChild(sourceCell);
           tr.appendChild(selectCell);
           tableBody.appendChild(tr);
+        });
+      }
+
+      function renderYoutubeRows(picks) {
+        var categories = ["Tech", "Science", "Business"];
+        youtubeRows.replaceChildren();
+        categories.forEach(function (cat) {
+          var items = picks.filter(function (item) {
+            return (item.category || "Other") === cat;
+          }).slice(0, 5);
+          if (!items.length) return;
+          var categoryRow = document.createElement("tr");
+          categoryRow.className = "newsletter-concept-category";
+          var categoryCell = document.createElement("td");
+          categoryCell.colSpan = 4;
+          categoryCell.textContent = cat;
+          categoryRow.appendChild(categoryCell);
+          youtubeRows.appendChild(categoryRow);
+          var tempBody = document.createElement("tbody");
+          renderRows(tempBody, items, "youtube");
+          while (tempBody.firstChild) youtubeRows.appendChild(tempBody.firstChild);
         });
       }
 
@@ -515,7 +559,7 @@
             conceptsRows.appendChild(categoryRow);
           }
           var tempBody = document.createElement("tbody");
-          renderRows(tempBody, [item], true);
+          renderRows(tempBody, [item], "concept");
           while (tempBody.firstChild) conceptsRows.appendChild(tempBody.firstChild);
         });
       }
@@ -611,18 +655,16 @@
         .then(function (data) {
           var picks = data.youtube_picks || [];
           var discoveries = data.youtube_discoveries || [];
-          document.getElementById("youtube-summary").textContent =
-            "Science Videos (" + picks.length + ")";
-          var rowItems = picks.map(function (v) {
+          renderYoutubeRows(picks.map(function (v) {
             return {
               title: v.title,
-              description: v.channel,
+              channel: v.channel,
+              channelUrl: v.channelUrl,
               url: v.url,
-              sourceName: "YouTube",
-              sourceUrl: v.url
+              category: v.category,
+              subgenre: v.genre
             };
-          });
-          renderRows(youtubeRows, rowItems);
+          }));
           renderDiscoveries(youtubeDiscoveriesEl, discoveries);
         })
         .catch(function () {
