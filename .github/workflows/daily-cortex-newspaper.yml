@@ -29,7 +29,7 @@ jobs:
           CODEX_YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.CODEX_YOUTUBE_OAUTH_CLIENT_ID }}
           CODEX_YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.CODEX_YOUTUBE_OAUTH_CLIENT_SECRET }}
           CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN }}
-        run: python3 cortex/scripts/fetch-youtube-science.py
+        run: python3 cortex/scripts/email-fetch-youtube.py
 
       - name: Check for newspaper changes
         id: update-status
@@ -47,7 +47,7 @@ jobs:
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.COMPAULO_EMAIL }}
-        run: python3 cortex/scripts/fetch-youtube-science.py
+        run: python3 cortex/scripts/email-fetch-youtube.py
 
       - name: Commit newspaper update
         if: steps.update-status.outputs.changed == 'true'
