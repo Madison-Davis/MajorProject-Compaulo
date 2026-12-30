@@ -1,6 +1,19 @@
 {
   "youtube_picks": [
     {
+      "video_id": "27Q9pEdXH_A",
+      "title": "This machine eats plastic and spits out bricks",
+      "channel": "The Verge",
+      "channel_id": "UCddiUEpeqJcYeBxX1IVBKvQ",
+      "channelUrl": "https://www.youtube.com/channel/UCddiUEpeqJcYeBxX1IVBKvQ",
+      "published_at": "2026-12-30T17:00:12Z",
+      "thumbnail": "https://i.ytimg.com/vi/27Q9pEdXH_A/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=27Q9pEdXH_A",
+      "category": "Tech",
+      "genre": "Tech News",
+      "topic_categories": []
+    },
+    {
       "video_id": "MKTT0WTtoNc",
       "title": "Would you watch a vertical movie in a theater?",
       "channel": "The Verge",
@@ -10,19 +23,12 @@
       "thumbnail": "https://i.ytimg.com/vi/MKTT0WTtoNc/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=MKTT0WTtoNc",
       "category": "Tech",
-      "genre": "Tech News"
-    },
-    {
-      "video_id": "MYtRrH0vAzU",
-      "title": "Begun, the potato wars have.",
-      "channel": "The Verge",
-      "channel_id": "UCddiUEpeqJcYeBxX1IVBKvQ",
-      "channelUrl": "https://www.youtube.com/channel/UCddiUEpeqJcYeBxX1IVBKvQ",
-      "published_at": "2026-12-29T15:00:14Z",
-      "thumbnail": "https://i.ytimg.com/vi/MYtRrH0vAzU/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=MYtRrH0vAzU",
-      "category": "Tech",
-      "genre": "Tech News"
+      "genre": "Tech News",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Entertainment",
+        "https://en.wikipedia.org/wiki/Film",
+        "https://en.wikipedia.org/wiki/Performing_arts"
+      ]
     },
     {
       "video_id": "UuPoIBXOttw",
@@ -34,7 +40,11 @@
       "thumbnail": "https://i.ytimg.com/vi/UuPoIBXOttw/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=UuPoIBXOttw",
       "category": "Tech",
-      "genre": "Product Reviews"
+      "genre": "Product Reviews",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Lifestyle_(sociology)",
+        "https://en.wikipedia.org/wiki/Technology"
+      ]
     },
     {
       "video_id": "_9Jn2j6tcO0",
@@ -46,43 +56,69 @@
       "thumbnail": "https://i.ytimg.com/vi/_9Jn2j6tcO0/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=_9Jn2j6tcO0",
       "category": "Tech",
-      "genre": "Product Reviews"
+      "genre": "Product Reviews",
+      "topic_categories": []
     },
     {
-      "video_id": "wXCV1rCd6rg",
-      "title": "PCIe, NVLink, InfiniBand, Unified Bus: How do AI Chips Connect?",
-      "channel": "Branch Education",
-      "channel_id": "UCdp4_l1vPmpN-gDbUwhaRUQ",
-      "channelUrl": "https://www.youtube.com/channel/UCdp4_l1vPmpN-gDbUwhaRUQ",
-      "published_at": "2026-12-28T00:25:38Z",
-      "thumbnail": "https://i.ytimg.com/vi/wXCV1rCd6rg/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=wXCV1rCd6rg",
+      "video_id": "n0xHyQh5eIo",
+      "title": "The Bizarre Worldwide Hum Only Some People Can Hear",
+      "channel": "SciShow",
+      "channel_id": "UCZYTClx2T1of7BRZ86-8fow",
+      "channelUrl": "https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow",
+      "published_at": "2026-12-30T18:00:39Z",
+      "thumbnail": "https://i.ytimg.com/vi/n0xHyQh5eIo/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=n0xHyQh5eIo",
       "category": "Science",
-      "genre": "General"
+      "genre": "General Science",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Society"
+      ]
     },
     {
-      "video_id": "6Vz6FdzikMQ",
-      "title": "How do Video Game Consoles Work?",
-      "channel": "Branch Education",
-      "channel_id": "UCdp4_l1vPmpN-gDbUwhaRUQ",
-      "channelUrl": "https://www.youtube.com/channel/UCdp4_l1vPmpN-gDbUwhaRUQ",
-      "published_at": "2026-12-24T18:55:00Z",
-      "thumbnail": "https://i.ytimg.com/vi/6Vz6FdzikMQ/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=6Vz6FdzikMQ",
+      "video_id": "TMY_h6TvQ9g",
+      "title": "His best friend will NEVER forget this\u2026 \ud83e\udd79",
+      "channel": "Simon Squibb",
+      "channel_id": "UCGznz4NfW5iymkvn1l40qyA",
+      "channelUrl": "https://www.youtube.com/channel/UCGznz4NfW5iymkvn1l40qyA",
+      "published_at": "2026-12-29T17:29:24Z",
+      "thumbnail": "https://i.ytimg.com/vi/TMY_h6TvQ9g/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=TMY_h6TvQ9g",
       "category": "Science",
-      "genre": "General"
+      "genre": "General",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Lifestyle_(sociology)",
+        "https://en.wikipedia.org/wiki/Physical_fitness"
+      ]
     },
     {
-      "video_id": "lTlqnlOp7Zk",
-      "title": "So You&#39;re Wondering Where All the Aliens Are?",
-      "channel": "PBS Space Time",
-      "channel_id": "UC7_gcs09iThXybpVgjHZ_7g",
-      "channelUrl": "https://www.youtube.com/channel/UC7_gcs09iThXybpVgjHZ_7g",
-      "published_at": "2026-12-22T20:45:08Z",
-      "thumbnail": "https://i.ytimg.com/vi/lTlqnlOp7Zk/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=lTlqnlOp7Zk",
+      "video_id": "uMYIsoypcJM",
+      "title": "He wants to help his home country \ud83e\udd7a",
+      "channel": "Simon Squibb",
+      "channel_id": "UCGznz4NfW5iymkvn1l40qyA",
+      "channelUrl": "https://www.youtube.com/channel/UCGznz4NfW5iymkvn1l40qyA",
+      "published_at": "2026-12-28T18:51:39Z",
+      "thumbnail": "https://i.ytimg.com/vi/uMYIsoypcJM/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=uMYIsoypcJM",
       "category": "Science",
-      "genre": "Physics"
+      "genre": "General",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Entertainment"
+      ]
+    },
+    {
+      "video_id": "Mij2a6NaE6M",
+      "title": "Every Zoo&#39;s Best Habitats | PART THREE",
+      "channel": "Zoo Tours",
+      "channel_id": "UC4JrYvfxstuXjsmR1pa9h8A",
+      "channelUrl": "https://www.youtube.com/channel/UC4JrYvfxstuXjsmR1pa9h8A",
+      "published_at": "2026-12-27T13:00:07Z",
+      "thumbnail": "https://i.ytimg.com/vi/Mij2a6NaE6M/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Mij2a6NaE6M",
+      "category": "Science",
+      "genre": "General",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Lifestyle_(sociology)"
+      ]
     },
     {
       "video_id": "0ZZCPGdlffk",
@@ -94,56 +130,55 @@
       "thumbnail": "https://i.ytimg.com/vi/0ZZCPGdlffk/mqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=0ZZCPGdlffk",
       "category": "Science",
-      "genre": "Physics"
+      "genre": "Physics",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Knowledge"
+      ]
     },
     {
-      "video_id": "BtAwJqtAOxc",
-      "title": "What is the Best Subatomic Particle?",
-      "channel": "SciShow",
-      "channel_id": "UCZYTClx2T1of7BRZ86-8fow",
-      "channelUrl": "https://www.youtube.com/channel/UCZYTClx2T1of7BRZ86-8fow",
-      "published_at": "2026-12-29T18:00:30Z",
-      "thumbnail": "https://i.ytimg.com/vi/BtAwJqtAOxc/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=BtAwJqtAOxc",
-      "category": "Science",
-      "genre": "General Science"
-    },
-    {
-      "video_id": "Ai0wcWvE5NQ",
-      "title": "How did a teen pastry chef open a booming bakery with little more than a credit card? #smallbusiness",
+      "video_id": "QYHeeOZJfYE",
+      "title": "What happens when #AI advancements go beyond human understanding? #aiinsider #technology #science",
       "channel": "Business Insider",
       "channel_id": "UCcyq283he07B7_KUX07mmtA",
       "channelUrl": "https://www.youtube.com/channel/UCcyq283he07B7_KUX07mmtA",
-      "published_at": "2026-12-29T21:59:23Z",
-      "thumbnail": "https://i.ytimg.com/vi/Ai0wcWvE5NQ/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Ai0wcWvE5NQ",
+      "published_at": "2026-12-30T20:57:24Z",
+      "thumbnail": "https://i.ytimg.com/vi/QYHeeOZJfYE/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=QYHeeOZJfYE",
       "category": "Business",
-      "genre": "Entrepreneurship"
+      "genre": "Entrepreneurship",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Knowledge"
+      ]
     },
     {
-      "video_id": "6AcbKhz2k7Y",
-      "title": "This #poet makes up to $90,000 a year writing publicly on a typewriter in #NYC. Here&#39;s how. #poetry",
+      "video_id": "S37PiOGylCY",
+      "title": "What $1,830 in rent gets a street #poet in #Brooklyn #nyc #streetpoetry #rentstabilized #thepaycheck",
       "channel": "Business Insider",
       "channel_id": "UCcyq283he07B7_KUX07mmtA",
       "channelUrl": "https://www.youtube.com/channel/UCcyq283he07B7_KUX07mmtA",
-      "published_at": "2026-12-29T16:58:55Z",
-      "thumbnail": "https://i.ytimg.com/vi/6AcbKhz2k7Y/mqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=6AcbKhz2k7Y",
+      "published_at": "2026-12-30T20:00:01Z",
+      "thumbnail": "https://i.ytimg.com/vi/S37PiOGylCY/mqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=S37PiOGylCY",
       "category": "Business",
-      "genre": "Entrepreneurship"
+      "genre": "Entrepreneurship",
+      "topic_categories": [
+        "https://en.wikipedia.org/wiki/Lifestyle_(sociology)"
+      ]
     }
   ],
   "youtube_discoveries": [
     {
-      "channel_id": "UCbprhISv-0ReKPPyhf7-Dtw",
-      "title": "Science Max - Scholastic",
-      "description": "Have you ever done a science experiment and wondered \u201cWhat would this be like if it were HUGE?\u201d Welcome to Science Max, the ...",
-      "url": "https://www.youtube.com/channel/UCbprhISv-0ReKPPyhf7-Dtw"
+      "channel_id": "UCy0tKL1T7wFoYcxCe0xjN6Q",
+      "title": "Technology Connections",
+      "description": "",
+      "category": "Tech",
+      "url": "https://www.youtube.com/channel/UCy0tKL1T7wFoYcxCe0xjN6Q"
     },
     {
       "channel_id": "UCcN3IuIAR6Fn74FWMQf6lFA",
       "title": "Science ABC",
       "description": "Science gets a bad rep for being boring, difficult and for very smart people (see: nerds). But that doesn't have to be the case.",
+      "category": "Science",
       "url": "https://www.youtube.com/channel/UCcN3IuIAR6Fn74FWMQf6lFA"
     }
   ]
