@@ -15,7 +15,8 @@
     .newsletter-selection-action {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      flex-direction: column;
       gap: 1rem;
       padding: 1.25rem;
       border-top: 1px solid var(--card-border);
@@ -35,7 +36,7 @@
       cursor: pointer;
     }
     .newsletter-learn-button:disabled { cursor: not-allowed; opacity: 0.45; }
-    .newsletter-selection-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .newsletter-selection-actions { display: flex; align-items: center; justify-content: center; gap: 0.65rem; }
     .newsletter-obsidian-status { flex-basis: 100%; color: var(--color-text-muted); font-size: 0.78rem; }
     .newsletter-selection-action { flex-wrap: wrap; }
     .newsletter-obsidian-button {
@@ -78,6 +79,81 @@
     .newsletter-discoveries a {
       color: var(--color-text);
       text-decoration: underline;
+    }
+    .newsletter-source-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin: 0 0 1.25rem;
+    }
+    .newsletter-source-tab {
+      min-height: 44px;
+      border: 1px solid #777777;
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1rem;
+      background: transparent;
+      color: var(--color-text);
+      font: 800 0.72rem/1 var(--font-body);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .newsletter-source-tab.active {
+      background: #ffffff;
+      color: #111111;
+    }
+    .newsletter-source-panel[hidden] { display: none; }
+    .newsletter-concepts-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--card-border);
+      background: #111111;
+    }
+    .newsletter-concepts-status { color: var(--color-text-muted); font-size: 0.78rem; }
+    .newsletter-refresh-button {
+      min-height: 44px;
+      border: 1px solid #777777;
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.1rem;
+      background: #ffffff;
+      color: #111111;
+      font: 800 0.72rem/1 var(--font-body);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .newsletter-concepts-table th:nth-child(4),
+    .newsletter-concepts-table td:nth-child(4) {
+      width: 12%;
+      text-align: left;
+    }
+    .newsletter-concepts-table th:first-child,
+    .newsletter-concepts-table td:first-child {
+      width: 25%;
+    }
+    .newsletter-concepts-table th:nth-child(2),
+    .newsletter-concepts-table td:nth-child(2) {
+      width: 18%;
+    }
+    .newsletter-concepts-table th:nth-child(3),
+    .newsletter-concepts-table td:nth-child(3) {
+      width: 45%;
+      color: var(--color-text-muted);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+    .newsletter-concept-category td {
+      padding: 0.75rem 1.25rem;
+      background: transparent;
+      color: #ffffff;
+      border-top: 1px solid #ffffff;
+      border-bottom: 1px solid #ffffff;
+      font: 800 0.72rem/1 var(--font-body);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
     @media (max-width: 700px) {
       .newsletter-page main { padding: 6.25rem 0 3rem; }
@@ -127,6 +203,19 @@
       }
       .newsletter-selection-actions { width: 100%; flex-direction: column; }
       .newsletter-learn-button, .newsletter-obsidian-button { width: 100%; }
+      .newsletter-source-tabs { grid-template-columns: 1fr; }
+      .newsletter-concepts-action { align-items: stretch; flex-direction: column; }
+      .newsletter-refresh-button { width: 100%; }
+      .newsletter-concepts-table td:nth-child(4) {
+        grid-column: 1 / -1;
+        min-height: 44px;
+        align-content: center;
+        text-align: left;
+        border-bottom: 1px solid var(--card-border);
+      }
+      .newsletter-concepts-table td:nth-child(4)::before {
+        content: "Select";
+      }
     }
   </style>
 </head>
@@ -147,6 +236,11 @@
       <div class="container">
         <h1 class="section-title">DAILY NEWSLETTER</h1>
         <p class="section-intro">Select the articles you want ChatGPT to summarize.</p>
+        <div class="newsletter-source-tabs" aria-label="Newsletter sources">
+          <button type="button" class="newsletter-source-tab active" data-panel="tldr-panel">TLDR AI</button>
+          <button type="button" class="newsletter-source-tab" data-panel="youtube-panel">YouTube</button>
+          <button type="button" class="newsletter-source-tab" data-panel="concepts-panel">Concepts</button>
+        </div>
 
         <div class="daily-newspaper" aria-live="polite">
           <div class="daily-newspaper-header">
@@ -156,7 +250,7 @@
             </div>
           </div>
 
-          <div class="daily-newspaper-section">
+          <div id="tldr-panel" class="daily-newspaper-section newsletter-source-panel">
             <h4>Top News</h4>
             <details>
               <summary id="tldr-ai-summary">TLDR AI</summary>
@@ -194,7 +288,10 @@
                 </table>
               </div>
             </details>
-            <!-- NEW: Science Videos -->
+          </div>
+
+          <div id="youtube-panel" class="daily-newspaper-section newsletter-source-panel" hidden>
+            <h4>Top News</h4>
             <details>
               <summary id="youtube-summary">Science Videos</summary>
               <div class="daily-newspaper-table-wrap">
@@ -216,30 +313,30 @@
             </details>
           </div>
 
-          <div class="daily-newspaper-section">
-            <h4>Technology to Learn</h4>
+          <div id="concepts-panel" class="daily-newspaper-section newsletter-source-panel" hidden>
             <div class="daily-newspaper-table-wrap">
-              <table class="daily-newspaper-table">
+              <table class="daily-newspaper-table newsletter-concepts-table">
                 <thead>
                   <tr>
                     <th scope="col">Title</th>
+                    <th scope="col">Genre</th>
                     <th scope="col">Description</th>
-                    <th scope="col">Source</th>
                     <th scope="col" class="daily-newspaper-read-column">Select</th>
                   </tr>
                 </thead>
-                <tbody id="technology-rows">
-                  <tr><td colspan="4" class="daily-newspaper-loading">Loading learning recommendations...</td></tr>
+                <tbody id="concepts-rows">
+                  <tr><td colspan="4" class="daily-newspaper-loading">Loading concepts...</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
           <div class="newsletter-selection-action">
-            <span id="newsletter-selection-count" class="newsletter-selection-count">0 articles selected</span>
+            <span id="newsletter-selection-count" class="newsletter-selection-count" style="width:100%;text-align:center;">0 articles selected</span>
             <div class="newsletter-selection-actions">
               <button type="button" id="newsletter-learn-button" class="newsletter-learn-button" disabled>Let's Learn More</button>
               <button type="button" id="newsletter-obsidian-button" class="newsletter-obsidian-button" disabled>Add to Obsidian</button>
+              <button type="button" id="newsletter-refresh-button" class="newsletter-refresh-button" hidden>Refresh</button>
             </div>
             <span id="newsletter-obsidian-status" class="newsletter-obsidian-status" role="status" aria-live="polite"></span>
           </div>
@@ -253,8 +350,9 @@
       var dateLabel = document.getElementById("newsletter-date");
       var aiRows = document.getElementById("tldr-ai-rows");
       var hardwareRows = document.getElementById("tldr-hardware-rows");
-      var technologyRows = document.getElementById("technology-rows");
       var youtubeRows = document.getElementById("youtube-rows");
+      var conceptsRows = document.getElementById("concepts-rows");
+      var refreshButton = document.getElementById("newsletter-refresh-button");
       var youtubeDiscoveriesEl = document.getElementById("youtube-discoveries");
       var countLabel = document.getElementById("newsletter-selection-count");
       var learnButton = document.getElementById("newsletter-learn-button");
@@ -262,13 +360,17 @@
       var obsidianStatus = document.getElementById("newsletter-obsidian-status");
       var selectedUrls = new Set();
       var selectedTitles = new Map();
+      var conceptSelectedUrls = new Set();
+      var conceptPool = [];
+      var conceptShownUrls = new Set();
 
-      function renderRows(tableBody, items) {
+      function renderRows(tableBody, items, conceptMode) {
         tableBody.replaceChildren();
         (items || []).forEach(function (item) {
           var url = item.url || item.sourceUrl;
           var tr = document.createElement("tr");
           var titleCell = document.createElement("td");
+          var genreCell = document.createElement("td");
           var descriptionCell = document.createElement("td");
           var sourceCell = document.createElement("td");
           var selectCell = document.createElement("td");
@@ -281,8 +383,9 @@
           titleLink.textContent = item.title || "Untitled";
           titleCell.appendChild(titleLink);
           descriptionCell.textContent = item.description || "";
+          genreCell.textContent = item.subgenre || "—";
 
-          if (item.sourceName && item.sourceUrl) {
+          if (!conceptMode && item.sourceName && item.sourceUrl) {
             var sourceLink = document.createElement("a");
             sourceLink.className = "daily-newspaper-source-link";
             sourceLink.href = item.sourceUrl;
@@ -308,13 +411,18 @@
               selectedUrls.delete(url);
               selectedTitles.delete(url);
             }
+            if (conceptMode) {
+              if (checkbox.checked) conceptSelectedUrls.add(url);
+              else conceptSelectedUrls.delete(url);
+            }
             updateSelection();
           });
           selectCell.appendChild(checkbox);
 
           tr.appendChild(titleCell);
+          if (conceptMode) tr.appendChild(genreCell);
           tr.appendChild(descriptionCell);
-          tr.appendChild(sourceCell);
+          if (!conceptMode) tr.appendChild(sourceCell);
           tr.appendChild(selectCell);
           tableBody.appendChild(tr);
         });
@@ -348,6 +456,70 @@
         obsidianButton.disabled = count === 0;
       }
 
+      function getConceptCandidates(excludeUrls) {
+        return conceptPool.filter(function (item) {
+          var url = item.url || item.sourceUrl;
+          return url && !excludeUrls.has(url);
+        });
+      }
+
+      function getBalancedConceptCandidates(candidates, count) {
+        var categories = ["Tech", "Science", "Business"];
+        var perCategory = Math.floor(count / categories.length);
+        var quotas = { Tech: perCategory, Science: perCategory, Business: perCategory };
+        var remainder = count % categories.length;
+        if (remainder === 1) quotas.Business += 1;
+        if (remainder === 2) {
+          quotas.Tech += 1;
+          quotas.Science += 1;
+        }
+        var balanced = [];
+        categories.forEach(function (category) {
+          candidates.filter(function (item) {
+            return (item.category || "Other") === category;
+          }).slice(0, quotas[category]).forEach(function (item) {
+            balanced.push(item);
+          });
+        });
+        return balanced;
+      }
+
+      function renderConcepts(newConceptsOnly) {
+        var savedItems = conceptPool.filter(function (item) {
+          var url = item.url || item.sourceUrl;
+          return url && conceptSelectedUrls.has(url);
+        });
+        var excluded = new Set(conceptSelectedUrls);
+        if (newConceptsOnly) {
+          conceptShownUrls.forEach(function (url) { excluded.add(url); });
+        }
+        var candidates = getConceptCandidates(excluded);
+        var newCount = Math.max(0, 10 - savedItems.length);
+        var freshItems = getBalancedConceptCandidates(candidates, newCount);
+        var shownItems = savedItems.concat(freshItems);
+        conceptShownUrls = new Set(shownItems.map(function (item) {
+          return item.url || item.sourceUrl;
+        }));
+        conceptsRows.replaceChildren();
+        var category = "";
+        shownItems.forEach(function (item) {
+          var nextCategory = item.category || "Other";
+          if (nextCategory !== category) {
+            category = nextCategory;
+            var categoryRow = document.createElement("tr");
+            categoryRow.className = "newsletter-concept-category";
+            var categoryCell = document.createElement("td");
+            categoryCell.colSpan = 4;
+            categoryCell.textContent = category;
+            categoryRow.appendChild(categoryCell);
+            conceptsRows.appendChild(categoryRow);
+          }
+          var tempBody = document.createElement("tbody");
+          renderRows(tempBody, [item], true);
+          while (tempBody.firstChild) conceptsRows.appendChild(tempBody.firstChild);
+        });
+      }
+
       learnButton.addEventListener("click", function () {
         if (!selectedUrls.size) return;
         var prompt = "Summarize these links simply, in bullet point form:\n" +
@@ -356,18 +528,50 @@
       });
 
       obsidianButton.addEventListener("click", async function () {
-        if (!selectedUrls.size) return;
-        var markdown = Array.from(selectedUrls).map(function (url) {
-          return "- [" + selectedTitles.get(url) + "](" + url + ")";
-        }).join("\n");
+        var activePanel = document.querySelector(".newsletter-source-tab.active").dataset.panel;
+        var conceptMode = activePanel === "concepts-panel";
+        var selectedConceptItems = conceptPool.filter(function (item) {
+          var url = item.url || item.sourceUrl;
+          return url && conceptSelectedUrls.has(url);
+        });
+        if (conceptMode && !selectedConceptItems.length) return;
+        if (!conceptMode && !selectedUrls.size) return;
+        var markdown;
+        if (conceptMode) {
+          markdown = selectedConceptItems.map(function (item) {
+            return "- " + (item.title || "Untitled");
+          }).join("\n");
+        } else {
+          markdown = Array.from(selectedUrls).map(function (url) {
+            return "- [" + selectedTitles.get(url) + "](" + url + ")";
+          }).join("\n");
+        }
         try {
           await navigator.clipboard.writeText(markdown);
-          obsidianStatus.textContent = "Copied " + selectedUrls.size + " bullet(s). Paste them into Learn - News in your Obsidian note.";
           window.location.href = "obsidian://open?vault=" + encodeURIComponent("codex") +
             "&file=" + encodeURIComponent("Learn/Learn - Career/Career - Drafts");
         } catch (error) {
           obsidianStatus.textContent = "Clipboard access was blocked. Allow clipboard access and try again.";
         }
+      });
+
+      document.querySelectorAll(".newsletter-source-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".newsletter-source-tab").forEach(function (otherTab) {
+            otherTab.classList.toggle("active", otherTab === tab);
+          });
+          document.querySelectorAll(".newsletter-source-panel").forEach(function (panel) {
+            panel.hidden = panel.id !== tab.dataset.panel;
+          });
+          refreshButton.hidden = tab.dataset.panel !== "concepts-panel";
+          if (tab.dataset.panel === "concepts-panel" && !conceptShownUrls.size) {
+            renderConcepts(false);
+          }
+        });
+      });
+
+      refreshButton.addEventListener("click", function () {
+        renderConcepts(true);
       });
 
       fetch("../cortex-content/tldr-ai.json", { cache: "no-store" })
@@ -390,13 +594,11 @@
             "TLDR Hardware (" + hardwareStories.length + " stories)";
           renderRows(aiRows, aiStories);
           renderRows(hardwareRows, hardwareStories);
-          renderRows(technologyRows, (issue.technologyToLearn || []).slice(0, 5));
         })
         .catch(function () {
           dateLabel.textContent = "Newsletter unavailable";
           aiRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No TLDR AI issue is available yet.</td></tr>';
           hardwareRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No TLDR Hardware issue is available yet.</td></tr>';
-          technologyRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No learning recommendations are available yet.</td></tr>';
         });
 
       // NEW: Science Videos (youtube-picks.json) — fetched independently so a
@@ -425,6 +627,21 @@
         })
         .catch(function () {
           youtubeRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No science videos are available yet.</td></tr>';
+        });
+
+      fetch("../cortex-content/concepts.json", { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Concepts unavailable");
+          return response.json();
+        })
+        .then(function (data) {
+          conceptPool = data.concepts || [];
+          if (!document.getElementById("concepts-panel").hidden && !conceptShownUrls.size) {
+            renderConcepts(false);
+          }
+        })
+        .catch(function () {
+          conceptsRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No concepts are available yet.</td></tr>';
         });
     }());
   </script>
