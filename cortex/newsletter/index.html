@@ -146,11 +146,6 @@
       display: block;
       margin: 0 auto;
     }
-    .newsletter-concepts-table th:nth-child(4),
-    .newsletter-concepts-table td:nth-child(4) {
-      width: 12%;
-      text-align: left;
-    }
     .newsletter-concepts-table th:first-child,
     .newsletter-concepts-table td:first-child {
       width: 25%;
@@ -165,6 +160,11 @@
       color: var(--color-text-muted);
       font-size: 0.8rem;
       line-height: 1.55;
+    }
+    .newsletter-concepts-table th:nth-child(4),
+    .newsletter-concepts-table td:nth-child(4) {
+      width: 12%;
+      text-align: left;
     }
     .newsletter-concept-category td {
       padding: 0.75rem 1.25rem;
@@ -330,11 +330,10 @@
 
         <div id="research-panel" class="daily-newspaper-section newsletter-source-panel" hidden>
           <div class="daily-newspaper-table-wrap">
-            <table class="daily-newspaper-table newsletter-research-table">
+            <table class="daily-newspaper-table newsletter-concepts-table">
               <thead>
                 <tr>
                   <th scope="col">Title</th>
-                  <th scope="col">Authors</th>
                   <th scope="col">Published</th>
                   <th scope="col">Summary</th>
                   <th scope="col">Select</th>
@@ -342,7 +341,7 @@
               </thead>
               <tbody id="research-rows">
                 <tr>
-                  <td colspan="5" class="daily-newspaper-loading">Loading research papers...</td>
+                  <td colspan="4" class="daily-newspaper-loading">Loading research papers...</td>
                 </tr>
               </tbody>
             </table>
@@ -622,11 +621,6 @@
           titleLink.textContent = paper.title || "Untitled paper";
           titleCell.appendChild(titleLink);
 
-          var authorsCell = document.createElement("td");
-          authorsCell.textContent = Array.isArray(paper.authors)
-            ? paper.authors.join(", ")
-            : (paper.authors || "—");
-
           var publishedCell = document.createElement("td");
           publishedCell.textContent = paper.published
             ? new Date(paper.published).toLocaleDateString()
@@ -668,7 +662,6 @@
           selectCell.appendChild(checkbox);
 
           tr.appendChild(titleCell);
-          tr.appendChild(authorsCell);
           tr.appendChild(publishedCell);
           tr.appendChild(summaryCell);
           tr.appendChild(selectCell);
@@ -902,7 +895,7 @@
         })
         .catch(function () {
           researchRows.innerHTML =
-            '<tr><td colspan="5" class="daily-newspaper-loading">No research papers are available yet.</td></tr>';
+            '<tr><td colspan="4" class="daily-newspaper-loading">No research papers are available yet.</td></tr>';
         });
     }());
   </script>
