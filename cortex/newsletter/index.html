@@ -125,6 +125,22 @@
       text-transform: uppercase;
       cursor: pointer;
     }
+    .newsletter-articles-table th:first-child,
+    .newsletter-articles-table td:first-child {
+      width: 30%;
+    }
+    .newsletter-articles-table th:nth-child(2),
+    .newsletter-articles-table td:nth-child(2) {
+      width: 58%;
+      color: var(--color-text-muted);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+    .newsletter-articles-table th:nth-child(3),
+    .newsletter-articles-table td:nth-child(3) {
+      width: 12%;
+      text-align: left;
+    }
     .newsletter-concepts-table th:nth-child(4),
     .newsletter-concepts-table td:nth-child(4) {
       width: 12%;
@@ -166,6 +182,16 @@
     }
     .newsletter-concept-category td::after { bottom: 0; }
     @media (max-width: 700px) {
+      .newsletter-articles-table td:nth-child(3) {
+        grid-column: 1 / -1;
+        min-height: 44px;
+        align-content: center;
+        text-align: left;
+        border-bottom: 1px solid var(--card-border);
+      }
+      .newsletter-articles-table td:nth-child(3)::before {
+        content: "Select";
+      }
       .newsletter-page main { padding: 6.25rem 0 3rem; }
       .newsletter-page .container { padding-inline: 0.75rem; }
       .newsletter-page .section-title {
@@ -247,8 +273,8 @@
         <h1 class="section-title">DAILY NEWSLETTER</h1>
         <p class="section-intro">Select the articles you want ChatGPT to summarize.</p>
         <div class="newsletter-source-tabs" aria-label="Newsletter sources">
-          <button type="button" class="newsletter-source-tab active" data-panel="tldr-panel">TLDR AI</button>
-          <button type="button" class="newsletter-source-tab" data-panel="youtube-panel">YouTube</button>
+          <button type="button" class="newsletter-source-tab active" data-panel="articles-panel">Articles</button>
+          <button type="button" class="newsletter-source-tab" data-panel="videos-panel">Videos</button>
           <button type="button" class="newsletter-source-tab" data-panel="concepts-panel">Concepts</button>
         </div>
 
@@ -260,47 +286,24 @@
             </div>
           </div>
 
-          <div id="tldr-panel" class="daily-newspaper-section newsletter-source-panel">
-            <h4>Top News</h4>
-            <details>
-              <summary id="tldr-ai-summary">TLDR AI</summary>
+          <div id="articles-panel" class="daily-newspaper-section newsletter-source-panel">
               <div class="daily-newspaper-table-wrap">
-                <table class="daily-newspaper-table">
+                <table class="daily-newspaper-table newsletter-concepts-table newsletter-articles-table">
                   <thead>
                     <tr>
                       <th scope="col">Title</th>
                       <th scope="col">Description</th>
-                      <th scope="col">Source</th>
                       <th scope="col" class="daily-newspaper-read-column">Select</th>
                     </tr>
                   </thead>
-                  <tbody id="tldr-ai-rows">
-                    <tr><td colspan="4" class="daily-newspaper-loading">Loading TLDR AI stories...</td></tr>
+                  <tbody id="tldr-article-rows">
+                    <tr><td colspan="3" class="daily-newspaper-loading">Loading TLDR stories...</td></tr>
                   </tbody>
                 </table>
               </div>
-            </details>
-            <details>
-              <summary id="tldr-hardware-summary">TLDR Hardware</summary>
-              <div class="daily-newspaper-table-wrap">
-                <table class="daily-newspaper-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Title</th>
-                      <th scope="col">Description</th>
-                      <th scope="col">Source</th>
-                      <th scope="col" class="daily-newspaper-read-column">Select</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tldr-hardware-rows">
-                    <tr><td colspan="4" class="daily-newspaper-loading">Loading TLDR Hardware stories...</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </details>
           </div>
 
-          <div id="youtube-panel" class="daily-newspaper-section newsletter-source-panel" hidden>
+          <div id="videos-panel" class="daily-newspaper-section newsletter-source-panel" hidden>
           <div class="daily-newspaper-table-wrap">
             <table class="daily-newspaper-table newsletter-concepts-table">
               <thead>
@@ -354,8 +357,7 @@
   <script>
     (function () {
       var dateLabel = document.getElementById("newsletter-date");
-      var aiRows = document.getElementById("tldr-ai-rows");
-      var hardwareRows = document.getElementById("tldr-hardware-rows");
+      var articleRows = document.getElementById("tldr-article-rows");
       var youtubeRows = document.getElementById("youtube-rows");
       var conceptsRows = document.getElementById("concepts-rows");
       var refreshButton = document.getElementById("newsletter-refresh-button");
@@ -408,18 +410,6 @@
             middleCell.textContent = item.description || "";
           }
 
-          if (mode === "standard" && item.sourceName && item.sourceUrl) {
-            var sourceLink = document.createElement("a");
-            sourceLink.className = "daily-newspaper-source-link";
-            sourceLink.href = item.sourceUrl;
-            sourceLink.target = "_blank";
-            sourceLink.rel = "noopener noreferrer";
-            sourceLink.textContent = item.sourceName;
-            sourceCell.appendChild(sourceLink);
-          } else if (mode === "standard") {
-            sourceCell.textContent = "—";
-          }
-
           checkbox.type = "checkbox";
           checkbox.className = "daily-newspaper-check";
           checkbox.setAttribute("aria-label", "Select " + (item.title || "article"));
@@ -445,9 +435,43 @@
           tr.appendChild(titleCell);
           if (mode === "concept" || mode === "youtube") tr.appendChild(genreCell);
           tr.appendChild(middleCell);
-          if (mode === "standard") tr.appendChild(sourceCell);
           tr.appendChild(selectCell);
-          tableBody.appendChild(tr);
+        });
+      }
+
+      function renderArticleRows(items) {
+        articleRows.replaceChildren();
+
+        var categories = [
+          { name: "TLDR AI", match: function (item) {
+            return !/hardware/i.test(item.sourceName || "");
+          }},
+          { name: "TLDR Hardware", match: function (item) {
+            return /hardware/i.test(item.sourceName || "");
+          }}
+        ];
+
+        categories.forEach(function (category) {
+          var categoryItems = items.filter(category.match);
+
+          if (!categoryItems.length) return;
+
+          var categoryRow = document.createElement("tr");
+          categoryRow.className = "newsletter-concept-category";
+
+          var categoryCell = document.createElement("td");
+          categoryCell.colSpan = 3;
+          categoryCell.textContent = category.name;
+
+          categoryRow.appendChild(categoryCell);
+          articleRows.appendChild(categoryRow);
+
+          var tempBody = document.createElement("tbody");
+          renderRows(tempBody, categoryItems, "article");
+
+          while (tempBody.firstChild) {
+            articleRows.appendChild(tempBody.firstChild);
+          }
         });
       }
 
@@ -690,24 +714,15 @@
         })
         .then(function (issue) {
           dateLabel.textContent = issue.dateLabel || "Today's newsletter";
+
           var allStories = issue.topNews || issue.stories || [];
-          var aiStories = allStories.filter(function (item) {
-            return !/hardware/i.test(item.sourceName || "");
-          });
-          var hardwareStories = allStories.filter(function (item) {
-            return /hardware/i.test(item.sourceName || "");
-          });
-          document.getElementById("tldr-ai-summary").textContent =
-            "TLDR AI (" + aiStories.length + " stories)";
-          document.getElementById("tldr-hardware-summary").textContent =
-            "TLDR Hardware (" + hardwareStories.length + " stories)";
-          renderRows(aiRows, aiStories);
-          renderRows(hardwareRows, hardwareStories);
+
+          renderArticleRows(allStories);
         })
         .catch(function () {
           dateLabel.textContent = "Newsletter unavailable";
-          aiRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No TLDR AI issue is available yet.</td></tr>';
-          hardwareRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No TLDR Hardware issue is available yet.</td></tr>';
+          articleRows.innerHTML =
+            '<tr><td colspan="3" class="daily-newspaper-loading">No TLDR newsletter is available yet.</td></tr>';
         });
 
       // NEW: Science Videos (youtube-picks.json) — fetched independently so a

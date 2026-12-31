@@ -31,7 +31,7 @@ jobs:
           CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN }}
         run: python3 cortex/scripts/newsletter-add-youtube.py
 
-      - name: Test Cortex repository access
+      - name: Concepts - Test Cortex Repo Access
         env:
           TOKEN: ${{ secrets.CORTEX_NEWSLETTER_CONTENT }}
         run: |
@@ -40,7 +40,7 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/Madison-Davis/MajorProject-Cortex
 
-      - name: Fetch Concepts
+      - name: Concepts - Fetch .json from Cortex Repo
         env:
           GITHUB_TOKEN_CORTEX: ${{ secrets.CORTEX_NEWSLETTER_CONTENT }}
         run: |
