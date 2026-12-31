@@ -1,4 +1,4 @@
-name: Deploy Compaulo to GitHub Pages and Firebase
+name: Deploy Compaulo
 
 on:
   push:
