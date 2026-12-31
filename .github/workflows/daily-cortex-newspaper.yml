@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: write
-  models: read
 
 concurrency:
   group: daily-cortex-newspaper
@@ -14,92 +13,134 @@ concurrency:
 jobs:
   update-newspaper:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Update TLDR newspaper
-        env:
-          GITHUB_MODELS_TOKEN: ${{ github.token }}
-        run: python3 cortex/scripts/newsletter-add-tldr.py
-
-      - name: Fetch YouTube science picks
-        env:
-          CODEX_YOUTUBE_DATA_API: ${{ secrets.CODEX_YOUTUBE_DATA_API }}
-          CODEX_YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.CODEX_YOUTUBE_OAUTH_CLIENT_ID }}
-          CODEX_YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.CODEX_YOUTUBE_OAUTH_CLIENT_SECRET }}
-          CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.CODEX_YOUTUBE_OAUTH_REFRESH_TOKEN }}
-        run: python3 cortex/scripts/newsletter-add-youtube.py
-
-      - name: Concepts - Test Cortex Repo Access
-        env:
-          TOKEN: ${{ secrets.CORTEX_NEWSLETTER_CONTENT }}
-        run: |
-          curl -sS -w "\nHTTP Status: %{http_code}\n" \
-            -H "Authorization: Bearer $TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/Madison-Davis/MajorProject-Cortex
-
-      - name: Concepts - Fetch .json from Cortex Repo
+      - name: Fetch Cortex Content
         env:
           GITHUB_TOKEN_CORTEX: ${{ secrets.CORTEX_NEWSLETTER_CONTENT }}
         run: |
-          mkdir -p cortex/cortex-content
+          set -euo pipefail
 
-          curl --fail --silent --show-error --location \
-            -H "Authorization: Bearer $GITHUB_TOKEN_CORTEX" \
-            -H "Accept: application/vnd.github.raw" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/Madison-Davis/MajorProject-Cortex/contents/concepts/concepts.json?ref=main" \
-            -o cortex/cortex-content/concepts.json
+          mkdir -p cortex/newsletter/content
 
-          echo "Downloaded concepts:"
-          python3 -c "
+          BASE_URL="https://api.github.com/repos/Madison-Davis/MajorProject-Cortex/contents/content"
+
+          fetch_file() {
+            SOURCE="$1"
+            DESTINATION="$2"
+
+            echo "Fetching ${SOURCE}..."
+
+            curl --fail --silent --show-error --location \
+              -H "Authorization: Bearer $GITHUB_TOKEN_CORTEX" \
+              -H "Accept: application/vnd.github.raw" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "${BASE_URL}/${SOURCE}?ref=main" \
+              -o "cortex/newsletter/content/${DESTINATION}"
+
+            echo "Downloaded ${DESTINATION}"
+          }
+
+          # Cortex source filename -> Compaulo filename
+          fetch_file "tldr.json" "tldr.json"
+          fetch_file "youtube-picks.json" "youtube-picks.json"
+          fetch_file "concepts.json" "concepts.json"
+          fetch_file "arxiv.json" "arxiv.json"
+
+      - name: Validate Cortex Content
+        run: |
+          python3 - <<'PY'
           import json
-          with open('cortex/cortex-content/concepts.json') as f:
-              data = json.load(f)
-          concepts = data.get('concepts', [])
-          print(f'Successfully loaded {len(concepts)} concepts.')
-          for item in concepts:
-              print('-', item['title'])
-          "
+          from pathlib import Path
 
-      - name: Check for newspaper changes
+          folder = Path("cortex/newsletter/content")
+
+          files = {
+              "tldr.json": ("topNews", "stories"),
+              "youtube-picks.json": ("youtube_picks",),
+              "concepts.json": ("concepts",),
+              "arxiv.json": ("papers",),
+          }
+
+          for filename, possible_keys in files.items():
+              path = folder / filename
+
+              assert path.exists(), f"Missing file: {path}"
+
+              with path.open(encoding="utf-8") as f:
+                  data = json.load(f)
+
+              assert isinstance(data, dict), f"{filename} must contain a JSON object"
+
+              key = next(
+                  (key for key in possible_keys if isinstance(data.get(key), list)),
+                  None
+              )
+
+              assert key is not None, (
+                  f"{filename} is missing an expected array: {possible_keys}"
+              )
+
+              print(f"{filename}: {len(data[key])} items")
+
+          print("All four Cortex content files downloaded and validated.")
+          PY
+
+      - name: Check For Newspaper Changes
         id: update-status
         run: |
-          git add cortex/cortex-content/concepts.json cortex/cortex-content/tldr-ai.json cortex/cortex-content/youtube-picks.json cortex/cortex-content/youtube-seen.json
+          git add \
+            cortex/newsletter/content/tldr.json \
+            cortex/newsletter/content/youtube-picks.json \
+            cortex/newsletter/content/concepts.json \
+            cortex/newsletter/content/arxiv.json
+
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Newspaper is unchanged."
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "New newspaper content detected."
           fi
 
-      - name: Send Gmail newsletter button
+      - name: Send Gmail Newsletter If Changes
         if: steps.update-status.outputs.changed == 'true'
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.CORTEX_NEWSLETTER_SMTP }}
-        run: python3 cortex/scripts/newsletter-send-daily.py
+        run: python3 cortex/newsletter/newsletter-send-daily.py
 
-      - name: Commit newspaper update
+      - name: Commit Newspaper Update
         if: steps.update-status.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cortex/cortex-content/concepts.json cortex/cortex-content/tldr-ai.json cortex/cortex-content/youtube-picks.json cortex/cortex-content/youtube-seen.json
+
+          git add \
+            cortex/newsletter/content/tldr.json \
+            cortex/newsletter/content/youtube-picks.json \
+            cortex/newsletter/content/concepts.json \
+            cortex/newsletter/content/arxiv.json
+
           if git diff --cached --quiet; then
             echo "Newspaper is unchanged."
             exit 0
           fi
+
           git commit -m "Update daily Cortex newspaper"
           git push
 
-      - name: Trigger site deployment
+      - name: Trigger Site Deployment
         if: steps.update-status.outputs.changed == 'true'
+        env:
+          DEPLOY_TOKEN: ${{ secrets.CORTEX_NEWSLETTER_CRON }}
         run: |
-          curl -sf -X POST \
-            -H "Authorization: Bearer ${{ secrets.CORTEX_NEWSLETTER_CRON }}" \
+          curl --fail --silent --show-error -X POST \
+            -H "Authorization: Bearer $DEPLOY_TOKEN" \
             -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
             https://api.github.com/repos/Madison-Davis/MajorProject-Compaulo/actions/workflows/static.yml/dispatches \
             -d '{"ref":"main"}'

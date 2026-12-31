@@ -713,7 +713,7 @@
         renderConcepts();
       });
 
-      fetch("../cortex-content/tldr-ai.json", { cache: "no-store" })
+      fetch("../newsletter/content/tldr.json", { cache: "no-store" })
         .then(function (response) {
           if (!response.ok) throw new Error("Newsletter unavailable");
           return response.json();
@@ -733,7 +733,7 @@
 
       // NEW: Science Videos (youtube-picks.json) — fetched independently so a
       // missing/failed file here doesn't affect the TLDR sections above.
-      fetch("../cortex-content/youtube-picks.json", { cache: "no-store" })
+      fetch("../newsletter/content/youtube-picks.json", { cache: "no-store" })
         .then(function (response) {
           if (!response.ok) throw new Error("Science videos unavailable");
           return response.json();
@@ -757,7 +757,7 @@
           youtubeRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No science videos are available yet.</td></tr>';
         });
 
-      fetch("../cortex-content/concepts.json", { cache: "no-store" })
+      fetch("../newsletter/content/concepts.json", { cache: "no-store" })
         .then(function (response) {
           if (!response.ok) throw new Error("Concepts unavailable");
           return response.json();
