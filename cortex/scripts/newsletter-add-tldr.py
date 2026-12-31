@@ -177,87 +177,17 @@ def main():
             personalized = personalize_with_github_models(top_stories)
         except Exception as error:
             print(f"GitHub Models unavailable; using the curated newspaper fallback: {error}", file=sys.stderr)
-        learn_topics = [
-            {
-                "title": "MRDIMM",
-                "description": "Explore next-generation DIMM signaling and buffering to understand how server memory bandwidth is expanding beyond DDR5.",
-                "url": "https://www.google.com/search?q=MRDIMM+memory+architecture",
-                "sourceName": "JEDEC",
-                "sourceUrl": "https://www.jedec.org/",
-            },
-            {
-                "title": "Compute Express Link (CXL)",
-                "description": "Learn how CXL unifies CPU, accelerator, memory, and storage resources through a coherent interconnect.",
-                "url": "https://www.computeexpresslink.org/",
-                "sourceName": "CXL Consortium",
-                "sourceUrl": "https://www.computeexpresslink.org/",
-            },
-            {
-                "title": "HBM and 2.5D/3D Packaging",
-                "description": "Study stacked memory, silicon interposers, and TSV-based packaging—the physical systems behind high-bandwidth AI accelerators.",
-                "url": "https://www.google.com/search?q=HBM+2.5D+3D+packaging+TSV",
-                "sourceName": "IEEE",
-                "sourceUrl": "https://ieee.org/",
-            },
-            {
-                "title": "Silicon Photonics",
-                "description": "Learn how optical modulators and photonic links can move data between chips with lower latency and better scale.",
-                "url": "https://www.google.com/search?q=silicon+photonics+chip+interconnect",
-                "sourceName": "IEEE",
-                "sourceUrl": "https://ieee.org/",
-            },
-            {
-                "title": "Inference Disaggregation",
-                "description": "Compare separate prefill and decode infrastructure, KV-cache transfer, routing, and memory-bound decode accelerators.",
-                "url": "https://www.google.com/search?q=inference+disaggregation+prefill+decode",
-                "sourceName": "Google Research",
-                "sourceUrl": "https://research.google/",
-            },
-            {
-                "title": "KV Cache and Speculative Decoding",
-                "description": "Deepen your inference optimization knowledge through cache reuse, draft models, verification, and serving tradeoffs.",
-                "url": "https://www.google.com/search?q=KV+cache+speculative+decoding",
-                "sourceName": "NVIDIA",
-                "sourceUrl": "https://developer.nvidia.com/blog/",
-            },
-            {
-                "title": "Chiplets and Advanced Packaging",
-                "description": "Study die partitioning, interposers, redistribution layers, and thermal constraints in multi-die systems.",
-                "url": "https://www.google.com/search?q=chiplet+advanced+packaging+interposer",
-                "sourceName": "SemiEngineering",
-                "sourceUrl": "https://semiengineering.com/",
-            },
-            {
-                "title": "GQA and Sparse Attention",
-                "description": "Explore memory-efficient attention, shared KV heads, sparse key selection, and the serving implications for long contexts.",
-                "url": "https://www.google.com/search?q=grouped+query+attention+sparse+attention",
-                "sourceName": "AI But Simple",
-                "sourceUrl": "https://www.aibutsimple.com/archive",
-            },
-            {"title": "UCIe", "description": "Learn the die-to-die interconnect standard used to connect chiplets across advanced packages.", "url": "https://www.uciexpress.org/", "sourceName": "UCIe Consortium", "sourceUrl": "https://www.uciexpress.org/"},
-            {"title": "MRDIMM Signal Processing", "description": "Study buffering and doubled transfer techniques that expand memory bandwidth in dense server platforms.", "url": "https://www.jedec.org/standards-documents", "sourceName": "JEDEC", "sourceUrl": "https://www.jedec.org/"},
-            {"title": "CXL Memory Tiering", "description": "Understand software paging and memory pooling across CXL-attached near-memory and far-memory tiers.", "url": "https://www.computeexpresslink.org/", "sourceName": "CXL Consortium", "sourceUrl": "https://www.computeexpresslink.org/"},
-            {"title": "Optical I/O", "description": "Study optical chip-to-chip links and the tradeoffs against copper SerDes at rack-scale bandwidths.", "url": "https://www.google.com/search?q=optical+I%2FO+chip+interconnect", "sourceName": "IEEE", "sourceUrl": "https://ieee.org/"},
-            {"title": "HBM4", "description": "Learn wide-interface HBM evolution, capacity scaling, and bandwidth implications for AI accelerators.", "url": "https://www.jedec.org/standards-documents", "sourceName": "JEDEC", "sourceUrl": "https://www.jedec.org/"},
-            {"title": "Rack-Scale AI Systems", "description": "Explore disaggregated racks that pool GPUs, CPUs, memory, storage, and optical networking.", "url": "https://www.google.com/search?q=rack+scale+AI+systems", "sourceName": "NVIDIA", "sourceUrl": "https://developer.nvidia.com/blog/"},
-            {"title": "KV-Cache Transfer", "description": "Learn protocols and network paths for moving inference state between prefill and decode nodes.", "url": "https://www.google.com/search?q=KV+cache+transfer+prefill+decode", "sourceName": "Google Research", "sourceUrl": "https://research.google/"},
-            {"title": "MX and FP4 Formats", "description": "Compare microscaling and low-precision formats for inference and training efficiency.", "url": "https://www.opencompute.org/documents", "sourceName": "Open Compute Project", "sourceUrl": "https://www.opencompute.org/"},
-            {"title": "Continuous Batching", "description": "Study dynamic request scheduling that improves LLM serving utilization without fixed batch boundaries.", "url": "https://www.google.com/search?q=LLM+continuous+batching", "sourceName": "Ars Technica", "sourceUrl": "https://feeds.arstechnica.com/arstechnica/technology-lab"},
-            {"title": "Model Quantization", "description": "Review post-training quantization and quantization-aware training for lower-memory inference.", "url": "https://www.google.com/search?q=model+quantization+int4+gptq", "sourceName": "AI But Simple", "sourceUrl": "https://www.aibutsimple.com/archive"},
-            {"title": "RDMA for AI Fabrics", "description": "Learn remote direct memory access for low-latency GPU collective communication.", "url": "https://www.google.com/search?q=RDMA+AI+fabric", "sourceName": "IEEE Spectrum", "sourceUrl": "https://spectrum.ieee.org/"},
-            {"title": "Model Parallelism", "description": "Study tensor, pipeline, and expert parallelism for serving models across many accelerators.", "url": "https://www.google.com/search?q=tensor+pipeline+expert+model+parallelism", "sourceName": "NVIDIA", "sourceUrl": "https://developer.nvidia.com/blog/"},
-        ]
         payload = {
             "issueDate": delivery_date.isoformat(),
             "dateLabel": delivery_date.strftime("%A, %B %-d, %Y"),
             "sourceIssueDate": issue_date,
             "url": ai_issue_url,
             "hardwareUrl": hardware_issue_url,
-            "topNews": personalized["topNews"] if personalized else top_stories,
+            "topNews": personalized["topNews"] if personalized else [],
             "topNewsBackup": personalized.get("topNewsBackup", []) if personalized else [],
-            "technologyToLearn": personalized["technologyToLearn"] if personalized else learn_topics,
-            "technologyToLearnBackup": personalized.get("technologyToLearnBackup", []) if personalized else learn_topics[20:],
-            "stories": personalized["topNews"] if personalized else top_stories,
+            "technologyToLearn": personalized["technologyToLearn"] if personalized else [],
+            "technologyToLearnBackup": personalized.get("technologyToLearnBackup", []) if personalized else [],
+            "stories": personalized["topNews"] if personalized else [],
         }
         OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
