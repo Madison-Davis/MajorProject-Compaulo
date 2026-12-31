@@ -82,7 +82,7 @@
     }
     .newsletter-source-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 0.65rem;
       margin: 0 0 1.25rem;
     }
@@ -280,6 +280,7 @@
         <div class="newsletter-source-tabs" aria-label="Newsletter sources">
           <button type="button" class="newsletter-source-tab active" data-panel="articles-panel">Articles</button>
           <button type="button" class="newsletter-source-tab" data-panel="videos-panel">Videos</button>
+          <button type="button" class="newsletter-source-tab" data-panel="research-panel">Research</button>
           <button type="button" class="newsletter-source-tab" data-panel="concepts-panel">Concepts</button>
         </div>
 
@@ -327,7 +328,28 @@
           <div id="youtube-discoveries" class="newsletter-discoveries"></div>
         </div>
 
-          <div id="concepts-panel" class="daily-newspaper-section newsletter-source-panel" hidden>
+        <div id="research-panel" class="daily-newspaper-section newsletter-source-panel" hidden>
+          <div class="daily-newspaper-table-wrap">
+            <table class="daily-newspaper-table newsletter-research-table">
+              <thead>
+                <tr>
+                  <th scope="col">Title</th>
+                  <th scope="col">Authors</th>
+                  <th scope="col">Published</th>
+                  <th scope="col">Summary</th>
+                  <th scope="col">Select</th>
+                </tr>
+              </thead>
+              <tbody id="research-rows">
+                <tr>
+                  <td colspan="5" class="daily-newspaper-loading">Loading research papers...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="concepts-panel" class="daily-newspaper-section newsletter-source-panel" hidden>
             <div class="daily-newspaper-table-wrap">
               <table class="daily-newspaper-table newsletter-concepts-table">
                 <thead>
@@ -365,6 +387,9 @@
       var articleRows = document.getElementById("tldr-article-rows");
       var youtubeRows = document.getElementById("youtube-rows");
       var conceptsRows = document.getElementById("concepts-rows");
+      var researchRows = document.getElementById("research-rows");
+      var researchSelectedUrls = new Set();
+      var researchSelectedTitles = new Map();
       var refreshButton = document.getElementById("newsletter-refresh-button");
       var youtubeDiscoveriesEl = document.getElementById("youtube-discoveries");
       var countLabel = document.getElementById("newsletter-selection-count");
@@ -525,15 +550,24 @@
 
       function updateSelection() {
         var activeTab = document.querySelector(".newsletter-source-tab.active");
-        var conceptMode = activeTab &&
-          activeTab.dataset.panel === "concepts-panel";
+
+        var activePanel = activeTab ? activeTab.dataset.panel : "";
+        var conceptMode = activePanel === "concepts-panel";
+        var researchMode = activePanel === "research-panel";
+
         var count = conceptMode
           ? conceptSelectedUrls.size
-          : selectedUrls.size;
+          : researchMode
+            ? researchSelectedUrls.size
+            : selectedUrls.size;
+
         countLabel.textContent = count +
           (conceptMode
             ? (count === 1 ? " concept selected" : " concepts selected")
-            : (count === 1 ? " article selected" : " articles selected"));
+            : researchMode
+              ? (count === 1 ? " paper selected" : " papers selected")
+              : (count === 1 ? " article selected" : " articles selected"));
+
         learnButton.disabled = count === 0;
         obsidianButton.disabled = count === 0;
       }
@@ -566,6 +600,85 @@
         return balanced;
       }
 
+      function renderResearchRows(papers) {
+        researchRows.replaceChildren();
+
+        if (!papers.length) {
+          researchRows.innerHTML =
+            '<tr><td colspan="5" class="daily-newspaper-loading">No research papers available.</td></tr>';
+          return;
+        }
+
+        papers.forEach(function (paper) {
+          var url = paper.url || paper.id;
+          var tr = document.createElement("tr");
+
+          var titleCell = document.createElement("td");
+          var titleLink = document.createElement("a");
+
+          titleLink.href = url || "#";
+          titleLink.target = "_blank";
+          titleLink.rel = "noopener noreferrer";
+          titleLink.textContent = paper.title || "Untitled paper";
+          titleCell.appendChild(titleLink);
+
+          var authorsCell = document.createElement("td");
+          authorsCell.textContent = Array.isArray(paper.authors)
+            ? paper.authors.join(", ")
+            : (paper.authors || "—");
+
+          var publishedCell = document.createElement("td");
+          publishedCell.textContent = paper.published
+            ? new Date(paper.published).toLocaleDateString()
+            : "—";
+
+          var summaryCell = document.createElement("td");
+          summaryCell.textContent = paper.why_relevant || paper.summary || "";
+
+          var selectCell = document.createElement("td");
+          var checkbox = document.createElement("input");
+
+          checkbox.type = "checkbox";
+          checkbox.className = "daily-newspaper-check";
+          checkbox.disabled = !url;
+          checkbox.checked = url ? researchSelectedUrls.has(url) : false;
+          checkbox.setAttribute(
+            "aria-label",
+            "Select " + (paper.title || "research paper")
+          );
+
+          checkbox.addEventListener("change", function () {
+            if (!url) return;
+
+            if (checkbox.checked) {
+              researchSelectedUrls.add(url);
+              researchSelectedTitles.set(url, paper.title || "Untitled paper");
+              selectedUrls.add(url);
+              selectedTitles.set(url, paper.title || "Untitled paper");
+            } else {
+              researchSelectedUrls.delete(url);
+              researchSelectedTitles.delete(url);
+              selectedUrls.delete(url);
+              selectedTitles.delete(url);
+            }
+
+            updateSelection();
+          });
+
+          selectCell.appendChild(checkbox);
+
+          tr.appendChild(titleCell);
+          tr.appendChild(authorsCell);
+          tr.appendChild(publishedCell);
+          tr.appendChild(summaryCell);
+          tr.appendChild(selectCell);
+
+          researchRows.appendChild(tr);
+        });
+
+        updateSelection();
+      }
+
       function renderConcepts() {
         conceptsRows.replaceChildren();
 
@@ -573,7 +686,7 @@
 
         categories.forEach(function (category) {
           var items = conceptPool.filter(function (item) {
-            return item.category === category;
+            return item.genre === category;
           });
 
           if (!items.length) return;
@@ -647,21 +760,20 @@
           var selectedConcepts = conceptPool.filter(function (item) {
             return conceptSelectedUrls.has(item.title || "Untitled");
           });
-
           if (!selectedConcepts.length) return;
-
           prompt = "Explain these concepts simply, in bullet point form:\n\n" +
             selectedConcepts.map(function (item) {
               return item.title + "\n" + (item.description || "");
             }).join("\n\n");
-
+        } else if (activeTab && activeTab.dataset.panel === "research-panel") {
+          if (!researchSelectedUrls.size) return;
+          prompt = "Explain and summarize these research papers simply, in bullet point form. Include the main contribution and why each paper matters:\n\n" +
+          Array.from(researchSelectedUrls).join("\n");
         } else {
           if (!selectedUrls.size) return;
-
           prompt = "Summarize these links simply, in bullet point form:\n" +
             Array.from(selectedUrls).join("\n");
         }
-
         window.location.href =
           "https://chatgpt.com/?prompt=" + encodeURIComponent(prompt);
       });
@@ -669,15 +781,23 @@
       obsidianButton.addEventListener("click", async function () {
         var activePanel = document.querySelector(".newsletter-source-tab.active").dataset.panel;
         var conceptMode = activePanel === "concepts-panel";
+        var researchMode = activePanel === "research-panel";
         var selectedConceptItems = conceptPool.filter(function (item) {
           return conceptSelectedUrls.has(item.title || "Untitled");
         });
         if (conceptMode && !selectedConceptItems.length) return;
-        if (!conceptMode && !selectedUrls.size) return;
+        if (researchMode && !researchSelectedUrls.size) return;
+        if (!conceptMode && !researchMode && !selectedUrls.size) return;
         var markdown;
         if (conceptMode) {
           markdown = selectedConceptItems.map(function (item) {
-            return "- " + (item.title || "Untitled");
+            return "## " + (item.title || "Untitled") +
+              "\n\n**Genre:** " + (item.genre || "—") +
+              "\n\n" + (item.description || "");
+          }).join("\n\n");
+        } else if (researchMode) {
+          markdown = Array.from(researchSelectedUrls).map(function (url) {
+            return "- [" + researchSelectedTitles.get(url) + "](" + url + ")";
           }).join("\n");
         } else {
           markdown = Array.from(selectedUrls).map(function (url) {
@@ -770,6 +890,19 @@
         })
         .catch(function () {
           conceptsRows.innerHTML = '<tr><td colspan="4" class="daily-newspaper-loading">No concepts are available yet.</td></tr>';
+        });
+
+      fetch("../newsletter/content/arxiv.json", { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Research unavailable");
+          return response.json();
+        })
+        .then(function (data) {
+          renderResearchRows(data.papers || []);
+        })
+        .catch(function () {
+          researchRows.innerHTML =
+            '<tr><td colspan="5" class="daily-newspaper-loading">No research papers are available yet.</td></tr>';
         });
     }());
   </script>
