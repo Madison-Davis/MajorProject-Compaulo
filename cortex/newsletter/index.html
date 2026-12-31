@@ -494,8 +494,16 @@
       }
 
       function updateSelection() {
-        var count = selectedUrls.size;
-        countLabel.textContent = count + (count === 1 ? " article selected" : " articles selected");
+        var activeTab = document.querySelector(".newsletter-source-tab.active");
+        var conceptMode = activeTab &&
+          activeTab.dataset.panel === "concepts-panel";
+        var count = conceptMode
+          ? conceptSelectedUrls.size
+          : selectedUrls.size;
+        countLabel.textContent = count +
+          (conceptMode
+            ? (count === 1 ? " concept selected" : " concepts selected")
+            : (count === 1 ? " article selected" : " articles selected"));
         learnButton.disabled = count === 0;
         obsidianButton.disabled = count === 0;
       }
@@ -528,63 +536,121 @@
         return balanced;
       }
 
-      function renderConcepts(newConceptsOnly) {
-        var savedItems = conceptPool.filter(function (item) {
-          var url = item.url || item.sourceUrl;
-          return url && conceptSelectedUrls.has(url);
-        });
-        var excluded = new Set(conceptSelectedUrls);
-        if (newConceptsOnly) {
-          conceptShownUrls.forEach(function (url) { excluded.add(url); });
-        }
-        var candidates = getConceptCandidates(excluded);
-        var newCount = Math.max(0, 10 - savedItems.length);
-        var freshItems = getBalancedConceptCandidates(candidates, newCount);
-        var shownItems = savedItems.concat(freshItems);
-        conceptShownUrls = new Set(shownItems.map(function (item) {
-          return item.url || item.sourceUrl;
-        }));
+      function renderConcepts() {
         conceptsRows.replaceChildren();
-        var category = "";
-        shownItems.forEach(function (item) {
-          var nextCategory = item.category || "Other";
-          if (nextCategory !== category) {
-            category = nextCategory;
-            var categoryRow = document.createElement("tr");
-            categoryRow.className = "newsletter-concept-category";
-            var categoryCell = document.createElement("td");
-            categoryCell.colSpan = 4;
-            categoryCell.textContent = category;
-            categoryRow.appendChild(categoryCell);
-            conceptsRows.appendChild(categoryRow);
-          }
-          var tempBody = document.createElement("tbody");
-          renderRows(tempBody, [item], "concept");
-          while (tempBody.firstChild) conceptsRows.appendChild(tempBody.firstChild);
+
+        var categories = ["Adjacent", "New Horizon"];
+
+        categories.forEach(function (category) {
+          var items = conceptPool.filter(function (item) {
+            return item.category === category;
+          });
+
+          if (!items.length) return;
+
+          // Category heading
+          var categoryRow = document.createElement("tr");
+          categoryRow.className = "newsletter-concept-category";
+
+          var categoryCell = document.createElement("td");
+          categoryCell.colSpan = 4;
+          categoryCell.textContent = category;
+
+          categoryRow.appendChild(categoryCell);
+          conceptsRows.appendChild(categoryRow);
+
+          // Concepts within this category
+          items.forEach(function (item) {
+            var tr = document.createElement("tr");
+
+            var titleCell = document.createElement("td");
+            titleCell.textContent = item.title || "Untitled";
+
+            var genreCell = document.createElement("td");
+            genreCell.textContent = item.genre || "—";
+
+            var descriptionCell = document.createElement("td");
+            descriptionCell.textContent = item.description || "";
+
+            var selectCell = document.createElement("td");
+            var checkbox = document.createElement("input");
+
+            var key = item.title || "Untitled";
+
+            checkbox.type = "checkbox";
+            checkbox.className = "daily-newspaper-check";
+            checkbox.checked = conceptSelectedUrls.has(key);
+            checkbox.setAttribute("aria-label", "Select " + key);
+
+            checkbox.addEventListener("change", function () {
+              if (checkbox.checked) {
+                conceptSelectedUrls.add(key);
+              } else {
+                conceptSelectedUrls.delete(key);
+              }
+
+              updateSelection();
+            });
+
+            selectCell.appendChild(checkbox);
+
+            tr.appendChild(titleCell);
+            tr.appendChild(genreCell);
+            tr.appendChild(descriptionCell);
+            tr.appendChild(selectCell);
+
+            conceptsRows.appendChild(tr);
+          });
         });
+
+        updateSelection();
       }
 
       learnButton.addEventListener("click", function () {
-        if (!selectedUrls.size) return;
-        var prompt = "Summarize these links simply, in bullet point form:\n" +
-          Array.from(selectedUrls).join("\n");
-        window.location.href = "https://chatgpt.com/?prompt=" + encodeURIComponent(prompt);
+        var activeTab = document.querySelector(".newsletter-source-tab.active");
+        var conceptMode = activeTab &&
+          activeTab.dataset.panel === "concepts-panel";
+
+        var prompt;
+
+        if (conceptMode) {
+          var selectedConcepts = conceptPool.filter(function (item) {
+            return conceptSelectedUrls.has(item.title || "Untitled");
+          });
+
+          if (!selectedConcepts.length) return;
+
+          prompt = "Explain these concepts simply, in bullet point form:\n\n" +
+            selectedConcepts.map(function (item) {
+              return item.title + "\n" + (item.description || "");
+            }).join("\n\n");
+
+        } else {
+          if (!selectedUrls.size) return;
+
+          prompt = "Summarize these links simply, in bullet point form:\n" +
+            Array.from(selectedUrls).join("\n");
+        }
+
+        window.location.href =
+          "https://chatgpt.com/?prompt=" + encodeURIComponent(prompt);
       });
 
       obsidianButton.addEventListener("click", async function () {
         var activePanel = document.querySelector(".newsletter-source-tab.active").dataset.panel;
         var conceptMode = activePanel === "concepts-panel";
         var selectedConceptItems = conceptPool.filter(function (item) {
-          var url = item.url || item.sourceUrl;
-          return url && conceptSelectedUrls.has(url);
+          return conceptSelectedUrls.has(item.title || "Untitled");
         });
         if (conceptMode && !selectedConceptItems.length) return;
         if (!conceptMode && !selectedUrls.size) return;
         var markdown;
         if (conceptMode) {
           markdown = selectedConceptItems.map(function (item) {
-            return "- " + (item.title || "Untitled");
-          }).join("\n");
+            return "## " + (item.title || "Untitled") +
+              "\n\n**Genre:** " + (item.genre || "—") +
+              "\n\n" + (item.description || "");
+          }).join("\n\n");
         } else {
           markdown = Array.from(selectedUrls).map(function (url) {
             return "- [" + selectedTitles.get(url) + "](" + url + ")";
@@ -608,14 +674,15 @@
             panel.hidden = panel.id !== tab.dataset.panel;
           });
           refreshButton.hidden = tab.dataset.panel !== "concepts-panel";
-          if (tab.dataset.panel === "concepts-panel" && !conceptShownUrls.size) {
-            renderConcepts(false);
+          if (tab.dataset.panel === "concepts-panel") {
+            renderConcepts();
           }
+          updateSelection();
         });
       });
 
       refreshButton.addEventListener("click", function () {
-        renderConcepts(true);
+        renderConcepts();
       });
 
       fetch("../cortex-content/tldr-ai.json", { cache: "no-store" })
@@ -678,8 +745,8 @@
         })
         .then(function (data) {
           conceptPool = data.concepts || [];
-          if (!document.getElementById("concepts-panel").hidden && !conceptShownUrls.size) {
-            renderConcepts(false);
+          if (!document.getElementById("concepts-panel").hidden) {
+            renderConcepts();
           }
         })
         .catch(function () {
