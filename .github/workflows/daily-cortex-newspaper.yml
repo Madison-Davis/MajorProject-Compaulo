@@ -1,4 +1,4 @@
-name: Update Cortex daily newspaper
+name: Update Cortex Newsletter
 
 on:
   workflow_dispatch:
@@ -142,5 +142,5 @@ jobs:
             -H "Authorization: Bearer $DEPLOY_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            https://api.github.com/repos/Madison-Davis/MajorProject-Compaulo/actions/workflows/static.yml/dispatches \
+            https://api.github.com/repos/Madison-Davis/MajorProject-Compaulo/actions/workflows/deploy-to-github-and-firebase.yml/dispatches \
             -d '{"ref":"main"}'
