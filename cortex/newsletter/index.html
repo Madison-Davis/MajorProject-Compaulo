@@ -647,10 +647,8 @@
         var markdown;
         if (conceptMode) {
           markdown = selectedConceptItems.map(function (item) {
-            return "## " + (item.title || "Untitled") +
-              "\n\n**Genre:** " + (item.genre || "—") +
-              "\n\n" + (item.description || "");
-          }).join("\n\n");
+            return "- " + (item.title || "Untitled");
+          }).join("\n");
         } else {
           markdown = Array.from(selectedUrls).map(function (url) {
             return "- [" + selectedTitles.get(url) + "](" + url + ")";
