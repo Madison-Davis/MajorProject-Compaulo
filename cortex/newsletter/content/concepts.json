@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-31T15:23:50.147220+00:00",
+  "concepts": [
+    {
+      "title": "Weight-Space Neural Network Representation",
+      "genre": "Adjacent",
+      "description": "Examine how internal model weights and implicit neural representations can be processed directly by secondary encoders to predict spatial geometry without running full inference."
+    },
+    {
+      "title": "Looped Model Parameter Reuse",
+      "genre": "Adjacent",
+      "description": "Explore architectures that achieve computational depth through recursive weight sharing across uniform blocks rather than stacking distinct layers."
+    },
+    {
+      "title": "In-Context Population Functional Inversion",
+      "genre": "Adjacent",
+      "description": "Study how models can map continuous neural firing data to behavioral outputs across novel subjects instantly using in-context calibration rather than weight optimization."
+    },
+    {
+      "title": "Query-Dependent Attention Decay",
+      "genre": "Adjacent",
+      "description": "Investigate mechanisms that allow attention heads to adaptively modify their position encoding recency bias on a per-query basis during long-context retrieval."
+    },
+    {
+      "title": "Deployment-Time Rubric Generation",
+      "genre": "Adjacent",
+      "description": "Learn how agents can autonomously synthesize natural-language evaluation criteria during interaction to supervise reinforcement learning in open-ended environments."
+    },
+    {
+      "title": "Neuromorphic Spike-Based LLM Execution",
+      "genre": "New Horizon",
+      "description": "Explore how matrix multiplication can be entirely eliminated from transformer-style language models to run efficiently on ultra-low-power event-driven hardware."
+    },
+    {
+      "title": "Post-Quantum Cryptographic Firmware Root of Trust",
+      "genre": "New Horizon",
+      "description": "Understand the integration of lattice-based NIST post-quantum algorithms into hardware controllers to secure system boot processes against quantum decryption attacks."
+    },
+    {
+      "title": "Monolithic Fleet-Scale Reinforcement Learning",
+      "genre": "New Horizon",
+      "description": "Investigate the infrastructure challenges of coordinating continuous closed-loop policy updates across hundreds of physical robots operating simultaneously."
+    },
+    {
+      "title": "Capacitorless 3D DRAM Packaging",
+      "genre": "New Horizon",
+      "description": "Examine manufacturing and architectural paradigms that vertically stack memory cells directly onto logic wafers to bypass traditional bandwidth bottlenecks."
+    },
+    {
+      "title": "Universal Cross-Species Motor Decoding",
+      "genre": "New Horizon",
+      "description": "Study the principles behind decoding movement intention across diverse biological subjects and species using shared latent subspaces and few-shot calibration."
+    }
+  ]
+}

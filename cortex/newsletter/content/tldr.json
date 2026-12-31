@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-12-31T15:23:50.147220+00:00",
+  "dateLabel": "Thursday, December 31, 2026",
+  "topNews": [
+    {
+      "id": "tldr-ai-3",
+      "title": "Anthropic is making security its top priority in the new year (1 minute read)",
+      "description": "Anthropic shifts its focus to make safety and security its primary objective in the new year, even if it impacts model development velocity.",
+      "url": "https://threadreaderapp.com/thread/2138418069097906601.html?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-31",
+      "summary": "Anthropic shifts its focus to make safety and security its primary objective in the new year, even if it impacts model development velocity."
+    },
+    {
+      "id": "tldr-ai-5",
+      "title": "What's Left for Robot Learning? (18 minute read)",
+      "description": "An analysis of robot learning progress highlights high success rates in repetitive physical tasks like napkin folding using real-world deployment data.",
+      "url": "https://itcanthink.substack.com/p/is-robot-learning-over?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-31",
+      "summary": "An analysis of robot learning progress highlights high success rates in repetitive physical tasks like napkin folding using real-world deployment data."
+    },
+    {
+      "id": "tldr-ai-6",
+      "title": "Heuristic Learning as LLM Evaluation (6 minute read)",
+      "description": "Heuristic learning is reframed as an LLM evaluation technique where models iteratively write, execute, and revise programs within fixed budgets.",
+      "url": "https://www.wangxisen.com/blogs/hl-for-llm-eval?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-31",
+      "summary": "Heuristic learning is reframed as an LLM evaluation technique where models iteratively write, execute, and revise programs within fixed budgets."
+    },
+    {
+      "id": "tldr-ai-8",
+      "title": "Ant's LLaDA Drafts Tokens in Parallel (6 minute read)",
+      "description": "Ant Group's LLaDA preview drafts multiple tokens in parallel and verifies them in a single pass without relying on a separate draft model.",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-31",
+      "summary": "Ant Group's LLaDA preview drafts multiple tokens in parallel and verifies them in a single pass without relying on a separate draft model."
+    },
+    {
+      "id": "tldr-ai-9",
+      "title": "Qwen-Audio-4-Live Listens While It Speaks (3 minute read)",
+      "description": "Alibaba's Qwen-Audio-4-Live introduces real-time interruption capabilities, allowing users to modify voice instructions mid-response.",
+      "url": "https://www.qwencloud.com/models/qwen-audio-4-live?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2026-12-31",
+      "summary": "Alibaba's Qwen-Audio-4-Live introduces real-time interruption capabilities, allowing users to modify voice instructions mid-response."
+    },
+    {
+      "id": "tldr-hardware-3",
+      "title": "Figure's \"Loop\" Runs Real-World RL Across 400 Humanoids Under One Roof (4 minute read)",
+      "description": "Figure deployed 400 humanoids in a facility running continuous real-world reinforcement learning for household and warehouse tasks.",
+      "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale?utm_source=tldrhardware",
+      "sourceName": "TLDR Hardware",
+      "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
+      "summary": "Figure deployed 400 humanoids in a facility running continuous real-world reinforcement learning for household and warehouse tasks."
+    },
+    {
+      "id": "tldr-hardware-4",
+      "title": "AMD EPYC 9006 SP8 server CPUs now in production (7 minute read)",
+      "description": "AMD's Zen 6 EPYC server processors enter production, promising massive core densities and memory bandwidth tailored for CPU-based agent sandboxes.",
+      "url": "https://www.amd.com/en/blogs/2026/amd-epyc--9006-sp8-server-cpus-now-in-production.html?utm_source=tldrhardware",
+      "sourceName": "TLDR Hardware",
+      "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
+      "summary": "AMD's Zen 6 EPYC server processors enter production, promising massive core densities and memory bandwidth tailored for CPU-based agent sandboxes."
+    },
+    {
+      "id": "tldr-hardware-8",
+      "title": "TSMC reportedly explores 3D memory foundry role through capacitorless designs and vertical stacking (3 minute read)",
+      "description": "TSMC explores 3D memory foundry roles with vertical stacking and capacitorless designs to push integration and bandwidth limits.",
+      "url": "https://www.trendforce.com/news/2026/12/21/news-tsmc-reportedly-explores-3d-memory-foundry-role-through-capacitorless-designs-and-vertical-stacking/?utm_source=tldrhardware",
+      "sourceName": "TLDR Hardware",
+      "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
+      "summary": "TSMC explores 3D memory foundry roles with vertical stacking and capacitorless designs to push integration and bandwidth limits."
+    },
+    {
+      "id": "tldr-hardware-9",
+      "title": "Matmul-Free LLM Runs at 2.5 W on Intel's Loihi 2 Neuromorphic Chip (4 minute read)",
+      "description": "Researchers ran a matmul-free language model on Intel's Loihi 2 neuromorphic chip at extreme energy efficiency.",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-percent-and-uses-only-2-5-watts-to-produce-100-words-per-second-approach-ditches-matrix-multiplication-for-simpler-arithmetic-without-ai-gpus?utm_source=tldrhardware",
+      "sourceName": "TLDR Hardware",
+      "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
+      "summary": "Researchers ran a matmul-free language model on Intel's Loihi 2 neuromorphic chip at extreme energy efficiency."
+    },
+    {
+      "id": "tldr-hardware-11",
+      "title": "Amazon Plans 12 X-Energy SMRs at Vistra's Beaver Valley Nuclear Plant (3 minute read)",
+      "description": "Amazon partners to deploy 12 X-Energy small modular reactors at a nuclear plant to power future data center workloads.",
+      "url": "https://www.powermag.com/x-energy-smrs-touted-for-amazon-vistra-nuclear-project-in-pennsylvania/?utm_source=tldrhardware",
+      "sourceName": "TLDR Hardware",
+      "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
+      "summary": "Amazon partners to deploy 12 X-Energy small modular reactors at a nuclear plant to power future data center workloads."
+    },
+    {
+      "id": "tldr-hardware-12",
+      "title": "Phison Ships Post-Quantum Crypto in Mainstream PCIe 5.0 SSD Controllers (2 minute read)",
+      "description": "Phison integrates NIST post-quantum cryptographic algorithms into mainstream PCIe 5.0 SSD controllers for secure boot and firmware.",
+      "url": "https://www.tomshardware.com/pc-components/ssds/phison-adds-post-quantum-cryptography-to-its-mainstream-e28-and-e37t-pcie-5-0-ssd-controllers-now-in-mass-production-pcie-6-0-x3-enterprise-controller-gets-it-from-the-start?utm_source=tldrhardware",
+      "sourceName": "TLDR Hardware",
+      "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
+      "summary": "Phison integrates NIST post-quantum cryptographic algorithms into mainstream PCIe 5.0 SSD controllers for secure boot and firmware."
+    },
+    {
+      "id": "tldr-hardware-14",
+      "title": "AMD Runs 763B-Parameter DeepSeek V4.1 Flash on One Ryzen AI Max+ PRO 495 (2 minute read)",
+      "description": "AMD successfully executes a massive DeepSeek model locally on a single consumer AI processor using unified memory architecture.",
+      "url": "https://www.amd.com/en/blogs/2026/run-deepseek-v4-1-flash-ryzen-ai-max-pro-400-agentic-pcs.html?utm_source=tldrhardware",
+      "sourceName": "TLDR Hardware",
+      "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
+      "summary": "AMD successfully executes a massive DeepSeek model locally on a single consumer AI processor using unified memory architecture."
+    }
+  ]
+}
