@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
-          token: ${{ secrets.CODEX_TOKEN }}
+          token: ${{ secrets.CODEX }}
 
       - name: Update Codex Content
         run: |
