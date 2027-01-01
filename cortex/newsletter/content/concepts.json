@@ -1,55 +1,55 @@
 {
-  "generatedAt": "2026-12-31T15:23:50.147220+00:00",
+  "generatedAt": "2027-01-01T16:42:41.882767+00:00",
   "concepts": [
     {
-      "title": "Weight-Space Neural Network Representation",
+      "title": "Instrumental Variables in Econometric Causal Inference",
       "genre": "Adjacent",
-      "description": "Examine how internal model weights and implicit neural representations can be processed directly by secondary encoders to predict spatial geometry without running full inference."
+      "description": "Examine how to deploy instrument variables (IV) to eliminate endogeneity bias when unobserved confounders invalidate standard linear regression models."
     },
     {
-      "title": "Looped Model Parameter Reuse",
+      "title": "SARIMA Seasonal Lag Mechanics",
       "genre": "Adjacent",
-      "description": "Explore architectures that achieve computational depth through recursive weight sharing across uniform blocks rather than stacking distinct layers."
+      "description": "Deep dive into parameter selection for seasonal autoregressive integrated moving average models, focusing on how seasonal differencing handles cyclic temporal trends."
     },
     {
-      "title": "In-Context Population Functional Inversion",
+      "title": "Porter's Five Forces and Digital Platform Ecosystems",
       "genre": "Adjacent",
-      "description": "Study how models can map continuous neural firing data to behavioral outputs across novel subjects instantly using in-context calibration rather than weight optimization."
+      "description": "Analyze how modern multi-sided platform businesses rewrite traditional competitive rivalry, supplier power, and barrier-to-entry dynamics."
     },
     {
-      "title": "Query-Dependent Attention Decay",
+      "title": "Earned Value Management (EVM) Variance Analysis",
       "genre": "Adjacent",
-      "description": "Investigate mechanisms that allow attention heads to adaptively modify their position encoding recency bias on a per-query basis during long-context retrieval."
+      "description": "Study schedule variance (SV), cost variance (CV), and performance indexes to quantitatively forecast project completion timelines and budget overruns."
     },
     {
-      "title": "Deployment-Time Rubric Generation",
+      "title": "Ion-Exchange Chromatography Rare Earth Separation",
       "genre": "Adjacent",
-      "description": "Learn how agents can autonomously synthesize natural-language evaluation criteria during interaction to supervise reinforcement learning in open-ended environments."
+      "description": "Review the chemical kinetics of eluent flow rates and resin binding affinity during the chromatographic isolation of lanthanide series elements."
     },
     {
-      "title": "Neuromorphic Spike-Based LLM Execution",
+      "title": "TLA+ Formal Specification and Model Checking",
       "genre": "New Horizon",
-      "description": "Explore how matrix multiplication can be entirely eliminated from transformer-style language models to run efficiently on ultra-low-power event-driven hardware."
+      "description": "Explore temporal logic of actions (TLA+) to mathematically specify and verify concurrent, distributed software systems before writing implementation code."
     },
     {
-      "title": "Post-Quantum Cryptographic Firmware Root of Trust",
+      "title": "Altermagnetism and Non-Relativistic Spin Splitting",
       "genre": "New Horizon",
-      "description": "Understand the integration of lattice-based NIST post-quantum algorithms into hardware controllers to secure system boot processes against quantum decryption attacks."
+      "description": "Understand the emerging third class of magnetic materials that combine zero net magnetization with momentum-dependent alternating spin splitting."
     },
     {
-      "title": "Monolithic Fleet-Scale Reinforcement Learning",
+      "title": "Neuromorphic Spike-Timing-Dependent Plasticity (STDP)",
       "genre": "New Horizon",
-      "description": "Investigate the infrastructure challenges of coordinating continuous closed-loop policy updates across hundreds of physical robots operating simultaneously."
+      "description": "Investigate how brain-inspired spiking neural networks adapt synaptic weights locally based on the relative timing of pre- and post-synaptic action potentials."
     },
     {
-      "title": "Capacitorless 3D DRAM Packaging",
+      "title": "Zero-Knowledge Proofs in Cryptographic Protocols",
       "genre": "New Horizon",
-      "description": "Examine manufacturing and architectural paradigms that vertically stack memory cells directly onto logic wafers to bypass traditional bandwidth bottlenecks."
+      "description": "Learn how interactive and non-interactive zero-knowledge proofs allow one party to prove statement validity to another without revealing underlying data secrets."
     },
     {
-      "title": "Universal Cross-Species Motor Decoding",
+      "title": "Quantum Error Correction via Surface Codes",
       "genre": "New Horizon",
-      "description": "Study the principles behind decoding movement intention across diverse biological subjects and species using shared latent subspaces and few-shot calibration."
+      "description": "Examine topological quantum error-correcting codes that protect fragile logical qubits against phase-flip and bit-flip noise using 2D lattice stabilizers."
     }
   ]
 }
