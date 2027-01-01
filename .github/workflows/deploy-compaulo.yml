@@ -26,19 +26,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+
+      - name: Checkout Codex
         uses: actions/checkout@v4
         with:
           submodules: recursive
           token: ${{ secrets.CODEX_TOKEN }}
-      - name: Update Codex content
+
+      - name: Update Codex Content
         run: |
           git -C codex/codex-content fetch origin main
-          git -C codex/codex-content checkout origin/main
+          git -C codex/codex-content checkout --force origin/main
+
       - name: Install Codex renderer
         run: python3 -m pip install -r codex/scripts/requirements.txt
+
       - name: Build Codex
         run: bash codex/scripts/build-codex.sh
+
       - name: Stage public site
         id: stage
         run: |
@@ -55,14 +60,17 @@ jobs:
             --exclude='/codex/scripts/' \
             --exclude='*.zip' \
             ./ _site/
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
       - name: Upload artifact
         id: pages_artifact
         uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages-${{ github.run_attempt }}
           path: '_site'
+
       - name: Deploy to Firebase Hosting
         if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
         uses: FirebaseExtended/action-hosting-deploy@v0
@@ -70,6 +78,7 @@ jobs:
           firebaseServiceAccount: ${{ secrets.COMPAULO_FIREBASE_SERVICE_ACCOUNT }}
           projectId: compaulo
           channelId: live
+
       - name: Deploy to GitHub Pages
         id: deployment
         if: ${{ !cancelled() && steps.pages_artifact.outcome == 'success' }}
