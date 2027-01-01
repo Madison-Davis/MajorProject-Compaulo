@@ -1,122 +1,108 @@
 {
-  "generatedAt": "2026-12-31T15:23:50.147220+00:00",
+  "generatedAt": "2027-01-01T16:42:41.882767+00:00",
   "papers": [
     {
-      "id": "http://arxiv.org/abs/2612.49157v1",
-      "title": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
-      "summary": "Humanoid loco-manipulation systems have steadily improved in task success, yet on real robots their motion often remains jerky, pauses between action chunks, and deviates from the planned trajectory during locomotion. Humans, in contrast, show whole-body intelligence (WBI): spatially, they coordinate the whole body to accomplish a task, and temporally, they move smoothly and continuously. We present AnthroVLA, a humanoid loco-manipulation system aimed at human-like WBI. Since a task constrains the body only through hand-object contact and foot placement, its high-level policy, System 1 (S1), predicts only the poses of the wrists and ankles and is pretrained on about 50,000 hours of egocentric human video. Its whole-body tracker, System 0 (S0), is trained once on over 4,000 hours of human motion and generates human-like motion for the rest of the body. Because a walking robot predicts each action chunk in a body frame that keeps moving while the chunk is executed and continued, anchored real-time chunking (A-RTC) executes each chunk in the frame in which it was predicted and transitions to the next without pausing. We show that this requires localization to be consistent between training and deployment, not accurate, so that leg odometry suffices. On a Unitree G1, AnthroVLA completes four loco-manipulation tasks, learned from 200 robot and 1,000 human demonstrations each, with a mean success rate of 82.5% and chains all four in one episode. Its motion is smoother than human teleoperation of the same robot, and A-RTC transitions between chunks as smoothly as within them, whereas common execution schemes jump about ten times more in simulation.",
-      "url": "http://arxiv.org/abs/2612.49157v1",
-      "published": "2026-12-30T18:59:49Z",
+      "id": "http://arxiv.org/abs/2612.51189v1",
+      "title": "Microscopic Proof of Spin Transport and Crossover Exponents in the XXZ Chain at Infinite Temperature",
+      "summary": "We determine the spin transport exponents and the scaling of the crossover time directly from the microscopic dynamics of the spin-1/2 XXZ chain at infinite temperature. Exploiting magnetization conservation and integrability, we use auxiliary-spin transfer matrices to derive two-sided bounds on the second spatial moment of longitudinal spin correlations. At fixed anisotropy, these bounds establish ballistic transport in the easy-plane regime, superdiffusion at isotropy, and diffusion with at most logarithmic corrections in the easy-axis regime. Our uniform bounds show that the crossover time diverges with exponent 3/2 as the anisotropy approaches unity from either side.",
+      "url": "http://arxiv.org/abs/2612.51189v1",
+      "published": "2026-12-31T18:57:53Z",
       "authors": [
-        "Xuchuan Chen",
-        "Zekun Qi",
-        "Yintianrun Zhang",
-        "Ruixi Yu",
-        "Dairu Liu",
-        "Luyang Niu",
-        "Yuxuan Wan",
-        "Weiheng Liu"
+        "Kazuaki Takasan"
       ],
-      "why_relevant": "Introduces AnthroVLA, advancing humanoid loco-manipulation systems toward smooth, continuous human-like whole-body intelligence."
+      "why_relevant": "Directly analyzes microscopic spin transport and crossover exponents in the XXZ spin-1/2 chain at infinite temperature, connecting with quantum statistical mechanics notes."
     },
     {
-      "id": "http://arxiv.org/abs/2612.49156v1",
-      "title": "In-context calibration enables universal motor decoding across individuals, tasks and species",
-      "summary": "Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time. As a result, even large pretrained motor decoders require fine-tuning or new unit embeddings whenever a subject, task or session changes. Here we introduce PANEA, a motor decoder that generalizes to novel brains across species without fine-tuning. By combining in-context estimation with population functional inversion, PANEA adapts to new subjects without any weight updates. Given a few calibration trials pairing neural activity with movement, an in-context estimator infers a functional descriptor independently for each unit or channel. A temporal decoder then performs population functional inversion, combining incoming neural activity with the calibration context to predict continuous movement in a single forward pass. Pretrained solely on macaque motor-execution recordings and simulated trajectories, PANEA transferred directly to unseen macaques, novel effectors and clinical human motor imagery. Across all nine offline velocity benchmarks, it ranked first with ten calibration trials and widened its lead under 75% channel loss. Crucially, calibration takes under 2s, orders of magnitude faster than fine-tuning competing neural decoders. PANEA also generalized to unobserved movement directions and reoriented the output coordinate frame using calibration labels alone. Without explicit supervision, the inferred descriptors combined with linear probing reproduced the directional tuning of actual neural responses across species, while population states aligned macaques and humans in a shared low-dimensional subspace. By replacing parameter optimization with in-context inference, PANEA offers a data-efficient",
-      "url": "http://arxiv.org/abs/2612.49156v1",
-      "published": "2026-12-30T18:59:37Z",
+      "id": "http://arxiv.org/abs/2612.51178v1",
+      "title": "Electromagnetic Fields on Kerr Black Holes I: Gauge Field Reconstruction",
+      "summary": "This paper presents analytical methods for solving Maxwell's equations around a Kerr black hole. As shown by Teukolsky and Fackerell & Ipser, these equations decouple when written in terms of the electromagnetic Newman--Penrose scalars (or \"Maxwell scalars\"). However, solving the decoupled equations independently need not yield a full solution of Maxwell's equations. Gauge field reconstruction addresses this problem by recovering the gauge field $A_μ$ from a single Maxwell scalar. This is the spin-1 analogue of the more familiar metric reconstruction studied in Berens et al. (2024). Here we adapt those results to electromagnetism, where the Fackerell--Ipser equation adds to the two usual radiation-gauge channels a third channel with no analogue in gravity. We further extend these results to a generic current density $J^μ$, for which no single channel suffices to reconstruct the full gauge field $A_μ$. We overcome this obstruction by decomposing the current into three separately conserved pieces, each compatible with one reconstruction channel. Superposing the three reconstructed fields yields a gauge field $A_μ$ sourced by the original current $J^μ$. This provides, for the first time, an explicit method for solving Maxwell's equations with generic sources in Kerr.",
+      "url": "http://arxiv.org/abs/2612.51178v1",
+      "published": "2026-12-31T18:56:25Z",
       "authors": [
-        "Mu Nan",
-        "Changmin Chen",
-        "Chenghan Xie",
-        "Yujie Sun",
-        "Yiheng Zhang",
-        "Chunfeng Song",
-        "Michael Häusser",
-        "Zhiguo Zhang"
+        "Roman Berens",
+        "Mirko R. Landivar Gareca",
+        "Alexandru Lupsasca"
       ],
-      "why_relevant": "Presents PANEA, an in-context motor decoder capable of cross-species and cross-individual neural translation without parameter fine-tuning."
+      "why_relevant": "Presents analytical gauge field reconstruction around Kerr black holes, extending Teukolsky's electromagnetic formalism with generic current sources."
     },
     {
-      "id": "http://arxiv.org/abs/2612.49152v1",
-      "title": "Threat Protection Configuration for AI-Assisted Programming",
-      "summary": "AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves. A programmer prompting an AI may reasonably want to finish the task at hand with little effort, even when longer-term goals, such as learning and software quality, call for more. Other stakeholders, such as instructors, mentors, and team leads, often share these goals but have little direct control over how the AI is used. We investigate how stakeholders can articulate their concerns as threat models and use them to configure AI coding assistants with protections for those longer-term goals. Through a three-stage design process involving a survey, co-design sessions, and expert interviews, we developed Threat Protection Configurations (TPCs), a framework in which stakeholders define threat models and connect them with interventions and responses. Our design process identified two classes of threats: knowledge threats, which concern what programmers should retain or understand, and implementation threats, which concern software properties that demand human judgment. We operationalized these findings in a toolkit for authoring and testing TPCs. In a first-use study, 12 participants built threat models from their goals, prior problems, workflow boundaries, and ways programmers might circumvent protections. The results suggest that stakeholders can use TPCs to express context-dependent protections, while also revealing deployment challenges around circumvention and privacy.",
-      "url": "http://arxiv.org/abs/2612.49152v1",
-      "published": "2026-12-30T18:58:26Z",
+      "id": "http://arxiv.org/abs/2612.51165v1",
+      "title": "Activation of Network Steering for Two Qubits",
+      "summary": "Quantum steering is a nonlocal effect that has recently been studied in networks with multiple entanglement sources. Interestingly, it is possible for the joint network state to be steered using source states that are unsteerable themselves, an effect known as activation of network steering. In this work, we show that network steering activation is possible even for the simplest case of two-qubit states. The canonical example is the isotropic state $w(v)$ which is unsteerable for visibility $v\\leq 1/2$, and yet we find that $w(v_1)\\otimes w(v_2)$ is network steerable whenever $v_{1}v_{2}\\leq (0.477)^2$. This provides the first robust example of network steering activation without entanglement swapping, demonstrating that the two are qualitatively distinct quantum phenomena.",
+      "url": "http://arxiv.org/abs/2612.51165v1",
+      "published": "2026-12-31T18:54:03Z",
       "authors": [
-        "Chao Zhang",
-        "Abe Davis"
+        "Samihr Hermes",
+        "Ha Eum Kim",
+        "Eric Chitambar"
       ],
-      "why_relevant": "Examines Threat Protection Configurations to help stakeholders embed safeguards against over-reliance and knowledge atrophy in AI coding assistants."
+      "why_relevant": "Demonstrates network steering activation in two-qubit systems without entanglement swapping, directly aligning with quantum computing and nonlocality studies."
     },
     {
-      "id": "http://arxiv.org/abs/2612.49145v1",
-      "title": "Loocas: a skillful small looped neural network for global weather forecasting",
-      "summary": "A numerical weather model forecasts the atmosphere by applying the same equations again and again. Learned transformer weather models have mostly taken another path to skill: they stack more layers, each with its own weights, and have grown to hundreds of millions or billions of parameters. We ask whether a learned model can also gain depth by reuse. In every forecast step, Loocas passes the state of the atmosphere four times through the same few blocks: two Transformer blocks that connect all places on the globe, and two convolutional blocks that refine the fine detail. It predicts 69 variables on a global 1.4° grid with only 9.9 million parameters. In controlled experiments, training the loop with a fixed number of passes gives 3 to 5% lower errors than drawing the number at random. At equal size, the looped model is about 2% more accurate than one without shared weights. Letting the loop also work at full grid resolution lowers the error by a further 6% without additional parameters. One small noise layer, with 0.7% of the parameters, acts in every pass and turns the deterministic forecast into an ensemble. On WeatherBench 2 for 2020, the 50-member ensemble has a lower CRPS than the operational IFS-ENS for 96% of the evaluated variables and lead times from day 1 to 10, and its CRPS is about 5% lower on average. The deterministic forecast has a lower RMSE than IFS-HRES for all of these variables and lead times. For the Atlantic hurricanes of 2020, the ensemble's track errors are 16 to 32% smaller than those of IFS-ENS during the first three days. Loocas lies on the Pareto frontier of size, speed and skill: every model in our comparison that is more accurate is also larger and slower. It computes 50 ten-day forecasts in 23 seconds on one Nvidia A100 GPU, or in 12 secon",
-      "url": "http://arxiv.org/abs/2612.49145v1",
-      "published": "2026-12-30T18:57:17Z",
+      "id": "http://arxiv.org/abs/2612.51159v1",
+      "title": "Nonclassicality and noise-induced coherences in coordinate-resolved vibronic motion",
+      "summary": "Noise-induced coherences (NICs) represent departures from classical kinetics between energy eigenstates, but it remains unclear when they represent nonclassical molecular motion. We address this question through a combined vibronic and phase-space analysis of the two-state, two-mode (2S2M) model of retinal photoisomerization, considering both impulsive Franck--Condon excitation and continuous excitation by incoherent light. A partial Wigner analysis shows that neither of these exciting fields, nor the phonon bath, directly generates electronic coherence, which instead develops through the diabatic coupling. We test this picture by comparing secular and nonsecular Bloch--Redfield (BR) master equations with the mapping approach to surface hopping (MASH), which propagates the nuclei along classical trajectories. Discarding NICs through the secular approximation imposes classical kinetics but unphysically delocalizes the density in coordinate space. Retaining them instead yields early-time densities and quantum yields that closely match MASH, as corroborated by a distance metric between vibronic density operators. The BR nuclear Wigner functions develop regions of negative weight with or without the secular approximation, which MASH does not reproduce, demonstrating that excitation by noise can create and potentially exploit nonclassical states. NICs therefore bring the BR dynamics closer to the semiclassical MASH description, while the nonclassicality of the nuclear state is a separate property. Coherence in the energy eigenbasis should thus not necessarily be equated with quantum behavior, nor its removal with the classical limit of nuclear degrees of freedom.",
+      "url": "http://arxiv.org/abs/2612.51159v1",
+      "published": "2026-12-31T18:52:53Z",
       "authors": [
-        "Zhanxiang Hua",
-        "Chengqian Ma"
+        "Farhan T. Chowdhury",
+        "Amro Dodin"
       ],
-      "why_relevant": "Proposes Loocas, a high-efficiency looped neural network that achieves competitive global weather forecasting with a fraction of typical parameters."
+      "why_relevant": "Investigates noise-induced coherences and nonclassicality in molecular vibronic motion, offering a phase-space perspective relevant to quantum noise."
     },
     {
-      "id": "http://arxiv.org/abs/2612.49114v1",
-      "title": "QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning",
-      "summary": "A single policy that tracks more than 100,000 humanoid motions can now be trained within minutes on a single GPU. Most existing methods do so by backpropagating through a learned world model or a differentiable simulator. In this report, we show that model-free off-policy reinforcement learning can do the same without a world model or simulator gradients. We present QMimic, which scales up HE-FastSAC, a recent off-policy method, and uses a simplified motion sampler. On the 129,514 motions of BONES-SEED, QMimic learns to track every motion with a simulated Unitree G1 in 10 minutes on one RTX 5090 GPU. Its accuracy is on par with that of MimicNow, a recent world-model-based method.",
-      "url": "http://arxiv.org/abs/2612.49114v1",
-      "published": "2026-12-30T18:50:47Z",
+      "id": "http://arxiv.org/abs/2612.51151v1",
+      "title": "Magnetic-order control of spin and anomalous Hall transport in the layered antiferromagnet EuMn2Bi2",
+      "summary": "EuMn2Bi2 is a predicted layered antiferromagnet in which three magnetic orders lie within 3 meV per formula unit of one another. From relativistic DFT+U, maximally localized Wannier functions and Kubo and Boltzmann transport, we compute the full intrinsic spin Hall conductivity (SHC) tensor, the anomalous Hall conductivity (AHC), the charge conductivity and the spin Hall angle of four magnetic orders as a function of carrier density. In the orders with the ground-state Eu stacking, hole doping raises $σ^z_{xy}$ three- to fivefold, from about 40-70 to about 200 (hbar/e) S/cm at $10^{21}$ holes/cm$^3$, independent of the Mn moment direction, while electron doping suppresses it. The Eu and Mn stacking, not the moment direction, controls the response: ferromagnetic Eu layers move the spin Hall response from the in-plane to the out-of-plane geometry and are the only order with an anomalous Hall effect ($σ_{yz}$ of about -20 S/cm at charge neutrality, up to -62 S/cm on light hole doping, changing sign at $1.7\\times10^{20}$ electrons/cm$^3$), and G-type Mn stacking suppresses the c-axis conductivity three- to fourfold. For $4.5\\times10^{20}$-$10^{21}$ holes/cm$^3$ and a relaxation time of 10 fs the spin Hall angles reach 5-11% in plane and 11-28% out of plane. The anomalous Hall effect is thus an electrical fingerprint of the Eu order, and p-type EuMn2Bi2 is a candidate for magnetically switchable spin-charge conversion.",
+      "url": "http://arxiv.org/abs/2612.51151v1",
+      "published": "2026-12-31T18:51:04Z",
       "authors": [
-        "Thomas Bi",
-        "Carmelo Sferrazza",
-        "Raffaello D'Andrea"
+        "Sundeep Kapila",
+        "Bhaskaran Muralidharan"
       ],
-      "why_relevant": "Demonstrates QMimic, showing that model-free off-policy reinforcement learning can efficiently train massive humanoid motion tracking policies."
+      "why_relevant": "Computes intrinsic spin Hall and anomalous Hall transport in the layered antiferromagnet EuMn2Bi2, exploring magnetic-order control of spin-charge conversion."
     },
     {
-      "id": "http://arxiv.org/abs/2612.49111v1",
-      "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
-      "summary": "Looped language models scale test-time computation by repeatedly applying a block of transformer layers. Despite weight sharing across loops, we find that a model can recall seemingly forgotten facts by running for fewer or more loops. On TOFU, negative preference optimization (NPO) induces forgetting at whichever loop we supervise in Ouro-2.6B, but not at all four loops. Even when we inject and unlearn facts only at loop 4, some remain accessible at loop 1. We observe uneven forgetting across loops with four different unlearning objectives and in four of the five model families we study. This phenomenon also extends to knowledge acquired during pretraining. Our controlled experiments show that weight sharing facilitates cross-loop transfer. However, on Ouro, forgetting at the final loop builds up over successive applications of the updated block. We propose LoopNPO, which averages NPO losses at selected loops. On Ouro-2.6B, LoopNPO achieves consistent forgetting across all four loops and outperforms last-loop NPO on the TOFU retain set. On Huginn, supervising only loops 1, 2, 4 and 8 induces forgetting across all 64 loops, saving 62% in GPU time compared to NPO at loop 32. We therefore suggest supervising a few early loops and one deeper loop during unlearning, and evaluating forgetting at every loop users can query.",
-      "url": "http://arxiv.org/abs/2612.49111v1",
-      "published": "2026-12-30T18:50:05Z",
+      "id": "http://arxiv.org/abs/2612.51140v1",
+      "title": "Chiral magnons in altermagnetic Co-doped FeSb$_2$",
+      "summary": "Altermagnets can host nondegenerate magnon modes of opposite chirality, combining the spin-polarized magnons of ferromagnets with the compensated magnetism of antiferromagnets, both key to spintronics. Atomic-scale disorder in real materials (including point defects, structural distortions, and amorphization) can stabilize altermagnetic configurations while perturbing the magnon spectrum. Here, we present a first-principles framework for predicting the chirality-resolved magnon spectral function in arbitrary materials beyond a mean-field treatment of disorder. Specifically, we derive a formula for magnon chirality in the rotated-frame approach for linear spin wave theory without any assumptions on the atomic structure, and combine it with our recently introduced paraunitary band-unfolding procedure. For the 15% Co-doped FeSb$_2$ candidate altermagnet, we find that the lowest-energy configuration exhibits d-wave magnon energy splitting up to 9.0 meV, and a locally disordered configuration compatible with Luttinger ferrimagnetism [E. Di Lucente and M. Simoncelli, arXiv:2608.11089 (2026)], only $\\sim$0.025 meV/atom higher in energy, retains a d-wave magnon texture with approximately half the energy splitting, indicating that alloying can stabilize magnetic configurations with altermagnetic magnon signatures in the absence of exact altermagnetic crystal symmetry.",
+      "url": "http://arxiv.org/abs/2612.51140v1",
+      "published": "2026-12-31T18:49:54Z",
       "authors": [
-        "Tongyao Zhu",
-        "Wai Hong Teh",
-        "Timothy Baldwin",
-        "Min-Yen Kan"
+        "Alex Moorhouse",
+        "Enrico Di Lucente",
+        "Michele Simoncelli"
       ],
-      "why_relevant": "Investigates unlearning dynamics in looped language models, revealing uneven forgetting across loops and proposing multi-loop mitigation strategies."
+      "why_relevant": "Analyzes chiral magnons and d-wave energy splitting in altermagnetic Co-doped FeSb2, offering insight into altermagnetism and magnetic disorder."
     },
     {
-      "id": "http://arxiv.org/abs/2612.49109v1",
-      "title": "Learning When to Forget at Long Contexts",
-      "summary": "Decay-based position encodings such as ALiBi and FoX favor nearby tokens by down-weighting distant ones. This recency bias aids language modeling and extrapolation beyond the training length, where rotation-based encodings such as RoPE fail. However, this bias also makes the model forget distant information, hurting recall at long contexts. At the other extreme, removing the position encoding entirely (NoPE) keeps every token reachable, but without any recency bias language modeling suffers. Neither approach suits every query token: some need local context, others need distant information. Since attention keeps every past token in the cache already, each query could set its own decay at read time. To do just that, we introduce Query-Dependent Decay (QDecay), a controller that sets the strength of the decay for each query: keeping it to favor recent tokens, or removing it entirely to recover NoPE. Applied to ALiBi, QDecay keeps perplexity stable through 16x the training length, where every other tested encoding degrades. On RULER recall tasks, it beats every baseline by at least 17 absolute points at 32K and 64K, and after context extension to 128K, it more than doubles the recall of the strongest baseline. These gains come at no cost at short context, where QDecay matches the best tested encodings and outperforms RoPE. QDecay adds under 0.1% parameters, and is fully compatible with fast FlashAttention-style algorithms. Our efficient kernels are available at https://github.com/bicycleman15/qdecay",
-      "url": "http://arxiv.org/abs/2612.49109v1",
-      "published": "2026-12-30T18:49:49Z",
+      "id": "http://arxiv.org/abs/2612.51129v1",
+      "title": "Optimal fermionic overlap estimation without classical shadows",
+      "summary": "Many quantum algorithms for chemistry and materials need only the overlaps of a trial state, prepared on a quantum computer, with many classically known Slater determinants, often chosen only after the experiment. Most approaches to overlap estimation rely on some classical shadow variant. We introduce \\textit{Equinox}, a protocol that computes these overlaps from a single measurement setting where each qubit is measured in the equatorial plane of its Bloch sphere, thus requiring no entangling gates. Each shot yields an unbiased estimator of all overlaps, computed classically through one Pfaffian. Equinox offers four advantages over shadow-based approaches: (i) entangling-gate-free measurement, versus $O(n^2)$ gates for standard fermionic shadows; (ii) optimal-on-average estimator variance that does not grow with system size; (iii) orders-of-magnitude faster, numerically stable classical post-processing, with faster quantum hardware execution; and (iv) no ancilla needed even for odd particle numbers. In exact benchmarks at half filling on $8$ to $48$ qubits, matchgate and orbital-rotation shadows require $2$ to $18$ times more shots than Equinox. We test the protocol on a superconducting device with no noise mitigation. For a $20$-qubit H$_{10}$ trial state, Equinox recovers the noiseless quantum-classical auxiliary-field quantum Monte Carlo (QC-AFQMC) and tailored coupled-cluster energies within statistical error, whereas matchgate shadows with the same number of shots cannot resolve even the largest overlaps. For a stretched $24$-qubit H$_{12}$ chain, Equinox resolves overlaps in circuits of up to $415$ two-qubit gates, and QC-AFQMC converges to $0.9\\pm2.9$ mHa below the active-space density matrix renormalisation group energy.",
+      "url": "http://arxiv.org/abs/2612.51129v1",
+      "published": "2026-12-31T18:44:49Z",
       "authors": [
-        "Jatin Prakash",
-        "Aviv Bick",
-        "Luke McDermott",
-        "Rajesh Ranganath",
-        "Albert Gu",
-        "Nimit Sohoni"
+        "Aaron Fitzpatrick",
+        "Gerardo Adesso",
+        "Aaron Miller",
+        "Guillermo García-Pérez"
       ],
-      "why_relevant": "Introduces Query-Dependent Decay to dynamically adjust position encoding recency bias, drastically improving long-context recall."
+      "why_relevant": "Introduces Equinox, a protocol for optimal fermionic overlap estimation without classical shadows using equatorial plane measurements and Pfaffians."
     },
     {
-      "id": "http://arxiv.org/abs/2612.49083v1",
-      "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
-      "summary": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains rely on a verification-generation (VG) gap: checking a solution is easier than producing one. In open-ended tasks, however, this gap cannot be assumed, because a verifier must first infer what constitutes success. This raises a central question: can an agent construct or widen such a gap at deployment time from a small amount of environment interaction and use this gap to aid policy adaptation? We formulate this as a reward discovery setting and propose a framework, Meta-Rubrics, which infers a reward function, represented as a natural-language rubric, which can accurately assign credit to guide policy behavior at deployment time. In this framework, a rubric generator infers task-specific evaluation criteria, and an LLM judge applies these criteria to produce scalar scores and criterion-level feedback for candidate trajectories. The generator and judge are jointly optimized with RL over branched rollouts so that induced scores recover oracle reward orderings on held-out trajectories. At deployment time, this inferred reward can rank candidate responses or supply a signal for lightweight policy optimization with RL. We evaluate Meta-Rubrics on user simulation in Human-LM and curating data for a language model for an unseen task with a fixed fine-tuning budget. In both settings, Meta-Rubrics outperforms the highest non-oracle adaptation approaches such as in-context learning, evolutionary search, and rubric-based fine-tuning baselines.",
-      "url": "http://arxiv.org/abs/2612.49083v1",
-      "published": "2026-12-30T18:41:28Z",
+      "id": "http://arxiv.org/abs/2612.51117v1",
+      "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+      "summary": "State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly under two orders of the same updates even when the relative likelihood of the correct answer differs between them, which accuracy does not reveal. We introduce final-state sufficiency as a requirement on state tracking: once the final state is reached, the answer distribution depends on that state alone. We also introduce a controlled test using matched histories that add the same two edges to a graph in opposite orders while keeping the final graph, question, candidate answers, and input modality fixed. We measure the correct-answer margin, the advantage in log-likelihood of the correct answer over the strongest other candidate answer. From its change when updates are reversed, we subtract that for a matched control, a question of the same type about a property the updates leave unchanged. When the update histories result in the complete graph on four nodes, all seven models we tested violate final-state sufficiency because their margins depend on the update order. For Qwen3-VL-8B and Gemma-4-12B, the two models analyzed in detail, accuracy is perfect under both orders in four of the eight combinations of model, question type, and input modality. In three of the four, the correct-answer margin still depends on the order. For Gemma-4-12B, this dependence extends to larger graphs across four non-complete graph families. In an interpretability analysis of both models, activation patching replaces the hidden state at the final prompt token with that from the other history. It transfers 80 to 96 percent of the order effect from one history to the other. Evaluations of state tracking should therefore compa",
+      "url": "http://arxiv.org/abs/2612.51117v1",
+      "published": "2026-12-31T18:41:19Z",
       "authors": [
-        "Anikait Singh",
-        "Chelsea Finn",
-        "Aviral Kumar",
-        "Rémi Munos"
+        "Zixiang Xu",
+        "Yuyang Peng",
+        "Chenxiao Yu",
+        "Jiate Li",
+        "Yue Zhao"
       ],
-      "why_relevant": "Presents Meta-Rubrics for discovering natural-language evaluation criteria at deployment time to guide agent adaptation in open-ended environments."
+      "why_relevant": "Examines final-state sufficiency and order-dependent state tracking anomalies in multimodal LLMs during graph reasoning tasks."
     }
   ]
 }

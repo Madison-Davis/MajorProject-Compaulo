@@ -1,114 +1,114 @@
 {
-  "generatedAt": "2026-12-31T15:23:50.147220+00:00",
-  "dateLabel": "Thursday, December 31, 2026",
+  "generatedAt": "2027-01-01T16:42:41.882767+00:00",
+  "dateLabel": "Friday, January 01, 2027",
   "topNews": [
     {
-      "id": "tldr-ai-3",
-      "title": "Anthropic is making security its top priority in the new year (1 minute read)",
-      "description": "Anthropic shifts its focus to make safety and security its primary objective in the new year, even if it impacts model development velocity.",
-      "url": "https://threadreaderapp.com/thread/2138418069097906601.html?utm_source=tldrai",
+      "id": "tldr-ai-2",
+      "title": "ChatGPT Desktop Sends Code With Analytics Off (11 minute read)",
+      "description": "A security analysis reveals that ChatGPT Desktop sends local code changes to an OpenAI analytics endpoint even when model training and analytics are toggled off.",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-31",
-      "summary": "Anthropic shifts its focus to make safety and security its primary objective in the new year, even if it impacts model development velocity."
+      "sourceUrl": "https://tldr.tech/ai/2027-01-01",
+      "summary": "A security analysis reveals that ChatGPT Desktop sends local code changes to an OpenAI analytics endpoint even when model training and analytics are toggled off."
     },
     {
-      "id": "tldr-ai-5",
-      "title": "What's Left for Robot Learning? (18 minute read)",
-      "description": "An analysis of robot learning progress highlights high success rates in repetitive physical tasks like napkin folding using real-world deployment data.",
-      "url": "https://itcanthink.substack.com/p/is-robot-learning-over?utm_source=tldrai",
+      "id": "tldr-ai-3",
+      "title": "Introducing Grok 5 (9 minute read)",
+      "description": "Grok 5 has been released, targeting hard engineering, math, and science problems with high cost-efficiency on the Pareto frontier.",
+      "url": "https://spacexsi.com/news/grok-5?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-31",
-      "summary": "An analysis of robot learning progress highlights high success rates in repetitive physical tasks like napkin folding using real-world deployment data."
+      "sourceUrl": "https://tldr.tech/ai/2027-01-01",
+      "summary": "Grok 5 has been released, targeting hard engineering, math, and science problems with high cost-efficiency on the Pareto frontier."
+    },
+    {
+      "id": "tldr-ai-4",
+      "title": "AI labs hire outside safety auditors under White House accord (5 minute read)",
+      "description": "Major tech companies have signed a non-binding White House accord committing to hire independent safety auditors and establish internal assurance teams.",
+      "url": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord?utm_source=tldrai",
+      "sourceName": "TLDR AI",
+      "sourceUrl": "https://tldr.tech/ai/2027-01-01",
+      "summary": "Major tech companies have signed a non-binding White House accord committing to hire independent safety auditors and establish internal assurance teams."
     },
     {
       "id": "tldr-ai-6",
-      "title": "Heuristic Learning as LLM Evaluation (6 minute read)",
-      "description": "Heuristic learning is reframed as an LLM evaluation technique where models iteratively write, execute, and revise programs within fixed budgets.",
-      "url": "https://www.wangxisen.com/blogs/hl-for-llm-eval?utm_source=tldrai",
+      "title": "AI Auditors Catch More Errors Working Alone First (10 minute read)",
+      "description": "Experiments demonstrate that AI auditors catch significantly more errors when reviewing files independently before comparing notes rather than discussing openly or working solo.",
+      "url": "https://blog.jyotiska.in/i-shut-down-my-agent-swarm-harness?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-31",
-      "summary": "Heuristic learning is reframed as an LLM evaluation technique where models iteratively write, execute, and revise programs within fixed budgets."
+      "sourceUrl": "https://tldr.tech/ai/2027-01-01",
+      "summary": "Experiments demonstrate that AI auditors catch significantly more errors when reviewing files independently before comparing notes rather than discussing openly or working solo."
     },
     {
       "id": "tldr-ai-8",
-      "title": "Ant's LLaDA Drafts Tokens in Parallel (6 minute read)",
-      "description": "Ant Group's LLaDA preview drafts multiple tokens in parallel and verifies them in a single pass without relying on a separate draft model.",
-      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview?utm_source=tldrai",
+      "title": "Meta's RML-Agent Checks Failed Experiments (GitHub Repo)",
+      "description": "Meta released RML-Agent, a collection of methods designed to help AI agents doing machine learning research avoid drawing false conclusions from single failed or noisy experiments.",
+      "url": "https://github.com/facebookresearch/rml-agent?utm_source=tldrai",
       "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-31",
-      "summary": "Ant Group's LLaDA preview drafts multiple tokens in parallel and verifies them in a single pass without relying on a separate draft model."
-    },
-    {
-      "id": "tldr-ai-9",
-      "title": "Qwen-Audio-4-Live Listens While It Speaks (3 minute read)",
-      "description": "Alibaba's Qwen-Audio-4-Live introduces real-time interruption capabilities, allowing users to modify voice instructions mid-response.",
-      "url": "https://www.qwencloud.com/models/qwen-audio-4-live?utm_source=tldrai",
-      "sourceName": "TLDR AI",
-      "sourceUrl": "https://tldr.tech/ai/2026-12-31",
-      "summary": "Alibaba's Qwen-Audio-4-Live introduces real-time interruption capabilities, allowing users to modify voice instructions mid-response."
+      "sourceUrl": "https://tldr.tech/ai/2027-01-01",
+      "summary": "Meta released RML-Agent, a collection of methods designed to help AI agents doing machine learning research avoid drawing false conclusions from single failed or noisy experiments."
     },
     {
       "id": "tldr-hardware-3",
       "title": "Figure's \"Loop\" Runs Real-World RL Across 400 Humanoids Under One Roof (4 minute read)",
-      "description": "Figure deployed 400 humanoids in a facility running continuous real-world reinforcement learning for household and warehouse tasks.",
+      "description": "Figure built a facility called Loop running real-world reinforcement learning across 400 humanoids, allowing constant fleet-scale policy fine-tuning and A/B testing.",
       "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
-      "summary": "Figure deployed 400 humanoids in a facility running continuous real-world reinforcement learning for household and warehouse tasks."
+      "summary": "Figure built a facility called Loop running real-world reinforcement learning across 400 humanoids, allowing constant fleet-scale policy fine-tuning and A/B testing."
     },
     {
       "id": "tldr-hardware-4",
       "title": "AMD EPYC 9006 SP8 server CPUs now in production (7 minute read)",
-      "description": "AMD's Zen 6 EPYC server processors enter production, promising massive core densities and memory bandwidth tailored for CPU-based agent sandboxes.",
+      "description": "AMD announced its EPYC 9006 SP8 server CPUs are in production, featuring up to 128 Zen 6 cores and enhanced memory bandwidth for agent sandboxes.",
       "url": "https://www.amd.com/en/blogs/2026/amd-epyc--9006-sp8-server-cpus-now-in-production.html?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
-      "summary": "AMD's Zen 6 EPYC server processors enter production, promising massive core densities and memory bandwidth tailored for CPU-based agent sandboxes."
+      "summary": "AMD announced its EPYC 9006 SP8 server CPUs are in production, featuring up to 128 Zen 6 cores and enhanced memory bandwidth for agent sandboxes."
     },
     {
       "id": "tldr-hardware-8",
       "title": "TSMC reportedly explores 3D memory foundry role through capacitorless designs and vertical stacking (3 minute read)",
-      "description": "TSMC explores 3D memory foundry roles with vertical stacking and capacitorless designs to push integration and bandwidth limits.",
+      "description": "TSMC is exploring a 3D memory foundry role, evaluating 3D DRAM using vertical stacking and capacitorless designs stacked directly on logic via SoIC.",
       "url": "https://www.trendforce.com/news/2026/12/21/news-tsmc-reportedly-explores-3d-memory-foundry-role-through-capacitorless-designs-and-vertical-stacking/?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
-      "summary": "TSMC explores 3D memory foundry roles with vertical stacking and capacitorless designs to push integration and bandwidth limits."
+      "summary": "TSMC is exploring a 3D memory foundry role, evaluating 3D DRAM using vertical stacking and capacitorless designs stacked directly on logic via SoIC."
     },
     {
       "id": "tldr-hardware-9",
       "title": "Matmul-Free LLM Runs at 2.5 W on Intel's Loihi 2 Neuromorphic Chip (4 minute read)",
-      "description": "Researchers ran a matmul-free language model on Intel's Loihi 2 neuromorphic chip at extreme energy efficiency.",
+      "description": "Researchers successfully ran a matmul-free LLM on Intel's Loihi 2 neuromorphic chip, achieving high throughput at ultra-low power consumption.",
       "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-percent-and-uses-only-2-5-watts-to-produce-100-words-per-second-approach-ditches-matrix-multiplication-for-simpler-arithmetic-without-ai-gpus?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
-      "summary": "Researchers ran a matmul-free language model on Intel's Loihi 2 neuromorphic chip at extreme energy efficiency."
+      "summary": "Researchers successfully ran a matmul-free LLM on Intel's Loihi 2 neuromorphic chip, achieving high throughput at ultra-low power consumption."
     },
     {
       "id": "tldr-hardware-11",
       "title": "Amazon Plans 12 X-Energy SMRs at Vistra's Beaver Valley Nuclear Plant (3 minute read)",
-      "description": "Amazon partners to deploy 12 X-Energy small modular reactors at a nuclear plant to power future data center workloads.",
+      "description": "Amazon plans to deploy 12 X-Energy small modular nuclear reactors at Vistra's Beaver Valley plant to secure clean energy for infrastructure.",
       "url": "https://www.powermag.com/x-energy-smrs-touted-for-amazon-vistra-nuclear-project-in-pennsylvania/?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
-      "summary": "Amazon partners to deploy 12 X-Energy small modular reactors at a nuclear plant to power future data center workloads."
+      "summary": "Amazon plans to deploy 12 X-Energy small modular nuclear reactors at Vistra's Beaver Valley plant to secure clean energy for infrastructure."
     },
     {
       "id": "tldr-hardware-12",
       "title": "Phison Ships Post-Quantum Crypto in Mainstream PCIe 5.0 SSD Controllers (2 minute read)",
-      "description": "Phison integrates NIST post-quantum cryptographic algorithms into mainstream PCIe 5.0 SSD controllers for secure boot and firmware.",
+      "description": "Phison has integrated NIST post-quantum cryptography algorithms into its mainstream PCIe 5.0 SSD controllers for secure boot and firmware verification.",
       "url": "https://www.tomshardware.com/pc-components/ssds/phison-adds-post-quantum-cryptography-to-its-mainstream-e28-and-e37t-pcie-5-0-ssd-controllers-now-in-mass-production-pcie-6-0-x3-enterprise-controller-gets-it-from-the-start?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
-      "summary": "Phison integrates NIST post-quantum cryptographic algorithms into mainstream PCIe 5.0 SSD controllers for secure boot and firmware."
+      "summary": "Phison has integrated NIST post-quantum cryptography algorithms into its mainstream PCIe 5.0 SSD controllers for secure boot and firmware verification."
     },
     {
       "id": "tldr-hardware-14",
       "title": "AMD Runs 763B-Parameter DeepSeek V4.1 Flash on One Ryzen AI Max+ PRO 495 (2 minute read)",
-      "description": "AMD successfully executes a massive DeepSeek model locally on a single consumer AI processor using unified memory architecture.",
+      "description": "AMD successfully ran a 763B-parameter DeepSeek V4.1 Flash model on a single Ryzen AI Max+ PRO by leveraging NVMe storage for deterministic lookup tables.",
       "url": "https://www.amd.com/en/blogs/2026/run-deepseek-v4-1-flash-ryzen-ai-max-pro-400-agentic-pcs.html?utm_source=tldrhardware",
       "sourceName": "TLDR Hardware",
       "sourceUrl": "https://tldr.tech/hardware/2026-12-23",
-      "summary": "AMD successfully executes a massive DeepSeek model locally on a single consumer AI processor using unified memory architecture."
+      "summary": "AMD successfully ran a 763B-parameter DeepSeek V4.1 Flash model on a single Ryzen AI Max+ PRO by leveraging NVMe storage for deterministic lookup tables."
     }
   ]
 }
