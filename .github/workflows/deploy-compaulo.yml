@@ -1,3 +1,4 @@
+
 name: Deploy Compaulo
 
 on:
@@ -7,14 +8,11 @@ on:
   repository_dispatch:
     types: [codex-updated]
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -27,16 +25,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
-      - name: Checkout Codex
+      - name: Checkout Repo
         uses: actions/checkout@v4
         with:
           submodules: recursive
           token: ${{ secrets.CODEX }}
 
-      - name: Update Codex Content
+      - name: Update Codex Submodule Pin
         run: |
-          git -C codex/codex-content fetch origin main
-          git -C codex/codex-content checkout --force origin/main
+          git submodule update --init --remote codex/codex-content
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add codex/codex-content
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Codex submodule pin"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "Codex submodule is already up to date."
+          fi
 
       - name: Install Codex renderer
         run: python3 -m pip install -r codex/scripts/requirements.txt
@@ -85,4 +94,3 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
-
