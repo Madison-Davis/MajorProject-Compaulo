@@ -106,8 +106,7 @@ jobs:
             echo "New newspaper content detected."
           fi
 
-      - name: Send Gmail Newsletter If Changes
-        if: steps.update-status.outputs.changed == 'true'
+      - name: Send Gmail Newsletter
         env:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.CORTEX_NEWSLETTER_SMTP }}
